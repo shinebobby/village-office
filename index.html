@@ -7,7 +7,7 @@
 <link data-s="1" rel="manifest" href="manifest.webmanifest">
 <link data-s="1" rel="icon" href="icon-192.png">
 <link data-s="1" rel="apple-touch-icon" href="icon-192.png">
-<title data-s="1">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v2.6)</title>
+<title data-s="1">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v2.7)</title>
 <style data-s="1">
 :root{
   --bg:#f4f7f6;
@@ -341,6 +341,21 @@ body.sz-xl #home{font-size:122%}
 .ml-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
 .ml-table td{border:1px solid var(--line);padding:4px 8px}
 .ml-table td:nth-child(odd){font-family:Consolas,monospace;color:#7c3aed;font-weight:700;white-space:nowrap}
+.inst-bg{position:fixed;inset:0;z-index:70;background:rgba(8,30,25,.55);display:none;align-items:center;justify-content:center;padding:16px}
+.inst-bg.on{display:flex}
+.inst-box{background:#fff;border-radius:22px;max-width:470px;width:100%;padding:28px 26px 22px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);animation:instIn .25s ease-out}
+@keyframes instIn{from{transform:translateY(18px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.inst-box .inst-ic{width:84px;height:84px;margin:0 auto 12px;border-radius:22px;background:#0d6e5b;display:flex;align-items:center;justify-content:center;font-size:46px}
+.inst-box h2{margin:0 0 8px;font-size:21px;line-height:1.4;color:var(--brand-dark)}
+.inst-box p{margin:0 0 6px;font-size:15.5px;line-height:1.6;color:var(--sub)}
+.inst-box ul{list-style:none;padding:0;margin:10px 0 18px;font-size:15px;color:var(--ink);text-align:left;display:inline-block}
+.inst-box li{margin:5px 0}
+.inst-act{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.inst-act button{border-radius:12px;padding:12px 20px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.inst-yes{background:#f59e0b;border:0;color:#1f2937;box-shadow:0 4px 14px rgba(245,158,11,.4)}
+.inst-yes:hover{filter:brightness(1.05)}
+.inst-no{background:#fff;border:1.5px solid var(--line-strong);color:var(--sub)}
+.inst-note{margin-top:14px!important;font-size:13px!important;color:var(--muted)!important}
 #updBar{display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#102a24;color:#fff;border-radius:12px;padding:10px 14px;box-shadow:var(--shadow-lg);font-size:14px;gap:10px;align-items:center}
 #updBar.on{display:flex}
 #updBar button{border:0;border-radius:8px;padding:7px 12px;font-weight:700;cursor:pointer;background:#f59e0b;color:#1f2937}
@@ -555,7 +570,7 @@ details.opt-sec .og{margin-top:12px}
         <div class="hero-left">
           <div class="hero-logo">☂️</div>
           <div>
-            <h1>വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ <span class="ver">v2.6 · ലളിതം</span></h1>
+            <h1>വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ <span class="ver">v2.7 · ലളിതം</span></h1>
             <p>എല്ലാ വില്ലേജ് ഓഫീസ് സഹായികളും ഒറ്റ കുടക്കീഴിൽ — ആവശ്യമുള്ളതിൽ ഞെക്കി തുറക്കുക</p>
           </div>
         </div>
@@ -610,7 +625,30 @@ details.opt-sec .og{margin-top:12px}
         <button type="button" id="rsAll">♻️ ബാക്കപ്പ് തിരികെ ചേർക്കുക</button>
         <input type="file" id="rsFile" accept=".json,application/json" style="display:none">
       </div>
-      <div class="verline">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് 2.6 (നവംബർ 2026) · ആറ് സഹായികളും ഒറ്റ ഫയലിൽ</div>
+      <div class="verline">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് 2.7 (നവംബർ 2026) · ആറ് സഹായികളും ഒറ്റ ഫയലിൽ</div>
+    </div>
+  </div>
+  <div id="instBg" class="inst-bg" data-s="1" role="dialog" aria-modal="true" aria-labelledby="instTitle">
+    <div class="inst-box">
+      <div class="inst-ic">☂️</div>
+      <h2 id="instTitle">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ ഈ കമ്പ്യൂട്ടറിൽ ഇൻസ്റ്റാൾ ചെയ്യണോ?</h2>
+      <div id="instYesTxt">
+        <ul>
+          <li>✅ ഡെസ്ക്ടോപ്പിൽ ☂️ ഐക്കൺ വരും — അതിൽ ഞെക്കി എപ്പോഴും തുറക്കാം</li>
+          <li>✅ ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും</li>
+          <li>✅ പുതിയ പതിപ്പുകൾ തനിയെ കിട്ടും</li>
+        </ul>
+        <div class="inst-act">
+          <button type="button" class="inst-yes" id="instYes">📥 ഇൻസ്റ്റാൾ ചെയ്യുക</button>
+          <button type="button" class="inst-no" id="instNo">പിന്നീട്</button>
+        </div>
+        <p class="inst-note">“ഇൻസ്റ്റാൾ ചെയ്യുക” ഞെക്കിയ ശേഷം വരുന്ന ചെറിയ ബോക്സിൽ <b>Install</b> ഞെക്കുക.</p>
+      </div>
+      <div id="instNoTxt" style="display:none">
+        <p>ഈ ബ്രൗസറിൽ ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.</p>
+        <p>ഈ ലിങ്ക് <b>Google Chrome</b> അല്ലെങ്കിൽ <b>Microsoft Edge</b>-ൽ തുറന്നാൽ ഇൻസ്റ്റാൾ ചെയ്യാനുള്ള ബട്ടൺ വരും. ഇപ്പോൾ ഇവിടെ തന്നെ ഉപയോഗിക്കാനും തടസ്സമില്ല.</p>
+        <div class="inst-act" style="margin-top:14px"><button type="button" class="inst-no" id="instOk">ശരി, ഇവിടെ തന്നെ ഉപയോഗിക്കാം</button></div>
+      </div>
     </div>
   </div>
   <div id="updBar"><span>🔄 പുതിയ പതിപ്പ് ലഭ്യമാണ്.</span><button type="button" id="updBtn">ഇപ്പോൾ പുതുക്കുക</button></div>
@@ -623,7 +661,7 @@ details.opt-sec .og{margin-top:12px}
 /* Snapshot of this file as loaded — used to rewrite the file when an app auto-saves. */
 var PRISTINE = document.documentElement.cloneNode(true);
 var MARKER = 'vo-suite-marker-2026';
-var SUITE_VERSION = '2.6';
+var SUITE_VERSION = '2.7';
 var SUITE_TITLE = 'വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v' + SUITE_VERSION + ')';
 
 var APPS = [
@@ -1498,7 +1536,7 @@ document.addEventListener('keydown', function(e){
   if((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P') && current && frames[current]){
     e.preventDefault(); try{ frames[current].contentWindow.print(); }catch(err){}
   }
-  if(e.key === 'Escape'){ closeOffice(); closeHelp(); }
+  if(e.key === 'Escape'){ closeOffice(); closeHelp(); if($('#instBg').classList.contains('on')) $('#instNo').click(); }
 });
 
 document.querySelectorAll('.font-group button').forEach(function(b){
@@ -1678,14 +1716,38 @@ $('#rsFile').onchange = function(){
 };
 
 /* ---------- ഇൻസ്റ്റാൾ ചെയ്യാവുന്ന ആപ്പ് (വെബ്സൈറ്റിൽ നിന്ന് തുറക്കുമ്പോൾ) ---------- */
-var instEvt = null;
-window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); instEvt = e; $('#instBtn').classList.add('on'); });
-window.addEventListener('appinstalled', function(){ instEvt = null; $('#instBtn').classList.remove('on'); });
-$('#instBtn').onclick = function(){
+var instEvt = null, SNOOZE = 'voInstSnooze', SNOOZE_DAYS = 3;
+function standalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true; }catch(e){ return false; } }
+function snoozed(){ var t = +(lsGet(SNOOZE) || 0); return t && Date.now() < t; }
+function closeInst(){ $('#instBg').classList.remove('on'); }
+function showInst(canInstall){
+  if(standalone() || snoozed() || $('#offBg').classList.contains('on')) return;
+  $('#instYesTxt').style.display = canInstall ? '' : 'none';
+  $('#instNoTxt').style.display = canInstall ? 'none' : '';
+  $('#instBg').classList.add('on');
+  setTimeout(function(){ var b = canInstall ? $('#instYes') : $('#instOk'); if(b) b.focus(); }, 60);
+}
+function doInstall(){
   if(!instEvt) return;
-  instEvt.prompt();
-  instEvt.userChoice.then(function(){ instEvt = null; $('#instBtn').classList.remove('on'); });
-};
+  closeInst();
+  var ev = instEvt;
+  ev.prompt();
+  ev.userChoice.then(function(c){
+    if(c && c.outcome === 'accepted'){ instEvt = null; $('#instBtn').classList.remove('on'); }
+  }).catch(function(){});
+}
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); instEvt = e; $('#instBtn').classList.add('on');
+  if(HOSTED) setTimeout(function(){ showInst(true); }, 700);
+});
+window.addEventListener('appinstalled', function(){ instEvt = null; closeInst(); $('#instBtn').classList.remove('on'); lsSet(SNOOZE, String(Date.now() + 3650 * 864e5)); });
+$('#instBtn').onclick = function(){ if(instEvt) doInstall(); };
+$('#instYes').onclick = doInstall;
+$('#instNo').onclick = function(){ lsSet(SNOOZE, String(Date.now() + SNOOZE_DAYS * 864e5)); closeInst(); };
+$('#instOk').onclick = function(){ lsSet(SNOOZE, String(Date.now() + 30 * 864e5)); closeInst(); };
+$('#instBg').addEventListener('mousedown', function(e){ if(e.target === this) $('#instNo').click(); });
+// Chrome / Edge അല്ലാത്ത ബ്രൗസറിൽ: Chrome / Edge-ൽ തുറക്കാൻ നിർദ്ദേശം
+if(HOSTED && !('BeforeInstallPromptEvent' in window) && !standalone()) setTimeout(function(){ showInst(false); }, 1200);
 if(HOSTED){
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   if('serviceWorker' in navigator){
