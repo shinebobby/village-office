@@ -7,7 +7,7 @@
 <link data-s="1" rel="manifest" href="manifest.webmanifest">
 <link data-s="1" rel="icon" href="icon-192.png">
 <link data-s="1" rel="apple-touch-icon" href="icon-192.png">
-<title data-s="1">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v2.7)</title>
+<title data-s="1">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v2.8)</title>
 <style data-s="1">
 :root{
   --bg:#f4f7f6;
@@ -105,9 +105,9 @@ button:focus-visible,input:focus-visible,summary:focus-visible{
 .tool-btn:hover{background:#fff;color:var(--brand-dark);border-color:#fff}
 .tool-btn .nm{display:none}
 .tool-btn .st{font-size:13px}
-@media (min-width:1720px){ .tool-btn .nm{display:inline} }
+@media (min-width:1820px){ .tool-btn .nm{display:inline} }
 @media (max-width:1500px){ #homeBtn .nm{display:none} #homeBtn{padding:9px 12px} .tab{padding:7px 9px;font-size:13.5px;gap:5px} .tab .ic{font-size:16px} }
-@media (max-width:1180px){ .tab .ic{display:none} }
+@media (max-width:1320px){ .tab .ic{display:none} }
 .font-group{
   display:inline-flex;flex:none;align-items:center;
   border:1.5px solid rgba(255,255,255,.3);border-radius:11px;
@@ -417,6 +417,20 @@ details.opt-sec .og{margin-top:12px}
 }
 .oact .ghost:hover{background:var(--surface-soft)}
 
+.fb-types{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.fb-types button{border:1.5px solid var(--line-strong);background:#fff;border-radius:12px;padding:9px 14px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink)}
+.fb-types button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.fb-lbl{display:block;font-size:13.5px;font-weight:700;color:var(--ink);margin:10px 0 5px}
+#fbBox select,#fbBox textarea,#fbBox input{display:block;width:100%;border:1.5px solid var(--line-strong);border-radius:10px;padding:10px 12px;font-family:inherit;font-size:15px;color:var(--ink);background:#fff}
+#fbBox textarea{min-height:130px;resize:vertical;line-height:1.6}
+#fbBox textarea:focus,#fbBox input:focus,#fbBox select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-ring)}
+.fb-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:620px){.fb-row{grid-template-columns:1fr}}
+.fb-err{color:#b91c1c;font-weight:700;font-size:14px;margin-top:6px;display:none}
+.fb-send{background:#25d366;border:0;color:#fff;border-radius:12px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.fb-send:hover{filter:brightness(1.05)}
+.fb-note{font-size:13px;color:var(--muted);margin:10px 0 0;line-height:1.5}
+
 /* Help steps */
 .help-list{display:grid;gap:12px;margin:14px 0}
 .help-step{
@@ -465,6 +479,7 @@ details.opt-sec .og{margin-top:12px}
   <div class="bar-tools">
     <button id="instBtn" class="tool-btn" title="ഈ കമ്പ്യൂട്ടറിൽ ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യുക — ഡെസ്ക്ടോപ്പിൽ ഐക്കൺ വരും"><span>📥</span><span class="nm">ഇൻസ്റ്റാൾ</span></button>
     <button id="mlBtn" class="tool-btn" title="മംഗ്ലീഷ് ടൈപ്പിംഗ്: ഇംഗ്ലീഷ് അക്ഷരത്തിൽ ടൈപ്പ് ചെയ്താൽ മലയാളമാകും (Ctrl+M)"><span>⌨️</span><span class="nm">മംഗ്ലീഷ്</span><span class="st">ഓഫ്</span></button>
+    <button id="fbBtn" class="tool-btn" title="അഭിപ്രായം / എറർ / പുതിയ ആവശ്യം — WhatsApp വഴി അറിയിക്കുക"><span>💬</span><span class="nm">അഭിപ്രായം</span></button>
     <button id="offBtn" class="tool-btn" title="എല്ലാ സഹായികൾക്കും പൊതുവായ ഓഫീസ് വിവരങ്ങൾ"><span>🏛️</span><span class="nm">ഓഫീസ്</span></button>
     <button id="helpBtn" class="tool-btn" title="ഉപയോഗിക്കേണ്ട വിധം"><span>❓</span><span class="nm">സഹായം</span></button>
   </div>
@@ -519,6 +534,36 @@ details.opt-sec .og{margin-top:12px}
 </div>
 
 <!-- Simple Help Modal -->
+<div id="fbBg" class="modal-bg" data-s="1">
+  <div id="fbBox" class="modal-box" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="fbTitle">💬 അഭിപ്രായം / എറർ അറിയിക്കുക</h2>
+        <p class="sub">എന്തെങ്കിലും പ്രശ്നം കണ്ടാലോ പുതിയ സൗകര്യം വേണമെങ്കിലോ ഇവിടെ എഴുതി WhatsApp വഴി അയക്കുക.</p>
+      </div>
+      <button type="button" class="modal-close" id="fbCloseX" aria-label="അടയ്ക്കുക">✕</button>
+    </div>
+    <span class="fb-lbl">1. എന്തിനെക്കുറിച്ചാണ്?</span>
+    <div class="fb-types" id="fbTypes">
+      <button type="button" data-t="🐞 എറർ / പ്രശ്നം">🐞 എറർ / പ്രശ്നം</button>
+      <button type="button" data-t="➕ പുതിയ സൗകര്യം വേണം">➕ പുതിയ സൗകര്യം വേണം</button>
+      <button type="button" data-t="💡 നിർദ്ദേശം">💡 നിർദ്ദേശം</button>
+      <button type="button" data-t="❓ സംശയം">❓ സംശയം</button>
+    </div>
+    <div class="fb-row">
+      <label><span class="fb-lbl">2. ഏത് സഹായിയിൽ?</span><select id="fbApp"></select></label>
+      <label><span class="fb-lbl">നിങ്ങളുടെ പേര് <small style="font-weight:500;color:var(--muted)">(ആവശ്യമെങ്കിൽ)</small></span><input id="fbName" type="text" autocomplete="name"></label>
+    </div>
+    <label><span class="fb-lbl">3. എന്താണ് പറയാനുള്ളത്? *</span><textarea id="fbMsg" placeholder="ഉദാ: കത്തുകളിൽ സ്റ്റോപ്പ് മെമ്മോ പ്രിന്റ് ചെയ്യുമ്പോൾ രണ്ടാം പേജ് വരുന്നില്ല…"></textarea></label>
+    <div class="fb-err" id="fbErr">⚠ ദയവായി എന്താണ് പറയാനുള്ളതെന്ന് എഴുതുക.</div>
+    <p class="fb-note">“WhatsApp-ൽ അയക്കുക” ഞെക്കിയാൽ WhatsApp തുറക്കും — സന്ദേശം ടൈപ്പ് ചെയ്ത നിലയിൽ ഉണ്ടാകും. അവിടെ <b>Send ➤</b> ഞെക്കുക. (വില്ലേജ്, ആപ്പിന്റെ പതിപ്പ് എന്നിവ തനിയെ ചേർക്കും.)</p>
+    <div class="oact">
+      <button type="button" class="ghost" id="fbCancel">റദ്ദാക്കുക</button>
+      <button type="button" class="fb-send" id="fbSend">📤 WhatsApp-ൽ അയക്കുക</button>
+    </div>
+  </div>
+</div>
+
 <div id="helpBg" class="modal-bg" data-s="1">
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
     <div class="modal-head">
@@ -570,7 +615,7 @@ details.opt-sec .og{margin-top:12px}
         <div class="hero-left">
           <div class="hero-logo">☂️</div>
           <div>
-            <h1>വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ <span class="ver">v2.7 · ലളിതം</span></h1>
+            <h1>വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ <span class="ver">v2.8 · ലളിതം</span></h1>
             <p>എല്ലാ വില്ലേജ് ഓഫീസ് സഹായികളും ഒറ്റ കുടക്കീഴിൽ — ആവശ്യമുള്ളതിൽ ഞെക്കി തുറക്കുക</p>
           </div>
         </div>
@@ -617,6 +662,7 @@ details.opt-sec .og{margin-top:12px}
       <div class="calm-foot">
         <div>🔒 <b>സുരക്ഷിതം &amp; ഓഫ്‌ലൈൻ:</b> ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും. വിവരങ്ങൾ ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കുന്നു.</div>
         <button type="button" id="footHelpBtn">❓ ഉപയോഗിക്കേണ്ട വിധം കാണുക</button>
+        <button type="button" id="footFbBtn">💬 അഭിപ്രായം / എറർ അറിയിക്കുക</button>
       </div>
       <div class="data-box">
         <div>💾 <b>ഡാറ്റ സുരക്ഷ:</b> നിങ്ങൾ ചേർത്ത നോട്ടുകൾ, കത്തുകൾ, ഓഫീസ് വിവരങ്ങൾ എല്ലാം ഒറ്റ ഫയലായി സൂക്ഷിക്കാം — കമ്പ്യൂട്ടർ മാറുമ്പോൾ തിരികെ കൊണ്ടുവരാം.</div>
@@ -625,7 +671,7 @@ details.opt-sec .og{margin-top:12px}
         <button type="button" id="rsAll">♻️ ബാക്കപ്പ് തിരികെ ചേർക്കുക</button>
         <input type="file" id="rsFile" accept=".json,application/json" style="display:none">
       </div>
-      <div class="verline">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് 2.7 (നവംബർ 2026) · ആറ് സഹായികളും ഒറ്റ ഫയലിൽ</div>
+      <div class="verline">വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് 2.8 (നവംബർ 2026) · ആറ് സഹായികളും ഒറ്റ ഫയലിൽ</div>
     </div>
   </div>
   <div id="instBg" class="inst-bg" data-s="1" role="dialog" aria-modal="true" aria-labelledby="instTitle">
@@ -661,7 +707,7 @@ details.opt-sec .og{margin-top:12px}
 /* Snapshot of this file as loaded — used to rewrite the file when an app auto-saves. */
 var PRISTINE = document.documentElement.cloneNode(true);
 var MARKER = 'vo-suite-marker-2026';
-var SUITE_VERSION = '2.7';
+var SUITE_VERSION = '2.8';
 var SUITE_TITLE = 'വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v' + SUITE_VERSION + ')';
 
 var APPS = [
@@ -1536,7 +1582,7 @@ document.addEventListener('keydown', function(e){
   if((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'p' || e.key === 'P') && current && frames[current]){
     e.preventDefault(); try{ frames[current].contentWindow.print(); }catch(err){}
   }
-  if(e.key === 'Escape'){ closeOffice(); closeHelp(); if($('#instBg').classList.contains('on')) $('#instNo').click(); }
+  if(e.key === 'Escape'){ closeOffice(); closeHelp(); closeFb(); if($('#instBg').classList.contains('on')) $('#instNo').click(); }
 });
 
 document.querySelectorAll('.font-group button').forEach(function(b){
@@ -1768,6 +1814,49 @@ if(HOSTED){
 function fitBar(){ var h = document.getElementById('bar').offsetHeight; document.documentElement.style.setProperty('--bar-h', h + 'px'); }
 fitBar(); window.addEventListener('resize', fitBar);
 try{ new ResizeObserver(fitBar).observe(document.getElementById('bar')); }catch(e){}
+/* ---------- അഭിപ്രായം / എറർ — WhatsApp വഴി ---------- */
+var FB_PHONE = '919446394126', fbType = '';
+function openFb(){
+  var sel = $('#fbApp'), cur = current && app(current) ? current : '';
+  sel.innerHTML = '<option value="">പൊതുവായത് / മുഴുവൻ ആപ്പ്</option>' + APPS.map(function(a){ return '<option value="' + a.id + '">' + a.icon + ' ' + a.name + '</option>'; }).join('');
+  sel.value = cur;
+  $('#fbName').value = lsGet('voFbName') || (officeInfo && officeInfo.officer) || '';
+  $('#fbErr').style.display = 'none';
+  $('#fbBg').classList.add('on');
+  setTimeout(function(){ (fbType ? $('#fbMsg') : $('#fbTypes button')).focus(); }, 60);
+}
+function closeFb(){ $('#fbBg').classList.remove('on'); }
+$('#fbTypes').onclick = function(e){
+  var b = e.target.closest('[data-t]'); if(!b) return;
+  fbType = b.dataset.t;
+  document.querySelectorAll('#fbTypes button').forEach(function(x){ x.classList.toggle('on', x === b); });
+  $('#fbMsg').focus();
+};
+$('#fbSend').onclick = function(){
+  var msg = $('#fbMsg').value.trim();
+  if(!msg){ $('#fbErr').style.display = 'block'; $('#fbMsg').focus(); return; }
+  var name = $('#fbName').value.trim(); lsSet('voFbName', name);
+  var a = app($('#fbApp').value), o = officeInfo || {};
+  var lines = ['*വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — അഭിപ്രായം*',
+    'തരം: ' + (fbType || '💬 പൊതുവായത്'),
+    'സഹായി: ' + (a ? a.name : 'പൊതുവായത്'),
+    o.village ? 'വില്ലേജ്: ' + o.village + (o.taluk ? ' (' + o.taluk + ' താലൂക്ക്)' : '') : '',
+    name ? 'പേര്: ' + name : '',
+    'പതിപ്പ്: v' + SUITE_VERSION + (standalone() ? ' (ഇൻസ്റ്റാൾ ചെയ്ത ആപ്പ്)' : ''),
+    '', msg].filter(function(x, i){ return x !== '' || i === 6; });
+  var url = 'https://wa.me/' + FB_PHONE + '?text=' + encodeURIComponent(lines.join('\n'));
+  var w = window.open(url, '_blank', 'noopener');
+  if(!w) location.href = url;
+  $('#fbMsg').value = ''; fbType = '';
+  document.querySelectorAll('#fbTypes button').forEach(function(x){ x.classList.remove('on'); });
+  closeFb();
+};
+$('#fbBtn').onclick = openFb;
+$('#footFbBtn').onclick = openFb;
+$('#fbCancel').onclick = closeFb;
+$('#fbCloseX').onclick = closeFb;
+$('#fbBg').addEventListener('mousedown', function(e){ if(e.target === this) closeFb(); });
+
 applyTextSize(currentSize);
 officeUi();
 route();
