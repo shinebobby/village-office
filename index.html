@@ -2036,6 +2036,7 @@ setMode(window.__voInitExtraMode || 'cmdrf');
 
       <div class="calm-foot">
         <div>🔒 <b>സുരക്ഷിതം &amp; ഓഫ്‌ലൈൻ:</b> ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും. വിവരങ്ങൾ ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കുന്നു.</div>
+        <button type="button" id="footLinuxBtn" style="background:#E64833;color:#fff;border-color:#E64833">🐧 Linux ഇൻസ്റ്റാൾ (ഡെസ്ക്ടോപ്പ് ഐക്കൺ)</button>
         <button type="button" id="footDownloadBtn" style="background:var(--brand);color:#fff;border-color:var(--brand)">📥 സിസ്റ്റത്തിലേക്ക് ഡൗൺലോഡ് ചെയ്യുക (Offline HTML)</button>
         <button type="button" id="footHelpBtn">❓ ഉപയോഗിക്കേണ്ട വിധം കാണുക</button>
         <button type="button" id="footFbBtn">💬 അഭിപ്രായം / എറർ അറിയിക്കുക</button>
@@ -2067,13 +2068,47 @@ setMode(window.__voInitExtraMode || 'cmdrf');
         <p class="inst-note">“ഇൻസ്റ്റാൾ ചെയ്യുക” ഞെക്കിയ ശേഷം വരുന്ന ചെറിയ ബോക്സിൽ <b>Install</b> ഞെക്കുക.</p>
       </div>
       <div id="instNoTxt" style="display:none">
-        <p>ഈ ബ്രൗസറിൽ (ഉദാ: Linux / Firefox) നേരിട്ട് ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.</p>
-        <p>പകരം താഴെയുള്ള ബട്ടൺ ഞെക്കി <b>Offline HTML ഫയൽ</b> സിസ്റ്റത്തിലേക്ക് ഡൗൺലോഡ് ചെയ്ത് സൂക്ഷിക്കാം — എപ്പോൾ വേണമെങ്കിലും ഇന്റർനെറ്റ് ഇല്ലാതെ തുറന്ന് ഉപയോഗിക്കാം. (അല്ലെങ്കിൽ Google Chrome / Chromium-ൽ തുറന്ന് ഇൻസ്റ്റാൾ ചെയ്യാം.)</p>
+        <p>ഈ ബ്രൗസറിൽ (ഉദാ: Linux / Firefox) നേരിട്ട് PWA ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.</p>
+        <p><b>Linux കമ്പ്യൂട്ടറിൽ</b> ഡെസ്ക്ടോപ്പ് ഐക്കണും ഓട്ടോമാറ്റിക് അപ്‌ഡേറ്റും കിട്ടാൻ <b>🐧 Linux ഇൻസ്റ്റാൾ</b> ഞെക്കുക — അല്ലെങ്കിൽ <b>Offline HTML ഫയൽ</b> നേരിട്ട് ഡൗൺലോഡ് ചെയ്ത് ഉപയോഗിക്കാം.</p>
         <div class="inst-act" style="margin-top:14px">
-          <button type="button" class="inst-yes" id="instDlBtn">📥 സിസ്റ്റത്തിലേക്ക് ഡൗൺലോഡ് ചെയ്യുക (Offline HTML)</button>
+          <button type="button" class="inst-yes" id="instLinuxBtn" style="background:#E64833;color:#fff">🐧 Linux ഡെസ്ക്ടോപ്പ് ഇൻസ്റ്റാൾ</button>
+          <button type="button" class="inst-yes" id="instDlBtn">📥 Offline HTML ഡൗൺലോഡ്</button>
           <button type="button" class="inst-no" id="instOk">ശരി, ഇവിടെ തന്നെ ഉപയോഗിക്കാം</button>
         </div>
       </div>
+    </div>
+  </div>
+  <div id="linuxBg" class="modal-bg" data-s="1" role="dialog" aria-modal="true" aria-labelledby="linuxTitle">
+    <div class="modal-box" style="max-width:600px">
+      <div class="modal-head">
+        <div>
+          <h2 id="linuxTitle">🐧 Linux-ൽ ഇൻസ്റ്റാൾ ചെയ്യാം (ഡെസ്ക്ടോപ്പ് ഐക്കൺ + ഓട്ടോ അപ്‌ഡേറ്റ്)</h2>
+          <p class="sub">Ubuntu / BOSS Linux / Debian / Linux Mint കമ്പ്യൂട്ടറുകളിൽ ☂️ ഐക്കൺ ഡെസ്ക്ടോപ്പിൽ വരാനും പുതിയ അപ്‌ഡേറ്റുകൾ തനിയെ ലഭിക്കാനും:</p>
+        </div>
+        <button type="button" class="modal-close" id="linuxCloseX" title="അടയ്ക്കുക">✕</button>
+      </div>
+      <div class="help-list">
+        <div class="help-step">
+          <div class="hn">1</div>
+          <div><b>ടെർമിനൽ (Terminal) തുറക്കുക</b><span>കീബോർഡിൽ <b>Ctrl + Alt + T</b> അമർത്തുക (അല്ലെങ്കിൽ മെനുവിൽ നിന്ന് Terminal തുറക്കുക).</span></div>
+        </div>
+        <div class="help-step">
+          <div class="hn">2</div>
+          <div style="min-width:0;flex:1">
+            <b>താഴെ കാണുന്ന കമാൻഡ് കോപ്പി ചെയ്ത് Terminal-ൽ Paste ചെയ്ത് Enter അടിക്കുക</b>
+            <div style="margin-top:8px;background:#19343E;color:#FBE9D0;padding:10px 12px;border-radius:10px;font-family:Consolas,monospace;font-size:13px;word-break:break-all;user-select:all" id="linuxCmdText">curl -fsSL https://shinebobby.github.io/village-office/install-linux.sh | bash</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="obtn" id="linuxCopyBtn" style="padding:8px 14px;font-size:14px">📋 കമാൻഡ് കോപ്പി ചെയ്യുക</button>
+              <a href="install-linux.sh" download="install-linux.sh" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--line-strong);background:#fff;color:var(--brand-dark);font-size:14px;font-weight:700;text-decoration:none">📥 install-linux.sh ഡൗൺലോഡ്</a>
+            </div>
+          </div>
+        </div>
+        <div class="help-step">
+          <div class="hn">3</div>
+          <div><b>ഡെസ്ക്ടോപ്പ് ഐക്കൺ തുറക്കുക</b><span>ഉടൻ തന്നെ ഡെസ്ക്ടോപ്പിൽ <b>☂️ വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ</b> എന്ന ഐക്കൺ വരും. Ubuntu-ൽ ആദ്യമായി തുറക്കുമ്പോൾ പ്രവർത്തിക്കുന്നില്ലെങ്കിൽ ഐക്കണിൽ <b>Right-Click → Allow Launching</b> ക്ലിക്ക് ചെയ്യുക. പുതിയ അപ്‌ഡേറ്റുകൾ GitHub-ൽ നിന്ന് തനിയെ ലഭിക്കും!</span></div>
+        </div>
+      </div>
+      <div class="oact"><button type="button" class="ghost" id="linuxCloseBtn">അടയ്ക്കുക</button></div>
     </div>
   </div>
   <div id="updBar"><span>🔄 പുതിയ പതിപ്പ് ലഭ്യമാണ്.</span><button type="button" id="updBtn">ഇപ്പോൾ പുതുക്കുക</button></div>
@@ -3199,7 +3234,7 @@ document.addEventListener('keydown', function(e){
     else if(pvFrame && pvFrame.classList.contains('on')){ e.preventDefault(); try{ pvFrame.contentWindow.print(); }catch(err){} }
     else if(current && frames[current]){ e.preventDefault(); try{ frames[current].contentWindow.print(); }catch(err){} }
   }
-  if(e.key === 'Escape'){ closeOffice(); closeHelp(); closeFb(); if($('#instBg').classList.contains('on')) $('#instNo').click(); }
+  if(e.key === 'Escape'){ closeOffice(); closeHelp(); closeFb(); closeLinuxModal(); if($('#instBg').classList.contains('on')) $('#instNo').click(); }
 });
 
 document.querySelectorAll('.font-group button').forEach(function(b){
@@ -3422,6 +3457,21 @@ function downloadOfflineHtml(){
 }
 if($('#footDownloadBtn')) $('#footDownloadBtn').onclick = downloadOfflineHtml;
 if($('#instDlBtn')) $('#instDlBtn').onclick = function(){ downloadOfflineHtml(); closeInst(); };
+function openLinuxModal(){ closeInst(); var bg = $('#linuxBg'); if(bg) bg.classList.add('on'); }
+function closeLinuxModal(){ var bg = $('#linuxBg'); if(bg) bg.classList.remove('on'); }
+if($('#footLinuxBtn')) $('#footLinuxBtn').onclick = openLinuxModal;
+if($('#instLinuxBtn')) $('#instLinuxBtn').onclick = openLinuxModal;
+if($('#linuxCloseX')) $('#linuxCloseX').onclick = closeLinuxModal;
+if($('#linuxCloseBtn')) $('#linuxCloseBtn').onclick = closeLinuxModal;
+if($('#linuxBg')) $('#linuxBg').addEventListener('mousedown', function(e){ if(e.target === this) closeLinuxModal(); });
+if($('#linuxCopyBtn')) $('#linuxCopyBtn').onclick = function(){
+  var cmd = ($('#linuxCmdText') && $('#linuxCmdText').textContent || '').trim();
+  var btn = this;
+  window.__voSuite.copy(cmd).then(function(){
+    btn.textContent = '✅ കോപ്പി ചെയ്തു! ഇനി Terminal-ൽ Paste ചെയ്യുക';
+    setTimeout(function(){ btn.textContent = '📋 കമാൻഡ് കോപ്പി ചെയ്യുക'; }, 3000);
+  }).catch(function(){ prompt('ഈ കമാൻഡ് കോപ്പി ചെയ്യുക:', cmd); });
+};
 $('#instNo').onclick = function(){ lsSet(SNOOZE, String(Date.now() + SNOOZE_DAYS * 864e5)); closeInst(); };
 $('#instOk').onclick = function(){ lsSet(SNOOZE, String(Date.now() + 30 * 864e5)); closeInst(); };
 $('#instBg').addEventListener('mousedown', function(e){ if(e.target === this) $('#instNo').click(); });
