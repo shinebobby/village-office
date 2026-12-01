@@ -1,6 +1,6 @@
 /* വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ഓഫ്‌ലൈൻ സർവീസ് വർക്കർ
    പുതിയ പതിപ്പ് GitHub-ൽ ഇടുമ്പോൾ താഴെയുള്ള VERSION മാറ്റുക (ഉദാ: v2.7). */
-const VERSION = 'v2.8.8';
+const VERSION = 'v2.8.9';
 const CACHE = 'vo-suite-' + VERSION;
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
