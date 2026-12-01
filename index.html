@@ -2237,9 +2237,119 @@ function shimFor(id){
       'close:async function(){var t=await new Blob(parts).text();await B.saveApp(APP,t);}};}};}' +
   'window.showOpenFilePicker=async function(){var r=await B.pick();return[fake(r)];};' +
   'window.__suiteHandle=async function(){var r=await B.stored();return r?fake(r):null;};' +
-  '}catch(e){}})();' + ';(' + officeShim.toString() + ')(' + JSON.stringify(id) + ');(' + stepWizardShim.toString() + ')(' + JSON.stringify(id) + ');(' + manglishShim.toString() + ')();(' + eofficePokkuvaravuShim.toString() + ')(' + JSON.stringify(id) + ');(' + certmkExtraShim.toString() + ')(' + JSON.stringify(id) + ');<\/script>';
+  '}catch(e){}})();' + ';(' + officeShim.toString() + ')(' + JSON.stringify(id) + ');(' + stepWizardShim.toString() + ')(' + JSON.stringify(id) + ');(' + manglishShim.toString() + ')();(' + eofficePokkuvaravuShim.toString() + ')(' + JSON.stringify(id) + ');(' + certmkExtraShim.toString() + ')(' + JSON.stringify(id) + ');(' + sakshiReligionShim.toString() + ')(' + JSON.stringify(id) + ');<\/script>';
 }
 /* Runs inside certmk: appends Building Existence & Unmarried Certificate buttons into the frozen #tabs menu bar. */
+
+/* Runs inside sakshi: converts Religion & Caste into a structured Religion dropdown + Caste input and auto-selects the matching Succession Law. */
+function sakshiReligionShim(APP){
+  try{
+    if(APP !== 'sakshi') return;
+    function init(){
+      var raw = document.getElementById('decReligionCaste');
+      var lawSel = document.getElementById('inqSuccessionLaw');
+      if(!raw || raw.__voRelInit) return;
+      raw.__voRelInit = true;
+      var wrap = document.createElement('div');
+      wrap.setAttribute('data-vo-ui', '1');
+      wrap.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center';
+      var sel = document.createElement('select');
+      sel.id = 'voRelSelect';
+      sel.setAttribute('data-vo-ui', '1');
+      sel.className = 'w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none';
+      var opts = [
+        ['', '-- മതം തിരഞ്ഞെടുക്കുക --'],
+        ['ഹിന്ദു', 'ഹിന്ദു (Hindu)'],
+        ['മുസ്ലിം', 'മുസ്ലിം / ഇസ്ലാം (Muslim / Islam)'],
+        ['ക്രിസ്ത്യൻ', 'ക്രിസ്ത്യൻ (Christian)'],
+        ['ജൈനൻ', 'ജൈനൻ (Jain)'],
+        ['ബുദ്ധമതം', 'ബുദ്ധമതം (Buddhist)'],
+        ['സിഖ്', 'സിഖ് (Sikh)'],
+        ['മറ്റുള്ളവ', 'മറ്റുള്ളവ (Other)']
+      ];
+      opts.forEach(function(o){
+        var op = document.createElement('option');
+        op.value = o[0]; op.textContent = o[1];
+        sel.appendChild(op);
+      });
+      var caste = document.createElement('input');
+      caste.type = 'text';
+      caste.id = 'voCasteInput';
+      caste.setAttribute('data-vo-ui', '1');
+      caste.placeholder = 'ജാതി / വിഭാഗം (ഉദാ: നായർ, ഈഴവ, മാപ്പിള...)';
+      caste.className = 'w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white outline-none';
+      wrap.appendChild(sel);
+      wrap.appendChild(caste);
+      raw.parentNode.insertBefore(wrap, raw);
+      raw.style.display = 'none';
+
+      function pickLaw(rel, cTxt){
+        if(!lawSel) return;
+        var r = String(rel || '').trim();
+        var all = (r + ' ' + String(cTxt || '')).toLowerCase();
+        var next = '';
+        if(r === 'മുസ്ലിം' || /മുസ്ലിം|മുസ്ലീം|ഇസ്ലാം|മാപ്പിള|muslim|islam/i.test(all)){
+          next = 'മുസ്ലിം വ്യക്തിനിയമം (ശരീഅത്ത്)';
+        } else if(r === 'ക്രിസ്ത്യൻ' || /ക്രിസ്ത്യൻ|ക്രിസ്ത്യാനി|സിറിയൻ|ലത്തീൻ|കത്തോലിക്ക|പെന്തക്കോസ്ത്|christian|catholic|syrian/i.test(all)){
+          next = 'ഇന്ത്യൻ പിന്തുടർച്ചാവകാശ നിയമം, 1925';
+        } else if(r === 'ഹിന്ദു' || r === 'ജൈനൻ' || r === 'ബുദ്ധമതം' || r === 'സിഖ്' || /ഹിന്ദു|ജൈന|ബുദ്ധ|സിഖ്|നായർ|ഈഴവ|തീയ്യ|പുലയ|പറയ|വിശ്വകർമ്മ|നമ്പൂതിരി|മേനോൻ|വാര്യർ|കുറുപ്പ്|പണിക്കർ|ചെട്ടിയാർ|ആശാരി|hindu|jain|buddhist|sikh/i.test(all)){
+          next = 'ഹിന്ദു പിന്തുടർച്ചാവകാശ നിയമം, 1956';
+        } else if(r === 'മറ്റുള്ളവ'){
+          next = 'ഇന്ത്യൻ പിന്തുടർച്ചാവകാശ നിയമം, 1925';
+        }
+        if(next && lawSel.value !== next){
+          lawSel.value = next;
+          lawSel.dispatchEvent(new Event('change', {bubbles:true}));
+        }
+      }
+
+      function syncToRaw(){
+        var r = sel.value;
+        var c = caste.value.trim();
+        caste.placeholder = (r === 'മറ്റുള്ളവ') ? 'മതം & ജാതി എഴുതുക' : 'ജാതി / വിഭാഗം (ഉദാ: നായർ, ഈഴവ, മാപ്പിള...)';
+        if(r === 'മറ്റുള്ളവ') raw.value = c || 'മറ്റുള്ളവ';
+        else if(r && c) raw.value = r + ' - ' + c;
+        else if(r) raw.value = r;
+        else raw.value = c;
+        pickLaw(r, c);
+        if(typeof window.renderAll === 'function') window.renderAll();
+      }
+
+      function syncFromRaw(){
+        var v = String(raw.value || '').trim();
+        if(!v){ sel.value = ''; caste.value = ''; return; }
+        var matched = '';
+        if(/^ഹിന്ദു/i.test(v)) matched = 'ഹിന്ദു';
+        else if(/^(മുസ്ലിം|മുസ്ലീം|ഇസ്ലാം)/i.test(v)) matched = 'മുസ്ലിം';
+        else if(/^(ക്രിസ്ത്യൻ|ക്രിസ്ത്യാനി)/i.test(v)) matched = 'ക്രിസ്ത്യൻ';
+        else if(/^ജൈന/i.test(v)) matched = 'ജൈനൻ';
+        else if(/^ബുദ്ധ/i.test(v)) matched = 'ബുദ്ധമതം';
+        else if(/^സിഖ്/i.test(v)) matched = 'സിഖ്';
+        if(matched){
+          sel.value = matched;
+          var parts = v.split(/s*[-–—,]s*/);
+          caste.value = parts.length > 1 ? parts.slice(1).join(' - ') : '';
+        } else {
+          sel.value = 'മറ്റുള്ളവ';
+          caste.value = v;
+        }
+        pickLaw(sel.value, caste.value);
+      }
+
+      sel.addEventListener('change', syncToRaw);
+      caste.addEventListener('input', syncToRaw);
+      syncFromRaw();
+      // Keep synced if sample data or JSON load modifies #decReligionCaste directly
+      var lastRaw = raw.value;
+      setInterval(function(){
+        if(raw.value !== lastRaw){ lastRaw = raw.value; syncFromRaw(); }
+      }, 600);
+    }
+    if(document.readyState === 'complete') setTimeout(init, 120);
+    else window.addEventListener('load', function(){ setTimeout(init, 120); });
+  }catch(e){}
+}
+
 function certmkExtraShim(APP){
   try{
     if(APP !== 'certmk' || window.__voFvOnly || window.__voSketchInit) return;
