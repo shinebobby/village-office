@@ -661,6 +661,7 @@ details.opt-sec .og{margin-top:12px}
 
       <div class="calm-foot">
         <div>🔒 <b>സുരക്ഷിതം &amp; ഓഫ്‌ലൈൻ:</b> ഇന്റർനെറ്റ് ഇല്ലാതെയും പ്രവർത്തിക്കും. വിവരങ്ങൾ ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കുന്നു.</div>
+        <button type="button" id="footDownloadBtn" style="background:var(--brand);color:#fff;border-color:var(--brand)">📥 സിസ്റ്റത്തിലേക്ക് ഡൗൺലോഡ് ചെയ്യുക (Offline HTML)</button>
         <button type="button" id="footHelpBtn">❓ ഉപയോഗിക്കേണ്ട വിധം കാണുക</button>
         <button type="button" id="footFbBtn">💬 അഭിപ്രായം / എറർ അറിയിക്കുക</button>
       </div>
@@ -691,9 +692,12 @@ details.opt-sec .og{margin-top:12px}
         <p class="inst-note">“ഇൻസ്റ്റാൾ ചെയ്യുക” ഞെക്കിയ ശേഷം വരുന്ന ചെറിയ ബോക്സിൽ <b>Install</b> ഞെക്കുക.</p>
       </div>
       <div id="instNoTxt" style="display:none">
-        <p>ഈ ബ്രൗസറിൽ ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.</p>
-        <p>ഈ ലിങ്ക് <b>Google Chrome</b> അല്ലെങ്കിൽ <b>Microsoft Edge</b>-ൽ തുറന്നാൽ ഇൻസ്റ്റാൾ ചെയ്യാനുള്ള ബട്ടൺ വരും. ഇപ്പോൾ ഇവിടെ തന്നെ ഉപയോഗിക്കാനും തടസ്സമില്ല.</p>
-        <div class="inst-act" style="margin-top:14px"><button type="button" class="inst-no" id="instOk">ശരി, ഇവിടെ തന്നെ ഉപയോഗിക്കാം</button></div>
+        <p>ഈ ബ്രൗസറിൽ (ഉദാ: Linux / Firefox) നേരിട്ട് ആപ്പായി ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിയില്ല.</p>
+        <p>പകരം താഴെയുള്ള ബട്ടൺ ഞെക്കി <b>Offline HTML ഫയൽ</b> സിസ്റ്റത്തിലേക്ക് ഡൗൺലോഡ് ചെയ്ത് സൂക്ഷിക്കാം — എപ്പോൾ വേണമെങ്കിലും ഇന്റർനെറ്റ് ഇല്ലാതെ തുറന്ന് ഉപയോഗിക്കാം. (അല്ലെങ്കിൽ Google Chrome / Chromium-ൽ തുറന്ന് ഇൻസ്റ്റാൾ ചെയ്യാം.)</p>
+        <div class="inst-act" style="margin-top:14px">
+          <button type="button" class="inst-yes" id="instDlBtn">📥 സിസ്റ്റത്തിലേക്ക് ഡൗൺലോഡ് ചെയ്യുക (Offline HTML)</button>
+          <button type="button" class="inst-no" id="instOk">ശരി, ഇവിടെ തന്നെ ഉപയോഗിക്കാം</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1789,6 +1793,22 @@ window.addEventListener('beforeinstallprompt', function(e){
 window.addEventListener('appinstalled', function(){ instEvt = null; closeInst(); $('#instBtn').classList.remove('on'); lsSet(SNOOZE, String(Date.now() + 3650 * 864e5)); });
 $('#instBtn').onclick = function(){ if(instEvt) doInstall(); };
 $('#instYes').onclick = doInstall;
+function downloadOfflineHtml(){
+  try{
+    var out = buildSuite();
+    var blob = new Blob([out], {type: 'text/html;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Village_Office_Sevanangal_v' + SUITE_VERSION + '.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }catch(e){
+    alert('⚠ ഡൗൺലോഡ് ചെയ്യാനായില്ല: ' + (e && e.message ? e.message : e));
+  }
+}
+if($('#footDownloadBtn')) $('#footDownloadBtn').onclick = downloadOfflineHtml;
+if($('#instDlBtn')) $('#instDlBtn').onclick = function(){ downloadOfflineHtml(); closeInst(); };
 $('#instNo').onclick = function(){ lsSet(SNOOZE, String(Date.now() + SNOOZE_DAYS * 864e5)); closeInst(); };
 $('#instOk').onclick = function(){ lsSet(SNOOZE, String(Date.now() + 30 * 864e5)); closeInst(); };
 $('#instBg').addEventListener('mousedown', function(e){ if(e.target === this) $('#instNo').click(); });
