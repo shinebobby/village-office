@@ -2955,8 +2955,16 @@ function certmkExtraShim(APP){
         tabs.appendChild(b);
       });
     }
-    if(document.readyState === 'complete') setTimeout(addBtns, 120);
-    else window.addEventListener('load', function(){ setTimeout(addBtns, 120); });
+    function startCertmk(){
+      addBtns();
+      var tabs = document.getElementById('tabs');
+      if(tabs && !tabs.__voExtraObs && window.MutationObserver){
+        tabs.__voExtraObs = true;
+        new MutationObserver(function(){ addBtns(); }).observe(tabs, {childList:true});
+      }
+    }
+    if(document.readyState === 'complete') setTimeout(startCertmk, 120);
+    else window.addEventListener('load', function(){ setTimeout(startCertmk, 120); });
   }catch(e){}
 }
 /* Runs inside eoffice: replaces old Pokkuvaravu Notice letter with Digital Survey / Avakasha Pokkuvaravu Notice and adds CMDRF Notice. */
