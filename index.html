@@ -2547,7 +2547,7 @@ setMode(window.__voInitExtraMode || 'cmdrf');
       </div>
       <div class="help-step">
         <div class="hn">5</div>
-        <div><b>⌨️ മംഗ്ലീഷ് — മലയാളം കീബോർഡ് അറിയേണ്ട</b><span>മുകളിലെ <b>⌨️ മംഗ്ലീഷ്</b> ഓൺ ചെയ്യുക (അല്ലെങ്കിൽ <b>Ctrl+M</b>). ഇംഗ്ലീഷ് അക്ഷരത്തിൽ വാക്ക് ടൈപ്പ് ചെയ്ത് <b>Space</b> അമർത്തിയാൽ അത് മലയാളമാകും. ഫയൽ നമ്പർ, RR, KLC, ഇ-മെയിൽ എന്നിവ മാറില്ല.
+        <div><b>⌨️ മംഗ്ലീഷ് — മലയാളം കീബോർഡ് അറിയേണ്ട</b><span>മുകളിലെ <b>⌨️ മംഗ്ലീഷ്</b> ഓൺ ചെയ്യുക (അല്ലെങ്കിൽ <b>Ctrl+M</b>). ഇംഗ്ലീഷ് അക്ഷരത്തിൽ വാക്ക് ടൈപ്പ് ചെയ്യുമ്പോൾ താഴെ മലയാളം നിർദേശങ്ങൾ വരും (കുട്ടിപ്പെൻസിൽ പോലെ). <b>Space</b> അമർത്തിയാൽ ഒന്നാമത്തേത് എടുക്കും; വേറെ വേണമെങ്കിൽ <b>↑ ↓</b> അല്ലെങ്കിൽ മൗസ് കൊണ്ട് തിരഞ്ഞെടുക്കുക. തെറ്റിയാൽ ഉടനെ <b>Backspace</b> അമർത്തിയാൽ വീണ്ടും തിരഞ്ഞെടുക്കാം. ഒരിക്കൽ തിരഞ്ഞെടുത്ത വാക്ക് ആപ്പ് ഓർത്തുവെക്കും. ഫയൽ നമ്പർ, RR, KLC, ഇ-മെയിൽ എന്നിവ മാറില്ല.
           <table class="ml-table">
             <tr><td>vishayam</td><td>വിഷയം</td><td>sarkkaar</td><td>സർക്കാർ</td></tr>
             <tr><td>thahasildaar</td><td>തഹസിൽദാർ</td><td>apEksha</td><td>അപേക്ഷ</td></tr>
@@ -4260,7 +4260,8 @@ $('#helpBg').addEventListener('mousedown', function(e){ if(e.target === this) cl
 function manglishShim(){
   try{
     if(window.__voMl) return; window.__voMl = true;
-    var KEY = 'voManglish';
+    var KEY = 'voManglish', LKEY = 'voMlLearn';
+    /* ---------- 1. അടിസ്ഥാന എൻജിൻ (ഇന്റർനെറ്റ് വേണ്ട) ---------- */
     var V = [['R^','ഋ','ൃ'],['aa','ആ','ാ'],['ai','ഐ','ൈ'],['au','ഔ','ൗ'],['ou','ഔ','ൗ'],['ii','ഈ','ീ'],['ee','ഈ','ീ'],['uu','ഊ','ൂ'],['oo','ഊ','ൂ'],['ae','ഏ','േ'],
              ['A','ആ','ാ'],['I','ഈ','ീ'],['U','ഊ','ൂ'],['E','ഏ','േ'],['O','ഓ','ോ'],['a','അ',''],['i','ഇ','ി'],['u','ഉ','ു'],['e','എ','െ'],['o','ഒ','ൊ']];
     var C = [['nchh','ഞ്ഛ'],['chch','ച്ച'],['nch','ഞ്ച'],['ndh','ന്ധ'],['nth','ന്ത'],['tth','ത്ത'],['thh','ഥ'],['cch','ച്ച'],['ksh','ക്ഷ'],['chh','ഛ'],
@@ -4271,6 +4272,7 @@ function manglishShim(){
     var ALL = [];
     V.forEach(function(v){ ALL.push({r:v[0], t:'V', ind:v[1], sign:v[2]}); });
     C.forEach(function(c){ ALL.push({r:c[0], t:'C', m:c[1]}); });
+    ALL.push({r:'~', t:'Z'});
     ALL.sort(function(a, b){ return b.r.length - a.r.length; });
     var CHILLU = {n:'ൻ', N:'ൺ', l:'ൽ', L:'ൾ', r:'ർ', R:'ർ'};
     function tokenize(w){
@@ -4309,12 +4311,141 @@ function manglishShim(){
         var t = tk[i];
         if(t.t === 'C'){ closePend(t); out += t.m; pend = t; }
         else if(t.t === 'V'){ if(pend){ out += t.sign; pend = null; } else out += t.ind; }
+        else if(t.t === 'Z'){ if(pend){ out += '്'; pend = null; } }      // ~ = ചന്ദ്രക്കല (ന്, ല്...)
         else { closePend(null); out += t.ch; }
       }
       closePend(null);
       return out;
     }
     window.__voTranslit = translit;
+
+    /* ---------- 2. നിഘണ്ടു: ആപ്പിലെ മാതൃകകളിലുള്ള മലയാളം വാക്കുകൾ (ശരിയായ വാക്ക് മുന്നിൽ കാണിക്കാൻ) ---------- */
+    function normML(s){
+      return s.replace(/ന്[‍‌]?‍|ന്‍/g, 'ൻ').replace(/ണ്‍/g, 'ൺ').replace(/ല്‍/g, 'ൽ').replace(/ള്‍/g, 'ൾ').replace(/ര്‍/g, 'ർ').replace(/ക്‍/g, 'ൿ').replace(/[‌‍]/g, '');
+    }
+    function buildLex(){
+      var map = new Map(), re = /[ഀ-ൿ‌‍]{2,}/g;
+      function add(t){ var m; re.lastIndex = 0; while((m = re.exec(t))){ var w = normML(m[0]); map.set(w, (map.get(w) || 0) + 20); } }   // ഓഫീസ് മാതൃകകളിലെ വാക്കുകൾക്ക് കൂടുതൽ മുൻഗണന
+      document.querySelectorAll('script[type="text/plain"][id^="payload-"]').forEach(function(s){
+        var t = s.textContent || '';
+        if(!s.hasAttribute('data-raw')){
+          try{ var bin = atob(t.replace(/\s+/g, '')), u = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); t = new TextDecoder().decode(u); }catch(e){ return; }
+        }
+        add(t);
+      });
+      try{ add(document.body ? document.body.innerText : ''); }catch(e){}
+      return map;
+    }
+    window.__voLexGet = function(){
+      if(window.__voLexMap) return window.__voLexMap;
+      if(document.querySelector('script[type="text/plain"][id^="payload-"]')){
+        var map = window.__voLexMap = buildLex();
+        // പൊതുവായ മലയാളം വാക്കുപട്ടിക (ആദ്യതവണ ഡൗൺലോഡ്, പിന്നെ ഓഫ്‌ലൈൻ)
+        try{
+          fetch('ml-words.txt').then(function(r){ return r.ok ? r.text() : ''; }).then(function(t){
+            var ws = t.split('\n'), n = 0;
+            for(var i = 0; i < ws.length; i++){ var w = ws[i]; if(!w || w.charAt(0) === '#') continue; map.set(w, (map.get(w) || 0) + Math.round(4000 / (n + 10)) + 1); n++; }
+          }).catch(function(){});
+        }catch(e){}
+        return map;
+      }
+      try{ if(window.parent !== window && window.parent.__voLexGet){ var m = window.parent.__voLexGet(); if(m) window.__voLexMap = m; return m; } }catch(e){}
+      return null;
+    };
+    function freq(w){ var L = window.__voLexGet(); return L ? (L.get(w) || 0) : 0; }
+
+    /* ---------- 3. ഒരേ ഉച്ചാരണത്തിന്റെ മറ്റ് സാധ്യതകൾ (ന/ണ, ല/ള, ര/റ, ത/ട, സ/ശ/ഷ, ദീർഘം...) ---------- */
+    var OPT = {a:['aa'], i:['ii'], u:['uu','~u'], e:['E','i'], o:['O'], n:['N','~n'], l:['L'], r:['R'], d:['D','dh','t'], s:['S','sh'], t:['th','tt'], th:['tth','t','tt','thh'], dh:['d'], b:['bh'], z:['zh'], sh:['S'], nn:['NN'], ll:['LL'], tt:['tth','RR'], k:['kk','kh'], p:['pp'], g:['gh'], j:['jj']};
+    var UNITS = ['aa','ai','au','ou','ii','ee','uu','oo','ae','tth','th','sh','zh','ch','kh','gh','ph','bh','dh','jh','ng','nj','nn','ll','tt'];
+    function romVariants(w){
+      var units = [], i = 0;
+      while(i < w.length){
+        var u = null;
+        for(var k = 0; k < UNITS.length; k++){ if(w.substr(i, UNITS[k].length) === UNITS[k]){ u = UNITS[k]; break; } }
+        if(!u) u = w.charAt(i);
+        units.push(u); i += u.length;
+      }
+      var pos = [];
+      units.forEach(function(u, idx){
+        var o = OPT[u]; if(!o) return;
+        o = o.filter(function(x){
+          if(x === '~n' || x === '~u') return idx === units.length - 1;          // അവസാനം: ൻ / ന്, ു / ്
+          if((u === 't' && x === 'tt') && (idx === 0)) return false;
+          if((u === 'k' || u === 'p') && (idx === 0 || idx === units.length - 1)) return false;
+          return true;
+        }).map(function(x){ return x === '~n' ? 'n~' : x === '~u' ? '~' : x; });
+        if(o.length) pos.push({idx:idx, opts:o});
+      });
+      // ri → ൃ (കൃഷ്ണ, ഗൃഹം)
+      units.forEach(function(u, idx){ if(u === 'r' && units[idx + 1] === 'i' && idx > 0 && /^[bcdfghjkmnpstvwy]/.test(units[idx - 1])) pos.push({idx:idx, opts:['R^'], eat:1}); });
+      var out = [{s:w, n:0}], seen = {}; seen[w] = 1, CAP = 900;
+      function build(ch){
+        var u2 = units.slice();
+        ch.forEach(function(c){ u2[c.idx] = c.v; if(c.eat) u2[c.idx + 1] = ''; });
+        var s = u2.join(''); if(!seen[s]){ seen[s] = 1; out.push({s:s, n:ch.length}); }
+      }
+      function rec(start, ch, depth){
+        if(out.length >= CAP) return;
+        if(ch.length) build(ch);
+        if(ch.length === depth) return;
+        for(var p = start; p < pos.length && out.length < CAP; p++){
+          var used = ch.some(function(c){ return c.idx === pos[p].idx || (c.eat && c.idx + 1 === pos[p].idx) || (pos[p].eat && pos[p].idx + 1 === c.idx); });
+          if(used) continue;
+          for(var q = 0; q < pos[p].opts.length; q++) rec(p + 1, ch.concat([{idx:pos[p].idx, v:pos[p].opts[q], eat:pos[p].eat}]), depth);
+        }
+      }
+      rec(0, [], pos.length > 14 ? 2 : 3);
+      return out;
+    }
+    function learnGet(){ try{ return JSON.parse(localStorage.getItem(LKEY) || '{}') || {}; }catch(e){ return {}; } }
+    function learnSet(eng, ml){
+      try{
+        var o = learnGet(); delete o[eng]; o[eng] = ml;
+        var ks = Object.keys(o); if(ks.length > 800) ks.slice(0, ks.length - 800).forEach(function(k){ delete o[k]; });
+        localStorage.setItem(LKEY, JSON.stringify(o));
+      }catch(e){}
+    }
+    var gCache = {};
+    function candidates(eng){
+      var list = [], seen = {};
+      function push(x){ if(x && !seen[x]){ seen[x] = 1; list.push(x); } }
+      var lr = learnGet()[eng]; if(lr) push(lr);
+      (gCache[eng] || []).forEach(push);
+      var base = translit(eng), vs = romVariants(eng), hits = [], others = [];
+      vs.forEach(function(v, n){
+        var m = translit(v.s); if(m === v.s) return;
+        var f = freq(m);
+        // ടൈപ്പ് ചെയ്തതിൽ നിന്ന് എത്ര മാറ്റം വേണ്ടിവന്നോ അത്രയും മുൻഗണന കുറയും
+        if(f > 0) hits.push({m:m, f:f * Math.pow(0.3, v.n), n:n}); else if(n > 0 && others.length < 2) others.push(m);
+      });
+      hits.sort(function(a, b){ return (b.f - a.f) || (a.n - b.n); });
+      hits.slice(0, 5).forEach(function(h){ push(h.m); });
+      push(base);
+      others.forEach(push);
+      list = list.slice(0, 6);
+      if(list.indexOf(eng) < 0) list.push(eng);   // അവസാനം: ഇംഗ്ലീഷ് തന്നെ
+      return list;
+    }
+
+    /* ---------- 4. ഇന്റർനെറ്റ് ഉണ്ടെങ്കിൽ Google ലിപ്യന്തരണം (കുട്ടിപ്പെൻസിൽ പോലെ) — ഇല്ലെങ്കിൽ മുകളിലുള്ളത് മതി ---------- */
+    var gid = 0;
+    function google(eng, cb){
+      if(gCache[eng]) return cb();
+      if(navigator.onLine === false) return;
+      var name = '__voG' + Date.now().toString(36) + (++gid), s = document.createElement('script'), done = false;
+      function clean(){ try{ delete window[name]; }catch(e){ window[name] = undefined; } if(s.parentNode) s.parentNode.removeChild(s); }
+      window[name] = function(d){
+        done = true;
+        try{ if(d && d[0] === 'SUCCESS' && d[1] && d[1][0] && d[1][0][1] && d[1][0][1].length){ gCache[eng] = d[1][0][1].slice(0, 5); cb(); } }catch(e){}
+        clean();
+      };
+      s.onerror = clean;
+      setTimeout(function(){ if(!done) clean(); }, 3000);
+      s.src = 'https://inputtools.google.com/request?text=' + encodeURIComponent(eng) + '&itc=ml-t-i0-und&num=5&cp=0&cs=1&ie=utf-8&oe=utf-8&app=jsapi&cb=' + name;
+      (document.head || document.documentElement).appendChild(s);
+    }
+
+    /* ---------- 5. ഏത് കളങ്ങളിൽ ---------- */
     function on(){ try{ return localStorage.getItem(KEY) === '1'; }catch(e){ return false; } }
     function okField(el){
       if(!el || el.readOnly || el.disabled) return false;
@@ -4327,49 +4458,205 @@ function manglishShim(){
       if(/(En|_en|English|email|mail|phone|mobile|pin)$/i.test(nm)) return false;
       return true;
     }
-    function convertAt(el){
-      var pos = el.selectionStart; if(pos == null || pos !== el.selectionEnd) return false;
-      var before = el.value.slice(0, pos), m = before.match(/[A-Za-z^]+$/); if(!m) return false;
+    // കഴ്സറിന് തൊട്ടുമുമ്പുള്ള ഇംഗ്ലീഷ് വാക്ക് (ഫയൽ നമ്പർ, RR, KLC, ഇ-മെയിൽ എന്നിവ ഒഴിവാക്കി)
+    function wordAt(el, pos){
+      if(pos == null) return null;
+      var v = el.value, before = v.slice(0, pos), m = before.match(/[A-Za-z^~]+$/); if(!m) return null;
+      if(/[A-Za-z0-9]/.test(v.charAt(pos))) return null;                         // വാക്കിന്റെ നടുവിൽ തിരുത്തുമ്പോൾ ഇല്ല
       var w = m[0], start = pos - w.length, prev = before.charAt(start - 1);
-      if(prev && /[0-9@._\/\\#&=+\-A-Za-z]/.test(prev)) return false;      // ഫയൽ നമ്പർ, ഇ-മെയിൽ തുടങ്ങിയവ
-      if(w.length >= 2 && w === w.toUpperCase() && /[A-Z]{2}/.test(w)) return false; // RR, LR, KLC, BTR...
-      var ml = translit(w); if(!ml || ml === w) return false;
+      if(prev && /[0-9@._\/\\#&=+\-A-Za-z]/.test(prev)) return null;
+      if(w.length >= 2 && w === w.toUpperCase() && /[A-Z]{2}/.test(w)) return null;
+      if(!/[A-Za-z]/.test(w)) return null;
+      return {w:w, start:start, end:pos};
+    }
+    function replaceRange(el, start, end, txt){
       el.focus();
-      el.setSelectionRange(start, pos);
+      el.setSelectionRange(start, end);
       var done = false;
-      try{ done = document.execCommand('insertText', false, ml); }catch(e){}
-      if(!done){ el.value = el.value.slice(0, start) + ml + el.value.slice(pos); el.setSelectionRange(start + ml.length, start + ml.length); el.dispatchEvent(new Event('input', {bubbles:true})); }
+      try{ done = document.execCommand('insertText', false, txt); }catch(e){}
+      if(!done || el.value.slice(start, start + txt.length) !== txt){
+        el.value = el.value.slice(0, start) + txt + el.value.slice(end);
+        el.setSelectionRange(start + txt.length, start + txt.length);
+        el.dispatchEvent(new Event('input', {bubbles:true}));
+      }
+    }
+
+    /* ---------- 6. നിർദേശപ്പെട്ടി ---------- */
+    var st = document.createElement('style');
+    st.textContent = 'html.vo-ml-on input[type=text]:focus,html.vo-ml-on input:not([type]):focus,html.vo-ml-on textarea:focus{box-shadow:0 0 0 3px rgba(124,58,237,.35)!important}' +
+      '#voMlPop{position:fixed;z-index:2147483646;background:#fff;border:1px solid #9aa9b2;border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.22);padding:4px;font:17px/1.4 "Noto Sans Malayalam","Manjari",system-ui,sans-serif;min-width:170px;max-width:360px;color:#14323c;user-select:none}' +
+      '#voMlPop .w{font:12.5px/1.3 system-ui,sans-serif;color:#5b6b73;padding:3px 9px 5px;border-bottom:1px solid #eef1f3;margin-bottom:3px}' +
+      '#voMlPop .w b{color:#14323c;font-weight:700}' +
+      '#voMlPop .c{padding:5px 10px;border-radius:7px;cursor:pointer;white-space:nowrap;display:flex;gap:9px;align-items:baseline}' +
+      '#voMlPop .c:hover{background:#f1ecfd}#voMlPop .c.sel{background:#7c3aed;color:#fff}' +
+      '#voMlPop .c i{font-style:normal;opacity:.55;font:12px system-ui,sans-serif;min-width:11px}' +
+      '#voMlPop .c.en{font:15px system-ui,sans-serif}#voMlPop .c.en small{opacity:.7;font-size:11.5px}' +
+      '#voMlPop .h{font:11.5px/1.35 system-ui,"Noto Sans Malayalam",sans-serif;color:#5b6b73;padding:5px 9px 2px;border-top:1px solid #eef1f3;margin-top:3px}';
+    (document.head || document.documentElement).appendChild(st);
+    var pop = null, cur = null, skip = null, last = null, tmr = null;
+    function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+    function caretXY(el, pos){
+      var r = el.getBoundingClientRect(), cs = getComputedStyle(el), d = document.createElement('div'), ta = el.tagName === 'TEXTAREA';
+      ['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','wordSpacing','textTransform','textIndent','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','boxSizing','tabSize'].forEach(function(p){ d.style[p] = cs[p]; });
+      d.style.position = 'absolute'; d.style.visibility = 'hidden'; d.style.top = '0'; d.style.left = '-99999px'; d.style.borderStyle = 'solid';
+      d.style.whiteSpace = ta ? 'pre-wrap' : 'pre'; d.style.overflowWrap = 'break-word';
+      d.style.width = ta ? r.width + 'px' : 'auto';
+      d.textContent = el.value.slice(0, pos);
+      var sp = document.createElement('span'); sp.textContent = '​'; d.appendChild(sp);
+      document.body.appendChild(d);
+      var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.3;
+      var x = r.left + sp.offsetLeft - el.scrollLeft, y = r.top + sp.offsetTop - el.scrollTop + lh;
+      d.remove();
+      x = Math.max(r.left, Math.min(x, r.right - 20)); y = Math.min(Math.max(y, r.top + 8), r.bottom + 2);
+      return {x:x, y:y, top:y - lh};
+    }
+    function hide(){ if(pop) pop.style.display = 'none'; cur = null; }
+    function render(){
+      if(!cur) return hide();
+      if(!pop){
+        pop = document.createElement('div'); pop.id = 'voMlPop';
+        pop.addEventListener('mousedown', function(e){
+          e.preventDefault();
+          var c = e.target.closest('.c'); if(!c || !cur) return;
+          cur.sel = +c.getAttribute('data-i'); commit('');
+        });
+        document.body.appendChild(pop);
+      }
+      var h = '<div class="w">ടൈപ്പ് ചെയ്തത്: <b>' + esc(cur.w) + '</b></div>';
+      cur.c.forEach(function(x, i){
+        var en = (x === cur.w);
+        h += '<div class="c' + (i === cur.sel ? ' sel' : '') + (en ? ' en' : '') + '" data-i="' + i + '"><i>' + (i + 1) + '</i><span>' + esc(x) + (en ? ' <small>(ഇംഗ്ലീഷ് തന്നെ)</small>' : '') + '</span></div>';
+      });
+      h += '<div class="h">Space = എടുക്കുക · ↑ ↓ = മാറ്റുക · Esc = ഇംഗ്ലീഷ്<br>തെറ്റിയാൽ ഉടനെ ⌫ Backspace = വീണ്ടും തിരഞ്ഞെടുക്കാം</div>';
+      pop.innerHTML = h; pop.style.display = 'block';
+      var p = caretXY(cur.el, cur.end), W = window.innerWidth, H = window.innerHeight, pw = pop.offsetWidth, ph = pop.offsetHeight;
+      var x = Math.min(p.x, W - pw - 6), y = p.y + 4;
+      if(y + ph > H - 4 && p.top - ph - 4 > 0) y = p.top - ph - 4;
+      pop.style.left = Math.max(4, x) + 'px'; pop.style.top = Math.max(4, Math.min(y, H - ph - 4)) + 'px';
+    }
+    function refresh(el){
+      if(!on() || !okField(el)){ hide(); return; }
+      var pos = el.selectionStart; if(pos !== el.selectionEnd){ hide(); return; }
+      var wd = wordAt(el, pos);
+      if(!wd || (skip && skip.el === el && skip.start === wd.start)){ hide(); return; }
+      var keep = (cur && cur.el === el && cur.start === wd.start && cur.c[cur.sel]) || null;
+      cur = {el:el, w:wd.w, start:wd.start, end:wd.end, c:candidates(wd.w), sel:0};
+      if(keep && cur.sel === 0 && cur.c.indexOf(keep) > 0 && keep !== cur.c[0] && cur.moved) cur.sel = cur.c.indexOf(keep);
+      render();
+      var eng = wd.w;
+      clearTimeout(tmr);
+      tmr = setTimeout(function(){
+        google(eng, function(){
+          if(!cur || cur.w !== eng) return;
+          var was = cur.c[cur.sel], moved = cur.moved;
+          cur.c = candidates(eng);
+          cur.sel = moved && cur.c.indexOf(was) >= 0 ? cur.c.indexOf(was) : 0;
+          render();
+        });
+      }, 120);
+    }
+    function commit(trail){
+      if(!cur) return false;
+      var el = cur.el, ml = cur.c[cur.sel], w = cur.w, start = cur.start, end = cur.end, firstDefault = cur.sel === 0;
+      if(el.value.slice(start, end) !== w){ hide(); return false; }
+      hide();
+      if(!firstDefault) learnSet(w, ml);
+      if(ml !== w) replaceRange(el, start, end, ml);
+      last = {el:el, start:start, ml:ml, w:w};
+      if(ml === w) skip = {el:el, start:start};
       return true;
     }
-    var TRIG = {' ':1, 'Enter':1, 'Tab':1, ',':1, '.':1, ';':1, ':':1, '?':1, '!':1, ')':1, '"':1, "'":1};
+    // പോപ്പ്-അപ്പ് തുറന്നിട്ടില്ലാത്തപ്പോൾ (വേഗത്തിൽ ടൈപ്പ് ചെയ്യുമ്പോൾ / കളം വിടുമ്പോൾ)
+    function quickConvert(el, pos){
+      var wd = wordAt(el, pos); if(!wd) return false;
+      if(skip && skip.el === el && skip.start === wd.start) return false;
+      var ml = candidates(wd.w)[0]; if(!ml || ml === wd.w) return false;
+      replaceRange(el, wd.start, wd.end, ml);
+      last = {el:el, start:wd.start, ml:ml, w:wd.w};
+      return true;
+    }
+
+    var TRIG = {' ':1, 'Tab':1, ',':1, '.':1, ';':1, ':':1, '?':1, '!':1, ')':1, '"':1, "'":1};
     document.addEventListener('keydown', function(e){
       if((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'm' || e.key === 'M')){
         e.preventDefault();
         try{ localStorage.setItem(KEY, on() ? '0' : '1'); }catch(x){}
         try{ var P = window.parent; if(P && P !== window && P.__voMlSync) P.__voMlSync(); else if(window.__voMlSync) window.__voMlSync(); }catch(x){}
+        hide();
         return;
       }
       if(e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
-      if(!TRIG[e.key] || !on() || !okField(e.target)) return;
-      convertAt(e.target);
+      var el = e.target;
+      if(!on() || !okField(el)){ hide(); return; }
+      if(cur && cur.el === el && pop && pop.style.display !== 'none'){
+        if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+          e.preventDefault();
+          cur.sel = (cur.sel + (e.key === 'ArrowDown' ? 1 : cur.c.length - 1)) % cur.c.length; cur.moved = true; render(); return;
+        }
+        if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); skip = {el:el, start:cur.start}; hide(); return; }
+        if(e.key === 'Enter'){ commit(''); return; }       // മലയാളമാക്കി, പിന്നെ സാധാരണ പോലെ അടുത്ത വരി
+        if(TRIG[e.key]){ commit(e.key); return; }        // Space / , . — മലയാളമാക്കി ശേഷം അക്ഷരം ചേർക്കും
+      } else if(e.key === 'Enter' || TRIG[e.key]){
+        quickConvert(el, el.selectionStart === el.selectionEnd ? el.selectionStart : null);
+      }
+      if(e.key === 'Backspace' && last && last.el === el && el.selectionStart === el.selectionEnd){
+        var p = el.selectionStart;
+        if(p === last.start + last.ml.length && el.value.slice(last.start, p) === last.ml && last.ml !== last.w){
+          e.preventDefault();
+          var L = last; last = null; skip = null;
+          replaceRange(el, L.start, p, L.w);
+          refresh(el);
+          return;
+        }
+        return;   // ഒരു space മായ്ച്ച ശേഷവും അടുത്ത ⌫ കൊണ്ട് തിരികെ കിട്ടാൻ last നിലനിർത്തുന്നു
+      }
+      if(e.key.length === 1 || e.key === 'Enter' || e.key === 'Delete') { if(!TRIG[e.key]) last = null; }
+    }, true);
+    document.addEventListener('input', function(e){
+      var el = e.target;
+      if(!on() || !okField(el)){ hide(); return; }
+      // മൊബൈൽ കീബോർഡ്: keydown വരാത്തതിനാൽ, Space / , . ചേർത്ത ഉടനെ മുമ്പിലെ വാക്ക് മാറ്റുന്നു
+      if(e.inputType === 'insertText' && e.data && /^[\s,.;:?!)"']$/.test(e.data) && el.selectionStart === el.selectionEnd){
+        var p = el.selectionStart - e.data.length;
+        if(cur && cur.el === el && cur.end === p && el.value.slice(cur.start, cur.end) === cur.w){
+          var ml = cur.c[cur.sel], s0 = cur.start, w0 = cur.w;
+          hide();
+          if(ml !== w0){ replaceRange(el, s0, p, ml); el.setSelectionRange(s0 + ml.length + e.data.length, s0 + ml.length + e.data.length); last = {el:el, start:s0, ml:ml, w:w0}; }
+        } else if(wordAt(el, p)){
+          var wd = wordAt(el, p), m2 = candidates(wd.w)[0];
+          if(m2 && m2 !== wd.w && !(skip && skip.el === el && skip.start === wd.start)){ replaceRange(el, wd.start, p, m2); el.setSelectionRange(wd.start + m2.length + e.data.length, wd.start + m2.length + e.data.length); last = {el:el, start:wd.start, ml:m2, w:wd.w}; }
+        }
+        hide(); return;
+      }
+      if(e.inputType && !/^insert(Text|CompositionText|FromPaste)?$|^delete/.test(e.inputType)) { hide(); return; }
+      if(skip && skip.el === el && !/[A-Za-z]$/.test(el.value.slice(0, el.selectionStart))) skip = null;
+      refresh(el);
     }, true);
     document.addEventListener('focusout', function(e){
-      var el = e.target; if(!on() || !okField(el)) return;
+      var el = e.target;
+      if(cur && cur.el === el){
+        var c = cur; hide();
+        if(el.value.slice(c.start, c.end) === c.w && c.c[c.sel] !== c.w){
+          if(c.sel) learnSet(c.w, c.c[c.sel]);
+          el.value = el.value.slice(0, c.start) + c.c[c.sel] + el.value.slice(c.end);
+          el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true}));
+        }
+        return;
+      }
+      if(!on() || !okField(el)) return;
       if(el.selectionStart === el.value.length && /[A-Za-z]$/.test(el.value)){
-        var pos = el.value.length, m = el.value.match(/[A-Za-z^]+$/), w = m[0], start = pos - w.length, prev = el.value.charAt(start - 1);
-        if(prev && /[0-9@._\/\\#&=+\-A-Za-z]/.test(prev)) return;
-        if(w.length >= 2 && w === w.toUpperCase() && /[A-Z]{2}/.test(w)) return;
-        var ml = translit(w); if(ml === w) return;
-        el.value = el.value.slice(0, start) + ml; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true}));
+        var wd = wordAt(el, el.value.length); if(!wd || (skip && skip.el === el && skip.start === wd.start)) return;
+        var ml = candidates(wd.w)[0]; if(!ml || ml === wd.w) return;
+        el.value = el.value.slice(0, wd.start) + ml; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true}));
       }
     }, true);
-    // ഓൺ ആയിരിക്കുമ്പോൾ കളത്തിൽ ചെറിയ സൂചന
-    var st = document.createElement('style');
-    st.textContent = 'html.vo-ml-on input[type=text]:focus,html.vo-ml-on input:not([type]):focus,html.vo-ml-on textarea:focus{box-shadow:0 0 0 3px rgba(124,58,237,.35)!important}';
-    (document.head || document.documentElement).appendChild(st);
-    window.__voMlMark = function(){ document.documentElement.classList.toggle('vo-ml-on', on()); };
+    document.addEventListener('mousedown', function(e){ if(pop && !pop.contains(e.target) && e.target !== (cur && cur.el)) hide(); }, true);
+    window.addEventListener('scroll', function(){ if(cur) render(); }, true);
+    window.addEventListener('resize', function(){ if(cur) render(); });
+    window.__voMlMark = function(){ document.documentElement.classList.toggle('vo-ml-on', on()); if(!on()) hide(); else setTimeout(function(){ try{ window.__voLexGet(); }catch(e){} }, 400); };
     window.__voMlMark();
     window.addEventListener('storage', function(ev){ if(ev.key === KEY) window.__voMlMark(); });
+    window.__voMlCands = candidates;
   }catch(e){}
 }
 

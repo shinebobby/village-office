@@ -1,8 +1,8 @@
 /* വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ഓഫ്‌ലൈൻ സർവീസ് വർക്കർ
    പുതിയ പതിപ്പ് GitHub-ൽ ഇടുമ്പോൾ താഴെയുള്ള VERSION മാറ്റുക (ഉദാ: v2.7). */
-const VERSION = 'v2.8.19';
+const VERSION = 'v2.8.20';
 const CACHE = 'vo-suite-' + VERSION;
-const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const FILES = ['./', './index.html', './ml-words.txt', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
   // cache:'reload' — ബ്രൗസറിലെ പഴയ കോപ്പി ഒഴിവാക്കി GitHub-ൽ നിന്ന് പുതിയത് തന്നെ എടുക്കാൻ

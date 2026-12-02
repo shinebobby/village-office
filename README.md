@@ -14,3 +14,6 @@ wget -qO- https://shinebobby.github.io/village-office/install-linux.sh | bash
 ടൈപ്പ് ചെയ്യുന്ന വിവരങ്ങൾ ഓരോ കമ്പ്യൂട്ടറിലും മാത്രം സൂക്ഷിക്കുന്നു — ഒരു സെർവറിലേക്കും അയക്കുന്നില്ല.
 
 പുതിയ പതിപ്പ്: `index.html` മാറ്റി, `sw.js`-ലെ `VERSION` മാറ്റുക.
+
+### മലയാളം വാക്കുപട്ടിക
+`ml-words.txt` — മംഗ്ലീഷ് ടൈപ്പിംഗിലെ നിർദേശങ്ങൾക്കായുള്ള മലയാളം വാക്കുപട്ടിക. Source: [hermitdave/FrequencyWords](https://github.com/hermitdave/FrequencyWords) (OpenSubtitles 2018), CC BY-SA 4.0.
