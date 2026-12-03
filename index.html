@@ -1569,6 +1569,7 @@ label.f input.empty-hi,label.f textarea.empty-hi{background:var(--warn-bg);borde
 .d-sign-space{height:36px}
 .blank{color:#666;letter-spacing:.03em}
 .pbreak{border-top:2px dashed #9aa;margin:30px -20mm 26px -22mm}
+.bd-rep{line-height:1.6}.bd-rep .d-tbl{font-size:10.2pt;margin:6px 0 10px}.bd-rep .d-tbl th,.bd-rep .d-tbl td{padding:3px 6px}.bd-rep .d-list{line-height:1.5;margin-bottom:8px}.bd-rep .d-p{margin-bottom:8px}.bd-rep .d-sign{margin-top:14px;break-inside:avoid}.bd-rep .d-sign-space{height:30px}
 .bd-type{display:flex;gap:10px;flex-wrap:wrap}
 .bd-opt{flex:1;min-width:140px;display:flex;align-items:center;gap:8px;padding:10px 14px;border:2px solid var(--line2);border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;background:var(--soft)}
 .bd-opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft);color:var(--brand2)}
@@ -2186,8 +2187,37 @@ label.f input.empty-hi,label.f textarea.empty-hi{background:var(--warn-bg);borde
         </div>
       </div>
 
+      <div class="card bd-b">
+        <h2><span class="num">6</span> മാതാപിതാക്കളുടെ മൊഴി (ആവശ്യമെങ്കിൽ)</h2>
+        <div class="doc-checks">
+          <label class="doc-chk"><input type="checkbox" id="r_pgF"> 👨 പിതാവിന്റെ മൊഴി ചേർക്കുക</label>
+          <label class="doc-chk"><input type="checkbox" id="r_pgM"> 👩 മാതാവിന്റെ മൊഴി ചേർക്കുക</label>
+        </div>
+        <p style="margin:6px 0 8px;font-size:12px;color:var(--sub)">പേരുകൾ ഭാഗം 3-ൽ നിന്ന് എടുക്കും. "തങ്ങളുടെ അറിവില്ലായ്മ കാരണം ജനനം രജിസ്റ്റർ ചെയ്യാൻ വിട്ടുപോയി" എന്ന രീതിയിലാണ് മൊഴി തയ്യാറാകുന്നത്.</p>
+        <div class="g3">
+          <label class="f">പിതാവിന്റെ വയസ്സ്
+            <input type="text" id="r_fAge" data-opt="1" placeholder="ഉദാ: 34">
+          </label>
+          <label class="f span2">പിതാവിന്റെ ഇപ്പോഴത്തെ വിലാസം (മാറ്റമുണ്ടെങ്കിൽ മാത്രം)
+            <input type="text" id="r_fAddr" data-opt="1" placeholder="ഒഴിച്ചിട്ടാൽ ഭാഗം 3-ലെ വിലാസം">
+          </label>
+          <label class="f span3">പിതാവിന്റെ മൊഴിയിൽ കൂടുതലായി (വേണമെങ്കിൽ)
+            <input type="text" id="r_fExtra" data-opt="1" placeholder="ഉദാ: അക്കാലത്ത് ഞാൻ കൂലിപ്പണിക്കായി ദൂരസ്ഥലത്തായിരുന്നു.">
+          </label>
+          <label class="f">മാതാവിന്റെ വയസ്സ്
+            <input type="text" id="r_mAge" data-opt="1" placeholder="ഉദാ: 30">
+          </label>
+          <label class="f span2">മാതാവിന്റെ ഇപ്പോഴത്തെ വിലാസം (മാറ്റമുണ്ടെങ്കിൽ മാത്രം)
+            <input type="text" id="r_mAddr" data-opt="1" placeholder="ഒഴിച്ചിട്ടാൽ ഭാഗം 3-ലെ വിലാസം">
+          </label>
+          <label class="f span3">മാതാവിന്റെ മൊഴിയിൽ കൂടുതലായി (വേണമെങ്കിൽ)
+            <input type="text" id="r_mExtra" data-opt="1" placeholder="ഉദാ: പ്രസവം വീട്ടിൽ വെച്ച് വയറ്റാട്ടിയുടെ സഹായത്തോടെയായിരുന്നു.">
+          </label>
+        </div>
+      </div>
+
       <div class="card">
-        <h2><span class="num">6</span> സാക്ഷികൾ (സമീപവാസികൾ)</h2>
+        <h2><span class="num">7</span> സാക്ഷികൾ (സമീപവാസികൾ)</h2>
         <div class="g3">
           <label class="f">സാക്ഷി 1 — പേര്
             <input type="text" id="r_w1Name" placeholder="ഉദാ: ജോസഫ് പി.വി.">
@@ -2226,7 +2256,7 @@ label.f input.empty-hi,label.f textarea.empty-hi{background:var(--warn-bg);borde
       </div>
 
       <div class="card">
-        <h2><span class="num">7</span> പ്രിന്റ് ചെയ്യേണ്ട പേജുകൾ</h2>
+        <h2><span class="num">8</span> പ്രിന്റ് ചെയ്യേണ്ട പേജുകൾ</h2>
         <div class="doc-checks">
           <label class="doc-chk"><input type="checkbox" id="r_pgReport" checked> 📄 RDO-യ്ക്കുള്ള റിപ്പോർട്ട്</label>
           <label class="doc-chk"><input type="checkbox" id="r_pgApp" checked> 🗣️ അപേക്ഷകന്റെ മൊഴി</label>
@@ -2607,13 +2637,17 @@ function bdReport(c){
   var w1 = val('r_w1Name'), w2 = val('r_w2Name');
   var wit = [w1, w2].filter(Boolean).map(esc).join(', ');
   var find = c.rec === 'yes'
-    ? 'അന്വേഷണത്തിലും രേഖാപരിശോധനയിലും ' + c.who + ' ' + c.happened + 'വെന്നും, ടി ' + c.ev + ' നാളിതുവരെ ' + c.lsgTxt + '-ലെ ജനന മരണ രജിസ്റ്ററിൽ രജിസ്റ്റർ ചെയ്തിട്ടില്ലെന്നും ബോധ്യപ്പെട്ടിട്ടുള്ളതാണ്. ' + ph(c.reason, '……………………') + ' കാരണമാണ് നിശ്ചിത സമയത്തിനകം രജിസ്റ്റർ ചെയ്യാൻ കഴിയാതിരുന്നതെന്നും, കാലതാമസത്തിന് മനഃപൂർവ്വമായ കാരണങ്ങളൊന്നും ഇല്ലെന്നും കാണുന്നു.'
+    ? 'അന്വേഷണത്തിലും രേഖാപരിശോധനയിലും ' + c.who + ' ' + c.happened + 'വെന്നും, ടി ' + c.ev + ' നാളിതുവരെ ' + c.lsgTxt + '-ലെ ജനന മരണ രജിസ്റ്ററിൽ രജിസ്റ്റർ ചെയ്തിട്ടില്ലെന്നും ബോധ്യപ്പെട്ടിട്ടുള്ളതാണ്. ' + ph(c.reason, '……………………') + ' കാരണമാണ് നിശ്ചിത സമയത്തിനകം രജിസ്റ്റർ ചെയ്യാൻ കഴിയാതിരുന്നതെന്നും' + (c.birth && ($('#r_pgF').checked || $('#r_pgM').checked) ? ' (മാതാപിതാക്കൾ മൊഴിയിൽ ഇക്കാര്യം സമ്മതിച്ചിട്ടുണ്ട്)' : '') + ', കാലതാമസത്തിന് മനഃപൂർവ്വമായ കാരണങ്ങളൊന്നും ഇല്ലെന്നും കാണുന്നു.'
     : 'അന്വേഷണത്തിലും രേഖാപരിശോധനയിലും, ' + ph(c.pname, '……………………') + '-ന്റെ ' + c.ev + ' അപേക്ഷയിൽ പറയുന്ന തീയതിയിലും സ്ഥലത്തും നടന്നതാണെന്ന് ബോധ്യപ്പെടുത്താൻ മതിയായ രേഖകളോ വിശ്വസനീയമായ തെളിവുകളോ ലഭ്യമായിട്ടില്ല.';
   var recP = c.rec === 'yes'
     ? 'ആയതിനാൽ, ജനന മരണ രജിസ്ട്രേഷൻ നിയമം 1969, വകുപ്പ് 13 പ്രകാരം മേൽ വിവരിച്ച ' + c.ev + ' ' + c.lsgTxt + '-ലെ ജനന മരണ രജിസ്ട്രാർ മുഖേന കാലതാമസം വന്ന ഇനത്തിൽ രജിസ്റ്റർ ചെയ്യുന്നതിന് ഉത്തരവ് നൽകാവുന്നതാണെന്ന് ശുപാർശ ചെയ്തുകൊണ്ട് റിപ്പോർട്ടും മൊഴികളും അനുബന്ധ രേഖകളും ഇതോടൊപ്പം സമർപ്പിക്കുന്നു.'
     : 'ആയതിനാൽ അപേക്ഷ ശുപാർശ ചെയ്യുന്നില്ല എന്ന് റിപ്പോർട്ട് ചെയ്തുകൊണ്ട് മൊഴികളും അനുബന്ധ രേഖകളും തുടർനടപടികൾക്കായി ഇതോടൊപ്പം സമർപ്പിക്കുന്നു.';
   var encl = [];
+  var parF = c.birth && $('#r_pgF').checked, parM = c.birth && $('#r_pgM').checked;
   if($('#r_pgApp').checked) encl.push('അപേക്ഷകന്റെ മൊഴി');
+  if(parF && parM) encl.push('മാതാപിതാക്കളുടെ മൊഴികൾ (2 എണ്ണം)');
+  else if(parF) encl.push('പിതാവിന്റെ മൊഴി');
+  else if(parM) encl.push('മാതാവിന്റെ മൊഴി');
   var nW = (w1 && $('#r_pgW1').checked ? 1 : 0) + (w2 && $('#r_pgW2').checked ? 1 : 0);
   if(nW) encl.push('സാക്ഷിമൊഴികൾ (' + nW + ' എണ്ണം)');
   encl.push('ഹാജരാക്കിയ രേഖകളുടെ പകർപ്പുകൾ');
@@ -2639,7 +2673,7 @@ function bdReport(c){
       '<b>സൂചന:</b> ' + (c.refNo || c.refDt ? 'താങ്കളുടെ ' + ph(c.refDt, '………………') + ' തീയതിയിലെ ' + ph(c.refNo, '……………………') + ' നമ്പർ കത്ത്.' : ph(c.aName, '………………') + ' സമർപ്പിച്ച ' + ph(c.appDt, '………………') + ' തീയതിയിലെ അപേക്ഷ.') +
     '</div>' +
     '<p style="margin:0 0 8px">സർ,</p>' +
-    '<p class="d-p">സൂചന പ്രകാരം, ' + ph(c.aAddr, '……………………………') + '-ൽ താമസിക്കുന്ന ' + ph(c.aName, '…………………') + ' സമർപ്പിച്ച അപേക്ഷയിന്മേൽ ' + ph(c.enqDt, '………………') + ' തീയതിയിൽ സ്ഥലപരിശോധനയും പ്രാദേശിക അന്വേഷണവും നടത്തി. അപേക്ഷകന്റെയും സമീപവാസികളായ സാക്ഷികളുടെയും' + (wit ? ' (' + wit + ')' : '') + ' മൊഴികൾ രേഖപ്പെടുത്തുകയും ഹാജരാക്കിയ രേഖകൾ പരിശോധിക്കുകയും ചെയ്തു. വിശദാംശങ്ങൾ ചുവടെ ചേർക്കുന്നു.</p>' +
+    '<p class="d-p">സൂചന പ്രകാരം, ' + ph(c.aAddr, '……………………………') + '-ൽ താമസിക്കുന്ന ' + ph(c.aName, '…………………') + ' സമർപ്പിച്ച അപേക്ഷയിന്മേൽ ' + ph(c.enqDt, '………………') + ' തീയതിയിൽ സ്ഥലപരിശോധനയും പ്രാദേശിക അന്വേഷണവും നടത്തി. അപേക്ഷകന്റെയും' + (c.birth && ($('#r_pgF').checked || $('#r_pgM').checked) ? ' ' + ($('#r_pgF').checked && $('#r_pgM').checked ? 'മാതാപിതാക്കളുടെയും' : ($('#r_pgF').checked ? 'പിതാവിന്റെയും' : 'മാതാവിന്റെയും')) : '') + ' സമീപവാസികളായ സാക്ഷികളുടെയും' + (wit ? ' (' + wit + ')' : '') + ' മൊഴികൾ രേഖപ്പെടുത്തുകയും ഹാജരാക്കിയ രേഖകൾ പരിശോധിക്കുകയും ചെയ്തു. വിശദാംശങ്ങൾ ചുവടെ ചേർക്കുന്നു.</p>' +
     '<table class="d-tbl">' + rows.map(function(r, i){ return '<tr><th>' + (i + 1) + '. ' + r[0] + '</th><td>' + r[1] + '</td></tr>'; }).join('') + '</table>' +
     '<p style="margin:0 0 2px"><b>പരിശോധിച്ച രേഖകൾ:</b></p>' +
     '<ol class="d-list">' + (docs.length ? docs.map(function(d){ return '<li>' + esc(d) + '</li>'; }).join('') : '<li><span class="blank">…………………………………………</span></li>') + '</ol>' +
@@ -2653,12 +2687,28 @@ function bdReport(c){
     '</div>';
 }
 function bdStatement(c, who){
-  var isApp = who === 'app';
-  var n = isApp ? '' : who.slice(1);
-  var name = isApp ? c.aName : val('r_w' + n + 'Name'), age = isApp ? c.aAge : val('r_w' + n + 'Age');
-  var addr = isApp ? c.aAddr : val('r_w' + n + 'Addr'), extra = isApp ? c.aExtra : val('r_w' + n + 'Extra');
+  var isApp = who === 'app', isPar = who === 'father' || who === 'mother';
+  var n = (isApp || isPar) ? '' : who.slice(1);
+  var name, age, addr, extra, title;
+  if(isPar){
+    var P1 = who === 'father' ? 'f' : 'm';
+    name = who === 'father' ? c.father : c.mother; age = val('r_' + P1 + 'Age');
+    addr = val('r_' + P1 + 'Addr') || c.addr; extra = val('r_' + P1 + 'Extra');
+    title = who === 'father' ? 'പിതാവിന്റെ മൊഴി' : 'മാതാവിന്റെ മൊഴി';
+  } else {
+    name = isApp ? c.aName : val('r_w' + n + 'Name'); age = isApp ? c.aAge : val('r_w' + n + 'Age');
+    addr = isApp ? c.aAddr : val('r_w' + n + 'Addr'); extra = isApp ? c.aExtra : val('r_w' + n + 'Extra');
+    title = isApp ? 'അപേക്ഷകന്റെ മൊഴി' : 'സാക്ഷിമൊഴി — ' + n;
+  }
   var body;
-  if(isApp){
+  if(isPar){
+    var spouse = who === 'father' ? c.mother : c.father;
+    body = 'ഞാൻ ' + ph(c.pname, '…………………') + '-ന്റെ ' + (who === 'father' ? 'പിതാവ്' : 'മാതാവ്') + ' ആണ്. എന്റെയും ' + (who === 'father' ? 'ഭാര്യ' : 'ഭർത്താവ്') + ' ' + ph(spouse, '…………………') + '-ന്റെയും ' + c.kin + ' ആയ ' + ph(c.pname, '…………………') + ' ' + c.happened + '. ' +
+      'ജനനം നിശ്ചിത സമയത്തിനകം തദ്ദേശ സ്ഥാപനത്തിൽ രജിസ്റ്റർ ചെയ്യണമെന്ന നിയമപരമായ നടപടിക്രമങ്ങളെക്കുറിച്ച് ഞങ്ങൾക്ക് അറിവില്ലാതിരുന്നതിനാൽ' + (c.reason && !/അറിവില്ലായ്മ/.test(c.reason) ? ' (' + esc(c.reason) + ')' : '') + ' ടി ജനനം ' + c.lsgTxt + '-ൽ രജിസ്റ്റർ ചെയ്യാൻ വിട്ടുപോയതാണ്. ഇത് ഞങ്ങളുടെ അറിവില്ലായ്മ കൊണ്ട് സംഭവിച്ച വീഴ്ചയാണ്; മനഃപൂർവ്വം വരുത്തിയതല്ല. ' +
+      'ടി ജനനം ഇതുവരെ മറ്റെവിടെയും രജിസ്റ്റർ ചെയ്തിട്ടില്ല. ആയതിനാൽ ടി ജനനം രജിസ്റ്റർ ചെയ്തു നൽകണമെന്ന് അപേക്ഷിക്കുന്നു. ' +
+      (extra ? esc(extra) + ' ' : '') +
+      'മേൽ പറഞ്ഞ കാര്യങ്ങൾ എന്റെ അറിവിലും വിശ്വാസത്തിലും സത്യമാണ്.';
+  } else if(isApp){
     var rel = (c.aRel || '').trim();
     var relP = (!rel || /^(സ്വയം|സ്വന്തം|ഞാൻ)/.test(rel))
       ? (c.birth ? 'ജനനം രജിസ്റ്റർ ചെയ്യേണ്ട ' + ph(c.pname, '…………………') + ' ഞാൻ തന്നെയാണ്.' : '')
@@ -2677,7 +2727,7 @@ function bdStatement(c, who){
       'മേൽ പറഞ്ഞ കാര്യങ്ങൾ എന്റെ അറിവിലും വിശ്വാസത്തിലും സത്യമാണ്.';
   }
   return '' +
-    '<div class="d-title">' + (isApp ? 'അപേക്ഷകന്റെ മൊഴി' : 'സാക്ഷിമൊഴി — ' + n) + '</div>' +
+    '<div class="d-title">' + title + '</div>' +
     '<p class="d-p" style="text-indent:0">' + ph(c.village, '………………') + ' വില്ലേജ് ഓഫീസർ മുമ്പാകെ ' + ph(c.enqDt, '………………') + ' തീയതിയിൽ, ' +
       ph(addr, '……………………………') + '-ൽ താമസിക്കുന്ന <b>' + ph(name, '…………………………') + '</b>' + (age ? ' (' + esc(age) + ' വയസ്സ്)' : ' (…… വയസ്സ്)') + ' നൽകുന്ന മൊഴി.</p>' +
     '<div class="d-meta"><b>വിഷയം:</b> ' + ph(c.pname, '…………………………') + '-ന്റെ ' + c.ev + ' — കാലതാമസം വന്ന രജിസ്ട്രേഷൻ.</div>' +
@@ -2690,11 +2740,13 @@ function bdStatement(c, who){
 }
 function renderBdreg(){
   var c = bdCtx(), parts = [];
-  if($('#r_pgReport').checked) parts.push(bdReport(c));
+  if($('#r_pgReport').checked) parts.push('<div class="bd-rep">' + bdReport(c) + '</div>');
   if($('#r_pgApp').checked) parts.push(bdStatement(c, 'app'));
+  if(c.birth && $('#r_pgF').checked) parts.push(bdStatement(c, 'father'));
+  if(c.birth && $('#r_pgM').checked) parts.push(bdStatement(c, 'mother'));
   if($('#r_pgW1').checked) parts.push(bdStatement(c, 'w1'));
   if($('#r_pgW2').checked) parts.push(bdStatement(c, 'w2'));
-  if(!parts.length) return '<p class="d-p" style="text-indent:0;color:#666">പ്രിന്റ് ചെയ്യേണ്ട പേജുകൾ (ഭാഗം 7) തിരഞ്ഞെടുക്കുക.</p>';
+  if(!parts.length) return '<p class="d-p" style="text-indent:0;color:#666">പ്രിന്റ് ചെയ്യേണ്ട പേജുകൾ (ഭാഗം 8) തിരഞ്ഞെടുക്കുക.</p>';
   return parts.join('<div class="pbreak"></div>');
 }
 
@@ -2847,12 +2899,13 @@ $('#btnSample').addEventListener('click', function(){
       r_aName:'രാജൻ കെ.', r_aAge:'34', r_aRel:'പിതാവ്', r_appDate:todayIso(), r_aAddr:'കിഴക്കേപ്പുര വീട്, പുറക്കാടി പി.ഒ., വയനാട്', r_enqDate:todayIso(),
       r_reason:'വീട്ടിൽ വെച്ച് നടന്ന പ്രസവം ആയതിനാലും നടപടിക്രമങ്ങളെക്കുറിച്ചുള്ള അറിവില്ലായ്മ മൂലവും', r_rec:'yes',
       r_w1Name:'ജോസഫ് പി.വി.', r_w1Age:'64', r_w1Rel:'അയൽവാസി', r_w1Addr:'പുത്തൻപുരയ്ക്കൽ വീട്, പുറക്കാടി', r_w1Extra:'പ്രസവ സമയത്ത് എന്റെ ഭാര്യ ആ വീട്ടിൽ സഹായത്തിന് ഉണ്ടായിരുന്നു.',
-      r_w2Name:'ലീല ഗോപാലൻ', r_w2Age:'58', r_w2Rel:'അയൽവാസി', r_w2Addr:'തെക്കേടത്ത് വീട്, പുറക്കാടി'},
+      r_w2Name:'ലീല ഗോപാലൻ', r_w2Age:'58', r_w2Rel:'അയൽവാസി', r_w2Addr:'തെക്കേടത്ത് വീട്, പുറക്കാടി',
+      r_fAge:'34', r_mAge:'30', r_mExtra:'പ്രസവം വീട്ടിൽ വെച്ച് വയറ്റാട്ടിയുടെ സഹായത്തോടെയായിരുന്നു.'},
     ncl: {n_no:'325/2026', n_village:val('n_village')||'പുറക്കാടി', n_date:todayIso(), n_taluk:val('n_taluk')||'സുൽത്താൻ ബത്തേരി', n_district:val('n_district')||'വയനാട്', n_ref:'അപേക്ഷ നം. 945210 / ' + fmtDate(todayIso()), n_cat:'സംസ്ഥാന സർക്കാർ (State OBC / SEBC)', n_name:'അരുൺ കുമാർ കെ.പി.', n_age:'24 (15/05/2002)', n_addr:'കുന്നത്തൂർ വീട്, മീനങ്ങാടി പി.ഒ., വയനാട് - 673591', n_religion:'ഹിന്ദു', n_caste:'ഈഴവ', n_purpose:'PSC / ഉദ്യോഗ ആവശ്യത്തിനായി', n_fname:'കൃഷ്ണൻ കെ.പി.', n_fjob:'കൃഷി / കൂലിപ്പണി', n_fsal:'0', n_foth:'96,000', n_mname:'ലീല കെ.പി.', n_mjob:'വീട്ടമ്മ', n_msal:'0', n_moth:'0', n_spouse:'', n_y1:'96,000', n_y2:'1,02,000', n_y3:'1,10,000', n_land:'തണ്ടപ്പേർ നം. 2410, വിസ്തീർണ്ണം 12 സെന്റ് (ഭൂപരിഷ്കരണ പരിധിക്കുള്ളിൽ)'}
   };
   var s = samples[mode];
   Object.keys(s).forEach(function(k){ var el = document.getElementById(k); if(el) el.value = s[k]; });
-  if(mode === 'bdreg'){ var rb = document.getElementById('r_typeB'); if(rb) rb.checked = true; bdToggle(); }
+  if(mode === 'bdreg'){ var rb = document.getElementById('r_typeB'); if(rb) rb.checked = true; ['r_pgF','r_pgM'].forEach(function(id){ var x = document.getElementById(id); if(x) x.checked = true; }); bdToggle(); }
   if(manualEdit) setManualEdit(false);
   updateHighlights(); renderPreview(); saveState(); toast('സാമ്പിൾ വിവരങ്ങൾ നിറച്ചു');
 });
