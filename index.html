@@ -494,7 +494,7 @@ details.opt-sec .og{margin-top:12px}
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>അവകാശവിചാരണ പോക്കുവരവ് നോട്ടീസ് — വില്ലേജ് ഓഫീസ്</title>
+<title>അവകാശവിചാരണ പോക്കുവരവ് — നോട്ടീസ് &amp; ഉത്തരവ് — വില്ലേജ് ഓഫീസ്</title>
 <style>
 :root{
   --bg:#FBE9D0;
@@ -743,41 +743,94 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
   }
   .blank{color:#000!important}
 }
+
+/* ---- v2: heirs table, order, doc tabs ---- */
+.heir-card{border:1.5px solid var(--line);border-radius:11px;padding:8px 9px;background:var(--soft)}
+.heir-card.off{opacity:.62}
+.hc-row{display:grid;grid-template-columns:28px 1fr 74px 150px 34px;gap:6px;align-items:center}
+.hc-row input{border:1.5px solid var(--line2);border-radius:9px;padding:7px 9px;background:#fff;color:var(--ink);min-height:38px;width:100%;min-width:0}
+.hc-row input.empty-hi{background:var(--warn-bg);border-color:#e8b34b}
+.hc-chk{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 0 34px;font-size:13px;font-weight:700;color:var(--sub)}
+.hc-chk label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.hc-chk input{width:17px;height:17px;accent-color:var(--brand)}
+.hc-head{display:grid;grid-template-columns:28px 1fr 74px 150px 34px;gap:6px;font-size:12px;font-weight:800;color:var(--muted);padding:0 9px}
+.old-row{display:grid;grid-template-columns:28px 1fr 90px 110px 1fr 34px;gap:6px;align-items:center;margin-bottom:6px}
+.old-row input,.old-row select{border:1.5px solid var(--line2);border-radius:9px;padding:6px 8px;background:#fff;color:var(--ink);min-height:36px;width:100%;min-width:0}
+.old-row input.empty-hi{background:var(--warn-bg);border-color:#e8b34b}
+.old-head{display:grid;grid-template-columns:28px 1fr 90px 110px 1fr 34px;gap:6px;font-size:12px;font-weight:800;color:var(--muted)}
+.tot-line{font-size:13px;color:var(--sub);margin:4px 0 0;font-weight:700}
+.doc-tabs{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+.doc-tabs button{flex:1;min-width:150px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line2);background:#fff;color:var(--brand2);font-weight:800;font-size:14px}
+.doc-tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.hint2{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.h-tbl{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:11pt;line-height:1.5}
+.h-tbl th,.h-tbl td{border:1px solid #000;padding:6px 8px;vertical-align:middle}
+.h-tbl th{font-weight:700;text-align:center}
+.h-tbl td.c{text-align:center}
+.o-title{text-align:center;font-size:14pt;font-weight:700;margin:0}
+.o-hajar{text-align:center;font-weight:700;margin:2px 0 14px}
+.o-meta{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:8px 0 6px;line-height:1.7}
+.o-meta .k{font-weight:600;white-space:nowrap}
+.o-reads div{margin:0 0 2px}
+.o-sep{text-align:center;letter-spacing:.2em;margin:2px 0 10px}
+.a4-page{line-height:1.6;font-size:11pt}
+.a4-page .n-title{margin:8px 0 4px}
+.a4-page .n-foot{font-size:10.5pt}
+.h-tbl{font-size:10.5pt;margin:4px 0 10px}
+@media print{ .a4-page{padding:0 2mm!important} }
+@page{size:A4;margin:10mm 13mm 9mm}
+.n-foot li{margin:0}
+.o-end{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:10px;break-inside:avoid}
+.o-end .n-foot{margin-top:28px}
+.o-end .n-sign{margin-top:0}
+.o-hajar{margin-bottom:8px}
+.o-meta{line-height:1.5}
+.a4-page .n-p{margin-bottom:8px}
+.a4-page .n-sign{margin-top:14px}
+.a4-page .n-sign-space{height:28px}
+.a4-page .n-foot{margin-top:10px;line-height:1.55}
+.h-tbl th,.h-tbl td{padding:4px 8px}
+@media print{ [data-noprint-hint]{display:none!important} }
+@media (max-width:600px){
+  .hc-row,.hc-head{grid-template-columns:24px 1fr 60px 34px}
+  .hc-row .hc-rel{grid-column:2 / span 2}
+  .hc-head span:nth-child(4){display:none}
+  .old-row,.old-head{grid-template-columns:24px 1fr 70px 34px}
+  .old-row .o-unit,.old-row .o-type,.old-head .o-unit,.old-head .o-type{grid-column:2 / span 2}
+}
 </style>
 </head>
 <body>
 
 <header class="top no-print">
   <button type="button" class="hbtn" id="btnBackEoffice" title="കത്തുകൾ, റിപ്പോർട്ടുകൾ &amp; നോട്ടീസിലേക്ക് മടങ്ങുക">← കത്തുകൾ, റിപ്പോർട്ടുകൾ &amp; നോട്ടീസ്</button>
-  <h1>📋 ഡിജിറ്റൽ സർവ്വെ / അവകാശ പോക്കുവരവ് നോട്ടീസ്
-    <small>ഡിജിറ്റൽ സർവ്വെ കഴിഞ്ഞ വില്ലേജുകളിലെ പോക്കുവരവിനും അവകാശ പോക്കുവരവിനുമുള്ള പൊതു നോട്ടീസ് (ചട്ടം 1966, നിയമം 27)</small>
+  <h1>📋 അവകാശ വിചാരണ പോക്കുവരവ് — നോട്ടീസ് &amp; ഉത്തരവ്
+    <small>ഒരിക്കൽ വിവരങ്ങൾ നൽകിയാൽ നോട്ടീസും (ചട്ടം 27) നോട്ടീസ് കാലാവധിക്ക് ശേഷമുള്ള പോക്കുവരവ് ഉത്തരവും (നടപടി ക്രമം) കിട്ടും</small>
   </h1>
   <button type="button" class="hbtn" id="btnSample" title="സാമ്പിൾ വിവരങ്ങൾ നിറയ്ക്കുക">✨ സാമ്പിൾ</button>
   <button type="button" class="hbtn" id="btnReset" title="അപേക്ഷാ വിവരങ്ങൾ മായ്ച്ച് പുതിയത് തുടങ്ങുക">🧹 പുതിയത്</button>
-  <button type="button" class="hbtn" id="btnCopy" title="നോട്ടീസ് ടെക്സ്റ്റ് കോപ്പി ചെയ്യുക">📋 കോപ്പി</button>
+  <button type="button" class="hbtn" id="btnCopy" title="കാണിക്കുന്ന രേഖയുടെ ടെക്സ്റ്റ് കോപ്പി ചെയ്യുക">📋 കോപ്പി</button>
   <button type="button" class="hbtn pri" id="btnPrintTop" title="പ്രിന്റ് / PDF എടുക്കുക (Ctrl+P)">🖨️ പ്രിന്റ് / PDF</button>
 </header>
 
 <div id="viewBar" class="no-print">
   <button type="button" class="on" data-mode="entry">✏️ 1. വിവരങ്ങൾ നൽകുക</button>
-  <button type="button" data-mode="view">👁️ 2. നോട്ടീസ് കാണുക / പ്രിന്റ്</button>
+  <button type="button" data-mode="view">👁️ 2. നോട്ടീസ് / ഉത്തരവ് കാണുക</button>
 </div>
 
 <main class="split mode-entry" id="mainWrap">
-  <!-- LEFT: FORM PANE -->
   <section id="formPane" class="no-print">
 
-    <!-- Card 1: Office & Notice Header -->
     <div class="card">
       <h2><span class="num">1</span> ഓഫീസ് &amp; നോട്ടീസ് വിവരങ്ങൾ</h2>
       <div class="g3">
-        <label class="f">നമ്പർ (No)
-          <input type="text" id="noticeNo" placeholder="ഉദാ: 124/2026">
+        <label class="f">നോട്ടീസ് നമ്പർ
+          <input type="text" id="noticeNo" placeholder="ഉദാ: 25/2026">
         </label>
         <label class="f">വില്ലേജ് ഓഫീസ്
           <input type="text" id="offVillage" placeholder="വില്ലേജിന്റെ പേര്">
         </label>
-        <label class="f">തീയ്യതി
+        <label class="f">നോട്ടീസ് തീയ്യതി
           <input type="date" id="noticeDate">
         </label>
         <label class="f">താലൂക്ക്
@@ -792,40 +845,32 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
       </div>
     </div>
 
-    <!-- Card 2: Property Survey Details -->
     <div class="card">
       <h2><span class="num">2</span> ഭൂമിയുടെ സർവ്വെ വിവരങ്ങൾ</h2>
-      <div class="subsec-title">പഴയ സർവ്വെ പ്രകാരം</div>
-      <div class="g3">
-        <label class="f">പഴയ സർവ്വെ നമ്പർ
-          <input type="text" id="oldSurvey" placeholder="ഉദാ: 245/2">
-        </label>
-        <label class="f">വിസ്തീർണ്ണം (ആർ)
-          <input type="text" id="oldArea" placeholder="ഉദാ: 12.50">
-        </label>
-        <label class="f">ഭൂമിയുടെ തരം
-          <select id="oldLandType">
-            <option value="പുരയിടം">പുരയിടം</option>
-            <option value="നിലം">നിലം</option>
-            <option value="സ്വഭാവ വ്യതിയാനം നടത്തിയ പുരയിടം">സ്വഭാവ വ്യതിയാനം നടത്തിയ പുരയിടം</option>
-          </select>
+      <div class="subsec-title">പഴയ സർവ്വെ പ്രകാരം (ഒന്നിലധികം ഉണ്ടെങ്കിൽ “+” അമർത്തുക)</div>
+      <div class="old-head"><span></span><span>പഴയ സർവ്വെ നമ്പർ</span><span>വിസ്തീർണ്ണം</span><span class="o-unit">അളവ്</span><span class="o-type">ഭൂമിയുടെ തരം</span><span></span></div>
+      <div id="oldList"></div>
+      <button type="button" class="add-btn" id="btnAddOld">+ മറ്റൊരു പഴയ സർവ്വെ നമ്പർ ചേർക്കുക</button>
+      <div class="tot-line" id="oldTotLine"></div>
+      <div class="g2" style="margin-top:8px">
+        <label class="f">ആകെ വിസ്തീർണ്ണം (ആർ) — മാറ്റണമെങ്കിൽ മാത്രം
+          <input type="text" id="oldTotal" placeholder="ഒഴിച്ചിട്ടാൽ തനിയെ കൂട്ടും">
         </label>
       </div>
-
       <div class="subsec">
         <div class="subsec-title">ഡിജിറ്റൽ സർവ്വെ പ്രകാരം</div>
         <div class="g2">
           <label class="f">തണ്ടപ്പേർ നമ്പർ
-            <input type="text" id="thandaper" placeholder="ഉദാ: 4512">
+            <input type="text" id="thandaper" placeholder="ഉദാ: 60">
           </label>
           <label class="f">ബ്ലോക്ക് നമ്പർ
-            <input type="text" id="blockNo" placeholder="ഉദാ: 14">
+            <input type="text" id="blockNo" placeholder="ഉദാ: 3">
           </label>
           <label class="f">ഡിജിറ്റൽ സർവ്വെ നമ്പർ
-            <input type="text" id="newSurvey" placeholder="ഉദാ: 112/4">
+            <input type="text" id="newSurvey" placeholder="ഉദാ: 35">
           </label>
           <label class="f">വിസ്തീർണ്ണം (ആർ)
-            <input type="text" id="newArea" placeholder="ഉദാ: 12.50">
+            <input type="text" id="newArea" placeholder="ഉദാ: 14.12">
           </label>
           <label class="f span2">ഭൂമിയുടെ തരം (ഡിജിറ്റൽ സർവ്വെ)
             <select id="newLandType">
@@ -838,18 +883,17 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
       </div>
     </div>
 
-    <!-- Card 3: Deceased Owner & Deed Details -->
     <div class="card">
       <h2><span class="num">3</span> പരേതനായ/പരേതയായ ഉടമയുടെ &amp; ആധാര വിവരങ്ങൾ</h2>
       <div class="g2">
-        <label class="f">വില്ലേജ് (വിലാസം)
-          <input type="text" id="ownerVillage" placeholder="ഉദാ: പുറക്കാടി">
+        <label class="f">വില്ലേജ് / മുറി (വിലാസം)
+          <input type="text" id="ownerVillage" placeholder="ഉദാ: വടക്കേമുറി വില്ലേജ്, ഇരുമ്പൂഴിക്കര മുറി">
         </label>
         <label class="f">വീട്ടുപേര്
-          <input type="text" id="ownerHouse" placeholder="ഉദാ: തറവാട്ടിൽ">
+          <input type="text" id="ownerHouse" placeholder="ഉദാ: വടക്കേ കാലാടത്ത്">
         </label>
         <label class="f">പിതാവിന്റെ / മാതാവിന്റെ / ഭർത്താവിന്റെ പേര്
-          <input type="text" id="parentName" placeholder="ഉദാ: രാമൻ നായർ">
+          <input type="text" id="parentName" placeholder="ഉദാ: കണ്ണൻ">
         </label>
         <label class="f">ബന്ധം
           <select id="ownerRel">
@@ -859,52 +903,57 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
             <option value="ഭർത്താവ്">ഭർത്താവ്</option>
           </select>
         </label>
-        <label class="f">പരേതന്റെ/പരേതയുടെ സംബോധന
+        <label class="f">ആധാരത്തിലെ ഉടമയുടെ പേര് (ആധാരത്തിൽ ഉള്ളതുപോലെ)
+          <input type="text" id="deedOwner" placeholder="ഒഴിച്ചിട്ടാൽ പരേതന്റെ പേര്">
+        </label>
+        <label class="f">സബ് രജിസ്ട്രാർ ഓഫീസ്
+          <input type="text" id="sroName" placeholder="ഉദാ: വൈക്കം">
+        </label>
+        <label class="f">ആധാര തീയതി
+          <input type="date" id="deedDate">
+        </label>
+        <label class="f">ആധാര നമ്പർ
+          <input type="text" id="deedNo" placeholder="ഉദാ: 8559/1973">
+        </label>
+        <label class="f">തണ്ടപ്പേർ കക്ഷി (പരേതൻ/പരേത) — സംബോധന
           <select id="deceasedSal">
             <option value="ശ്രീ.">ശ്രീ. (പരേതനായ)</option>
             <option value="ശ്രീമതി.">ശ്രീമതി. (പരേതയായ)</option>
           </select>
         </label>
         <label class="f">പരേതന്റെ/പരേതയുടെ പേര്
-          <input type="text" id="deceasedName" placeholder="ഉദാ: ഭവാനിയമ്മ">
+          <input type="text" id="deceasedName" placeholder="ഉദാ: പത്മനാഭൻ">
         </label>
         <label class="f">മരണ തീയതി
           <input type="date" id="deathDate">
         </label>
-        <label class="f">സബ് രജിസ്ട്രാർ ഓഫീസ്
-          <input type="text" id="sroName" placeholder="ഉദാ: പുൽപ്പള്ളി">
-        </label>
-        <label class="f">ആധാര തീയതി
-          <input type="date" id="deedDate">
-        </label>
-        <label class="f">ആധാര നമ്പർ
-          <input type="text" id="deedNo" placeholder="ഉദാ: 1456/1998">
-        </label>
       </div>
     </div>
 
-    <!-- Card 4: Heirs -->
     <div class="card">
-      <h2><span class="num">4</span> അവകാശികളുടെ വിവരങ്ങൾ</h2>
+      <h2><span class="num">4</span> അപേക്ഷകനും അവകാശികളും</h2>
       <div class="g2">
-        <label class="f">അവകാശികളുടെ ബന്ധം
-          <input type="text" id="heirRelText" value="മക്കൾ" placeholder="ഉദാ: മക്കൾ / ഭാര്യയും മക്കളും">
+        <label class="f">അപേക്ഷകന്റെ പേര് (അവകാശി)
+          <input type="text" id="applicant" list="heirNames" placeholder="ഉദാ: ശ്രീമതി. തിലോത്തമ">
+          <datalist id="heirNames"></datalist>
         </label>
-        <label class="f">പോക്കുവരവ് രീതി
-          <select id="mutationMode">
-            <option value="joint">കൂട്ടായ പേരിൽ</option>
-            <option value="single">തനിച്ച് പേരിൽ</option>
-          </select>
+        <label class="f">ഫാമിലി മെമ്പർഷിപ്പ് സർട്ടിഫിക്കറ്റ് നൽകിയത്
+          <input type="text" id="fmcBy" placeholder="ഒഴിച്ചിട്ടാൽ: ഈ വില്ലേജ് ഓഫീസറുടെ">
+        </label>
+        <label class="f">ഫാമിലി മെമ്പർഷിപ്പ് സർട്ടിഫിക്കറ്റ് തീയതി
+          <input type="date" id="fmcDate">
         </label>
       </div>
       <div class="subsec">
-        <div class="subsec-title">അവകാശികളുടെ പേരുകൾ</div>
+        <div class="subsec-title">അവകാശികൾ — നോട്ടീസിലും ഉത്തരവിലും പട്ടികയായി വരും</div>
+        <div class="hc-head"><span></span><span>പേര്</span><span>വയസ്സ്</span><span>പരേതനുമായുള്ള ബന്ധം</span><span></span></div>
         <div class="heir-list" id="heirList"></div>
+        <datalist id="relList"><option value="ഭാര്യ"><option value="ഭർത്താവ്"><option value="മകൻ"><option value="മകൾ"><option value="മാതാവ്"><option value="പിതാവ്"><option value="സഹോദരൻ"><option value="സഹോദരി"><option value="ചെറുമകൻ (മകന്റെ മകൻ)"><option value="ചെറുമകൾ (മകന്റെ മകൾ)"></datalist>
         <button type="button" class="add-btn" id="btnAddHeir">+ മറ്റൊരു അവകാശിയെ ചേർക്കുക</button>
+        <p class="hint2">ഓരോ അവകാശിക്കും താഴെ <b>📢 നോട്ടീസിൽ</b>, <b>📜 ഉത്തരവിൽ</b> എന്നിങ്ങനെ രണ്ട് ടിക്ക് ഉണ്ട്. ഉത്തരവിൽ ആരെയെങ്കിലും ഒഴിവാക്കാൻ “ഉത്തരവിൽ” ടിക്ക് മാറ്റുക. ഉത്തരവിൽ മാത്രം പുതിയ ഒരാളെ ചേർക്കാൻ, പുതിയ അവകാശിയെ ചേർത്ത് “നോട്ടീസിൽ” ടിക്ക് മാറ്റുക.</p>
       </div>
     </div>
 
-    <!-- Card 5: Notice Period & Copy To -->
     <div class="card">
       <h2><span class="num">5</span> നോട്ടീസ് കാലാവധി &amp; പകർപ്പ്</h2>
       <div class="g2">
@@ -921,7 +970,7 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
           <input type="text" id="copySro" placeholder="സ്ഥലം">
         </label>
         <label class="f">തദ്ദേശ സ്ഥാപനം (സ്ഥലം)
-          <input type="text" id="copyPanchayat" placeholder="ഉദാ: മീനങ്ങാടി">
+          <input type="text" id="copyPanchayat" placeholder="ഉദാ: ഉദയനാപുരം">
         </label>
         <label class="f">തദ്ദേശ സ്ഥാപന തരം
           <select id="localBodyType">
@@ -930,21 +979,51 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
             <option value="കോർപ്പറേഷൻ ഓഫീസ്">കോർപ്പറേഷൻ ഓഫീസ്</option>
           </select>
         </label>
-        <label class="f span2">താലൂക്ക് ഓഫീസ് (പകർപ്പ്)
+        <label class="f span2">താലൂക്ക് (പകർപ്പ്)
           <input type="text" id="copyTaluk" placeholder="താലൂക്കിന്റെ പേര്">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">6</span> 📜 പോക്കുവരവ് ഉത്തരവ് (നോട്ടീസ് കാലാവധി കഴിഞ്ഞ്)</h2>
+      <div class="g3">
+        <label class="f">ഉത്തരവ് നമ്പർ
+          <input type="text" id="orderNo" placeholder="ഒഴിച്ചിട്ടാൽ നോട്ടീസ് നമ്പർ">
+        </label>
+        <label class="f">ഉത്തരവ് തീയതി
+          <input type="date" id="orderDate">
+        </label>
+        <label class="f">ഹാജർ (ഓഫീസറുടെ പേര്)
+          <input type="text" id="hajar" placeholder="ഉദാ: ഷൈൻ ബോബി യു. പി.">
+        </label>
+        <label class="f span2">അപേക്ഷകന്റെ വിലാസം (വായന 1-ൽ)
+          <input type="text" id="appAddr" placeholder="ഉദാ: ഉദയനാപുരം വില്ലേജിൽ പടിഞ്ഞാറേക്കര കരയിൽ മഠത്തിൽ വീട്ടിൽ">
+        </label>
+        <label class="f">അപേക്ഷ തീയതി
+          <input type="date" id="appDate">
+        </label>
+        <label class="f span3">മറ്റ് വായനകൾ (ഓരോന്നും പുതിയ വരിയിൽ — ഉദാ: ഉത്തരവ്)
+          <textarea id="extraReads" rows="2" placeholder="ഉദാ: ഉത്തരവ് നം. GO(Rt) No 677/2026/RD തീയതി 15/03/2026"></textarea>
+        </label>
+        <label class="f span3">ഉത്തരവിൽ കൂടുതലായി ചേർക്കാനുള്ളത് (വേണമെങ്കിൽ)
+          <textarea id="orderNote" rows="2" placeholder="ഉദാ: അവകാശികളിൽ ശ്രീമതി. ... സമ്മതപത്രം മുഖേന അവകാശം ഒഴിഞ്ഞിട്ടുള്ളതിനാൽ ടിയാളെ ഒഴിവാക്കിയിട്ടുള്ളതാണ്."></textarea>
         </label>
       </div>
     </div>
 
   </section>
 
-  <!-- RIGHT: LIVE A4 PREVIEW PANE -->
   <section id="previewPane">
     <div class="pv-bar no-print">
-      <b>📄 നോട്ടീസ് പ്രിവ്യൂ (A4)</b>
+      <div class="doc-tabs" id="docTabs">
+        <button type="button" data-doc="notice" class="on">📢 നോട്ടീസ്</button>
+        <button type="button" data-doc="order">📜 പോക്കുവരവ് ഉത്തരവ് (നടപടി ക്രമം)</button>
+      </div>
+      <b id="pvTitle">📄 പ്രിവ്യൂ (A4)</b>
       <button type="button" class="btn" id="zOut" title="ചെറുതാക്കുക">−</button>
       <button type="button" class="btn" id="zIn" title="വലുതാക്കുക">+</button>
-      <button type="button" class="btn" id="btnEditMode" title="നോട്ടീസിലെ വാക്കുകൾ നേരിട്ട് തിരുത്തുക">✏️ നേരിട്ട് തിരുത്തുക</button>
+      <button type="button" class="btn" id="btnEditMode" title="രേഖയിലെ വാക്കുകൾ നേരിട്ട് തിരുത്തുക">✏️ നേരിട്ട് തിരുത്തുക</button>
       <button type="button" class="btn ok" id="btnPrint">🖨️ പ്രിന്റ് / PDF</button>
     </div>
 
@@ -971,242 +1050,265 @@ var STORAGE_KEY = 'vo_pokkuvaravu_notice_v1';
 var $ = function(s){ return document.querySelector(s); };
 var FIELD_IDS = [
   'noticeNo','offVillage','noticeDate','offTaluk','propVillage','ruleYear',
-  'oldSurvey','oldArea','oldLandType','thandaper','blockNo','newSurvey','newArea','newLandType',
-  'ownerVillage','ownerHouse','parentName','ownerRel','deceasedSal','deceasedName',
-  'deathDate','sroName','deedDate','deedNo','heirRelText','mutationMode',
-  'noticeDays','voPlace','partyName','copySro','copyPanchayat','localBodyType','copyTaluk'
+  'oldTotal','thandaper','blockNo','newSurvey','newArea','newLandType',
+  'ownerVillage','ownerHouse','parentName','ownerRel','deedOwner','deceasedSal','deceasedName',
+  'deathDate','sroName','deedDate','deedNo','applicant','fmcBy','fmcDate',
+  'noticeDays','voPlace','partyName','copySro','copyPanchayat','localBodyType','copyTaluk',
+  'orderNo','orderDate','hajar','appAddr','appDate','extraReads','orderNote'
 ];
+var OPTIONAL = ['partyName','oldTotal','deedOwner','fmcBy','orderNo','extraReads','orderNote','appDate'];
 
-var heirs = [
-  {sal:'ശ്രീ.', name:''},
-  {sal:'ശ്രീമതി.', name:''},
-  {sal:'ശ്രീ.', name:''}
-];
-
+function blankHeir(rel){ return {name:'', age:'', rel:rel || '', n:true, o:true}; }
+function blankOld(){ return {sy:'', area:'', unit:'are', type:'പുരയിടം'}; }
+var heirs = [blankHeir('ഭാര്യ'), blankHeir('മകൻ'), blankHeir('മകൾ')];
+var oldRows = [blankOld()];
+var doc = 'notice';
 var manualEdit = false;
 var zoom = 1;
 var toastTimer = null;
 
 function toast(msg){
-  var t = $('#toast');
-  t.textContent = msg;
-  t.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2400);
+  var t = $('#toast'); t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastTimer); toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 2400);
 }
-
-function esc(s){
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-  });
-}
-
-function todayIso(){
-  var d = new Date();
-  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
-}
-
-function fmtDate(iso){
-  if(!iso) return '';
-  var p = String(iso).split('-');
-  return p.length === 3 ? (p[2] + '/' + p[1] + '/' + p[0]) : iso;
-}
-
-function val(id){
-  var el = document.getElementById(id);
-  return el ? String(el.value || '').trim() : '';
-}
-
-function ph(text, dots){
-  var s = String(text || '').trim();
-  return s ? esc(s) : '<span class="blank">' + (dots || '…………………') + '</span>';
-}
-
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function todayIso(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+function fmtDate(iso){ if(!iso) return ''; var p = String(iso).split('-'); return p.length === 3 ? (p[2] + '/' + p[1] + '/' + p[0]) : iso; }
+function val(id){ var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+function ph(text, dots){ var s = String(text || '').trim(); return s ? esc(s) : '<span class="blank">' + (dots || '…………………') + '</span>'; }
 function mlPossessive(name){
   var s = String(name || '').trim();
   if(!s) return '<span class="blank">…………………………</span>';
   if(/[ൻം]$/.test(s)) return esc(s.slice(0,-1) + 'ന്റെ');
   if(/ർ$/.test(s)) return esc(s + 'ുടെ');
-  if(/[അആഇഈഉഊഎഏഐഒഓഔാിീുൂെേൈൊോൗമയവലളരഴനഞണതദധപബഭകഗചജടഡസശഷഹ]$/.test(s)) return esc(s + 'യുടെ');
+  if(/ൾ$/.test(s)) return esc(s.slice(0,-1) + 'ളുടെ');
+  if(/ൽ$/.test(s)) return esc(s.slice(0,-1) + 'ലിന്റെ');
+  if(/[ിീെേൈ]$/.test(s)) return esc(s + 'യുടെ');
+  if(/്$/.test(s)) return esc(s.slice(0,-1) + 'ിന്റെ');
   return esc(s + 'യുടെ');
 }
-
 function cleanLocalBody(raw, type){
   var s = String(raw || '').trim();
   if(!s) return '<span class="blank">…………………………</span> ' + esc(type);
   if(/പഞ്ചായത്ത്|നഗരസഭ|കോർപ്പറേഷൻ|മുനിസിപ്പാലിറ്റി/.test(s)) return esc(s);
   return esc(s) + ' ' + esc(type);
 }
+function locLb(s){
+  if(/ഓഫീസ്$/.test(s)) return s.replace(/ഓഫീസ്$/, 'ഓഫീസിലും');
+  if(/പഞ്ചായത്ത്$/.test(s)) return s.replace(/പഞ്ചായത്ത്$/, 'പഞ്ചായത്തിലും');
+  if(/നഗരസഭ$/.test(s)) return s + 'യിലും';
+  return s + 'ലും';
+}
+function num(s){ var n = parseFloat(String(s || '').replace(/,/g, '')); return isNaN(n) ? null : n; }
+function fmtNum(n){ return String(Math.round(n * 10000) / 10000); }
 
-function renderHeirsForm(){
-  var box = $('#heirList');
-  box.innerHTML = '';
-  heirs.forEach(function(h, idx){
-    var row = document.createElement('div');
-    row.className = 'heir-row';
+/* ---------- പഴയ സർവ്വെ നമ്പറുകൾ ---------- */
+function renderOldForm(){
+  var box = $('#oldList'); box.innerHTML = '';
+  oldRows.forEach(function(r, i){
+    var row = document.createElement('div'); row.className = 'old-row';
     row.innerHTML =
-      '<span class="heir-idx">' + (idx + 1) + '</span>' +
-      '<select data-hi="' + idx + '" data-hk="sal">' +
-        '<option value="ശ്രീ."' + (h.sal === 'ശ്രീ.' ? ' selected' : '') + '>ശ്രീ.</option>' +
-        '<option value="ശ്രീമതി."' + (h.sal === 'ശ്രീമതി.' ? ' selected' : '') + '>ശ്രീമതി.</option>' +
-        '<option value="കുമാരി."' + (h.sal === 'കുമാരി.' ? ' selected' : '') + '>കുമാരി.</option>' +
-        '<option value=""' + (!h.sal ? ' selected' : '') + '>(ഇല്ല)</option>' +
-      '</select>' +
-      '<input type="text" data-hi="' + idx + '" data-hk="name" value="' + esc(h.name) + '" placeholder="അവകാശി ' + (idx + 1) + '-ന്റെ പേര്" class="' + (h.name.trim() ? '' : 'empty-hi') + '">' +
-      '<button type="button" class="heir-del" data-hdel="' + idx + '" title="നീക്കം ചെയ്യുക"' + (heirs.length <= 1 ? ' disabled style="opacity:.35;cursor:default"' : '') + '>✕</button>';
+      '<span class="heir-idx">' + (i + 1) + '</span>' +
+      '<input type="text" data-oi="' + i + '" data-ok="sy" value="' + esc(r.sy) + '" placeholder="ഉദാ: 142/15" class="' + (r.sy.trim() ? '' : 'empty-hi') + '">' +
+      '<input type="text" data-oi="' + i + '" data-ok="area" value="' + esc(r.area) + '" placeholder="ഉദാ: 2.20" inputmode="decimal" class="' + (r.area.trim() ? '' : 'empty-hi') + '">' +
+      '<select class="o-unit" data-oi="' + i + '" data-ok="unit"><option value="are"' + (r.unit !== 'sqm' ? ' selected' : '') + '>ആർ</option><option value="sqm"' + (r.unit === 'sqm' ? ' selected' : '') + '>സ്ക്വയർ മീറ്റർ</option></select>' +
+      '<select class="o-type" data-oi="' + i + '" data-ok="type">' + ['പുരയിടം','നിലം','സ്വഭാവ വ്യതിയാനം നടത്തിയ പുരയിടം'].map(function(t){ return '<option' + (r.type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select>' +
+      '<button type="button" class="heir-del" data-odel="' + i + '" title="നീക്കം ചെയ്യുക"' + (oldRows.length <= 1 ? ' disabled style="opacity:.35;cursor:default"' : '') + '>✕</button>';
     box.appendChild(row);
   });
+  updateTotLine();
+}
+function oldTotalAre(){
+  var t = 0, any = false;
+  oldRows.forEach(function(r){ var n = num(r.area); if(n == null) return; any = true; t += r.unit === 'sqm' ? n / 100 : n; });
+  return any ? t : null;
+}
+function updateTotLine(){
+  var t = oldTotalAre(), el = $('#oldTotLine');
+  el.textContent = (oldRows.length > 1 && t != null) ? 'ആകെ (തനിയെ കൂട്ടിയത്): ' + fmtNum(t) + ' ആർ' : '';
+}
+function oldDesc(){
+  var rows = oldRows.filter(function(r){ return r.sy.trim() || r.area.trim(); });
+  if(!rows.length) rows = [blankOld()];
+  var parts = rows.map(function(r){
+    return ph(r.sy, '…………') + ' ൽ പെട്ട ' + ph(r.area, '…………') + ' ' + (r.unit === 'sqm' ? 'സ്ക്വയർ മീറ്റർ' : 'ആർ') + ' ' + esc(r.type || 'പുരയിടം');
+  });
+  var total = val('oldTotal') || (oldTotalAre() != null ? fmtNum(oldTotalAre()) : '');
+  if(rows.length === 1) return 'പഴയ സർവ്വെ നമ്പർ ' + parts[0] + ' വസ്തു';
+  return 'പഴയ സർവ്വെ നമ്പർ ' + parts.join(', ') + ' ഉൾപ്പെടെ ആകെ ' + ph(total, '…………') + ' ആർ വസ്തു';
 }
 
-function buildHeirsNumbered(){
-  return heirs.map(function(h, i){
-    var nm = (h.name || '').trim();
-    var sal = h.sal ? esc(h.sal) + ' ' : '';
-    if(!nm) return '(' + (i+1) + ') ' + sal + '<span class="blank">………………………………</span>';
-    return '(' + (i+1) + ') ' + sal + esc(nm);
-  }).join(', ');
-}
-
-function buildHeirsPlain(){
-  var filled = heirs.filter(function(h){ return (h.name || '').trim(); });
-  if(!filled.length) return '<span class="blank">…………………………………………………………</span>';
-  return filled.map(function(h){
-    var sal = h.sal ? esc(h.sal) + ' ' : '';
-    return sal + esc(h.name.trim());
-  }).join(', ');
-}
-
-function renderPreview(){
-  if(manualEdit) return;
-
-  var noticeNo = val('noticeNo');
-  var offVillage = val('offVillage');
-  var noticeDate = fmtDate(val('noticeDate'));
-  var offTaluk = val('offTaluk');
-  var propVillage = val('propVillage') || offVillage;
-  var ruleYear = val('ruleYear') || '1966';
-
-  var oldSurvey = val('oldSurvey');
-  var oldArea = val('oldArea');
-  var oldLandType = val('oldLandType') || 'പുരയിടം';
-
-  var thandaper = val('thandaper');
-  var blockNo = val('blockNo');
-  var newSurvey = val('newSurvey');
-  var newArea = val('newArea');
-  var newLandType = val('newLandType') || 'പുരയിടം';
-
-  var ownerVillage = val('ownerVillage') || propVillage;
-  var ownerHouse = val('ownerHouse');
-  var parentName = val('parentName');
-  var ownerRel = val('ownerRel') || 'മകൻ';
-
-  var deceasedSal = val('deceasedSal') || 'ശ്രീ.';
-  var deceasedName = val('deceasedName');
-  var deathDate = fmtDate(val('deathDate'));
-  var sroName = val('sroName');
-  var deedDate = fmtDate(val('deedDate'));
-  var deedNo = val('deedNo');
-
-  var heirRelText = val('heirRelText') || 'മക്കൾ';
-  var mutationMode = val('mutationMode') || 'joint';
-  var filledHeirsCount = heirs.filter(function(h){ return (h.name || '').trim(); }).length;
-  var isSingle = (mutationMode === 'single') || (filledHeirsCount === 1 && heirs.length === 1);
-
-  var noticeDays = val('noticeDays') || '15';
-  var voPlace = val('voPlace') || offVillage;
-  var partyName = val('partyName');
-  var copySro = val('copySro') || sroName;
-  var copyPanchayat = val('copyPanchayat');
-  var localBodyType = val('localBodyType') || 'ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്';
-  var copyTaluk = val('copyTaluk') || offTaluk;
-
-  var latePrefix = deceasedSal === 'ശ്രീമതി.' ? 'പരേതയായ ശ്രീമതി.' : 'പരേതനായ ശ്രീ.';
-  var deceasedFull = deceasedName ? (esc(deceasedSal) + ' ' + esc(deceasedName)) : (esc(deceasedSal) + ' <span class="blank">…………………………</span>');
-  var deceasedPoss = deceasedName ? (esc(deceasedSal) + ' ' + mlPossessive(deceasedName)) : (esc(deceasedSal) + ' <span class="blank">…………………………</span>');
-  var lateDeceasedPoss = deceasedName ? (esc(latePrefix) + ' ' + mlPossessive(deceasedName)) : (esc(latePrefix) + ' <span class="blank">…………………………</span>');
-
-  var modePhrase1 = isSingle ? 'എന്നയാളുടെ പേരിൽ' : 'എന്നിവർക്ക് കൂട്ടായ പേരിൽ';
-  var modePhrase2 = isSingle ? 'എന്നയാളുടെ പേരിൽ' : 'എന്നിവർ പേരിൽ';
-
-  var html =
-    '<div class="n-top">' +
-      '<div class="n-no">No: ' + ph(noticeNo, '………………') + '</div>' +
-      '<div class="n-office">' +
-        '<div>വില്ലേജ് ഓഫീസ്, ' + ph(offVillage, '…………………………') + '</div>' +
-        '<div>തീയ്യതി: ' + ph(noticeDate, '…………………') + '</div>' +
+/* ---------- അവകാശികൾ ---------- */
+function renderHeirsForm(){
+  var box = $('#heirList'); box.innerHTML = '';
+  heirs.forEach(function(h, i){
+    var c = document.createElement('div');
+    c.className = 'heir-card' + (!h.n && !h.o ? ' off' : '');
+    c.innerHTML =
+      '<div class="hc-row">' +
+        '<span class="heir-idx">' + (i + 1) + '</span>' +
+        '<input type="text" data-hi="' + i + '" data-hk="name" value="' + esc(h.name) + '" placeholder="അവകാശി ' + (i + 1) + '-ന്റെ പേര്" class="' + (h.name.trim() ? '' : 'empty-hi') + '">' +
+        '<input type="text" data-hi="' + i + '" data-hk="age" value="' + esc(h.age) + '" placeholder="വയസ്സ്" inputmode="numeric" class="' + (String(h.age).trim() ? '' : 'empty-hi') + '">' +
+        '<input type="text" class="hc-rel' + (h.rel.trim() ? '' : ' empty-hi') + '" data-hi="' + i + '" data-hk="rel" value="' + esc(h.rel) + '" placeholder="ബന്ധം" list="relList">' +
+        '<button type="button" class="heir-del" data-hdel="' + i + '" title="നീക്കം ചെയ്യുക"' + (heirs.length <= 1 ? ' disabled style="opacity:.35;cursor:default"' : '') + '>✕</button>' +
       '</div>' +
+      '<div class="hc-chk">' +
+        '<label><input type="checkbox" data-hi="' + i + '" data-hk="n"' + (h.n ? ' checked' : '') + '> 📢 നോട്ടീസിൽ</label>' +
+        '<label><input type="checkbox" data-hi="' + i + '" data-hk="o"' + (h.o ? ' checked' : '') + '> 📜 ഉത്തരവിൽ</label>' +
+      '</div>';
+    box.appendChild(c);
+  });
+  var dl = $('#heirNames');
+  if(dl) dl.innerHTML = heirs.filter(function(h){ return h.name.trim(); }).map(function(h){ return '<option value="' + esc(h.name.trim()) + '">'; }).join('');
+}
+function heirsTable(key, isF){
+  var list = heirs.filter(function(h){ return h[key]; });
+  var relHead = isF ? 'പരേതയുമായുള്ള ബന്ധം' : 'പരേതനുമായുള്ള ബന്ധം';
+  var rows = list.length ? list.map(function(h, i){
+    return '<tr><td class="c">' + (i + 1) + '</td><td>' + ph(h.name, '……………………………') + '</td><td class="c">' + ph(h.age, '……') + '</td><td class="c">' + ph(h.rel, '…………') + '</td></tr>';
+  }).join('') : '<tr><td class="c">1</td><td><span class="blank">……………………………</span></td><td></td><td></td></tr>';
+  return {n:list.length, html:'<table class="h-tbl"><thead><tr><th style="width:15%">ക്രമ നമ്പർ</th><th>പേര്</th><th style="width:14%">വയസ്സ്</th><th style="width:30%">' + relHead + '</th></tr></thead><tbody>' + rows + '</tbody></table>'};
+}
+
+/* ---------- പൊതു വിവരങ്ങൾ ---------- */
+function ctx(){
+  var c = {};
+  c.village = val('offVillage'); c.taluk = val('offTaluk'); c.propVillage = val('propVillage') || c.village;
+  c.ruleYear = val('ruleYear') || '1966';
+  c.isF = val('deceasedSal') === 'ശ്രീമതി.';
+  c.sal = val('deceasedSal') || 'ശ്രീ.';
+  c.dName = val('deceasedName');
+  c.dFull = c.dName ? esc(c.sal) + ' ' + esc(c.dName) : esc(c.sal) + ' <span class="blank">…………………………</span>';
+  c.lateWord = c.isF ? 'പരേതയായ' : 'പരേതനായ';
+  c.latePoss = c.isF ? 'പരേതയുടെ' : 'പരേതന്റെ';
+  c.dPoss = c.dName ? esc(c.sal) + ' ' + mlPossessive(c.dName) : esc(c.sal) + ' <span class="blank">…………………………</span>';
+  c.deedOwner = val('deedOwner');
+  c.newDesc = 'തണ്ടപ്പേർ നമ്പർ ' + ph(val('thandaper'), '…………') + ', ബ്ലോക്ക് ' + ph(val('blockNo'), '……') + ' ൽ സർവ്വേ നമ്പർ ' + ph(val('newSurvey'), '…………') + ' ൽ ' + ph(val('newArea'), '…………') + ' ആർ';
+  c.newType = val('newLandType') || 'പുരയിടം';
+  var tot = num(val('oldTotal')); if(tot == null) tot = oldTotalAre();
+  var na = num(val('newArea'));
+  c.diff = (tot != null && na != null && Math.abs(tot - na) > 0.00001);
+  c.lb = cleanLocalBody(val('copyPanchayat'), val('localBodyType') || 'ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്');
+  c.voPlace = val('voPlace') || c.village;
+  c.copyTaluk = val('copyTaluk') || c.taluk;
+  return c;
+}
+function propertyPara(c){
+  var owner = c.deedOwner ? esc(c.deedOwner) : c.dFull;
+  var fmcBy = val('fmcBy') || ((val('offVillage') ? val('offVillage') + ' ' : '') + 'വില്ലേജ് ഓഫീസറുടെ');
+  return '<p class="n-p">' +
+    ph(c.taluk, '………………………') + ' താലൂക്കിൽ ' + ph(c.propVillage, '………………………') + ' വില്ലേജിൽ ' + oldDesc() + ' ' +
+    ph(val('ownerVillage'), '………………………') + ', ' + ph(val('ownerHouse'), '………………………') + ' വീട്ടിൽ ' + ph(val('parentName'), '………………') + ' ' + esc(val('ownerRel') || 'മകൻ') + ' ' + owner + ' പേർക്ക് ' +
+    ph(val('sroName'), '………………') + ' സബ് രജിസ്ട്രാർ ഓഫീസിലെ ' + ph(fmtDate(val('deedDate')), '………………') + ' തീയതിയിലെ ' + ph(val('deedNo'), '…………') + ' നമ്പർ ആധാര പ്രകാരം സിദ്ധിച്ച് കരം ഒടുക്കി പോന്നിരുന്നതാണ്. ' +
+    'ടി വസ്തുക്കൾ ഡിജിറ്റൽ സർവ്വേ പ്രകാരം ' + c.newDesc + ' ' + esc(c.newType) + ' ആയി ' + (c.diff ? 'വിസ്തീർണ്ണ വ്യത്യാസം വന്നിട്ടുള്ളതുമാണ്' : 'ഉൾപ്പെട്ടിട്ടുള്ളതുമാണ്') + '. ' +
+    'ടി തണ്ടപ്പേർ കക്ഷിയായ ' + c.dFull + ' ' + ph(fmtDate(val('deathDate')), '………………') + ' ന് മരണമടഞ്ഞിട്ടുള്ളതാണ്. ' +
+    'തുടർന്ന് ' + c.latePoss + ' അവകാശി ആയ ' + ph(val('applicant'), '…………………………') + ' ടി വസ്തുക്കൾ അവകാശ വിചാരണ നടത്തി അവകാശികളുടെ പേരിലേക്ക് പോക്കുവരവ് നടത്താൻ അപേക്ഷ സമർപ്പിച്ചിട്ടുണ്ട്. ' +
+    c.lateWord + ' ' + c.dPoss + ' അവകാശികളായി താഴെപ്പറയുന്നവർ മാത്രമാണെന്ന് ' + esc(fmcBy) + ' ' + ph(fmtDate(val('fmcDate')), '………………') + ' ലെ ഫാമിലി മെമ്പർഷിപ്പ് സർട്ടിഫിക്കറ്റ് പ്രകാരം അറിയുന്നു.' +
+  '</p>';
+}
+
+/* ---------- നോട്ടീസ് ---------- */
+function renderNotice(){
+  var c = ctx(), t = heirsTable('n', c.isF);
+  return '' +
+    '<div class="n-top">' +
+      '<div class="n-no">No: ' + ph(val('noticeNo'), '………………') + '</div>' +
+      '<div class="n-office"><div>വില്ലേജ് ഓഫീസ്, ' + ph(c.village, '…………………………') + '</div><div>തീയ്യതി: ' + ph(fmtDate(val('noticeDate')), '…………………') + '</div></div>' +
     '</div>' +
     '<div class="n-title">നോട്ടീസ്</div>' +
-    '<div class="n-sub">പോക്കുവരവ് ചട്ടങ്ങൾ ' + esc(ruleYear) + ' നിയമപ്രകാരം പ്രസിദ്ധീകരിക്കുന്നത്,</div>' +
-    '<p class="n-p">' +
-      ph(offTaluk, '………………………') + ' താലൂക്കിൽ ' + ph(propVillage, '………………………') + ' വില്ലേജിൽ ' +
-      'പഴയ സർവ്വെ നമ്പർ ' + ph(oldSurvey, '…………') + ' ൽ പെട്ട ' + ph(oldArea, '…………') + ' ആർ ' + esc(oldLandType) + ', ' +
-      'ഡിജിറ്റൽ സർവ്വെ പ്രകാരം തണ്ടപ്പേർ നം. ' + ph(thandaper, '…………') + ' ൽ ബ്ലോക്ക് ' + ph(blockNo, '…………') + ' സർവ്വെ നമ്പർ ' + ph(newSurvey, '…………') + ' ൽ പെട്ട ' + ph(newArea, '…………') + ' ആർ ' + esc(newLandType) + ', ' +
-      ph(ownerVillage, '………………………') + ' വില്ലേജ് ' + ph(ownerHouse, '………………………') + ' വീട്ടിൽ ' + ph(parentName, '………………………') + ' ' + esc(ownerRel) + ' ' + deceasedFull + ' പേർക്ക് ' +
-      ph(sroName, '………………………') + ' സബ് രജിസ്ട്രാർ ഓഫീസിലെ ' + ph(deedDate, '………………') + ' തീയതിയിലെ ' + ph(deedNo, '…………') + ' നമ്പർ ആധാര പ്രകാരം സിദ്ധിച്ച് കൈവശം വെച്ച് ഭൂനികുതി ഒടുക്കി പോരുന്നതാണ്. ' +
-      deceasedFull + ' ' + ph(deathDate, '………………') + ' തീയതിയിൽ മരണമടഞ്ഞിട്ടുള്ളതാണ്. ' +
-      'തുടർന്ന് ' + deceasedPoss + ' സ്വത്തുക്കൾ അവകാശികളായ ' + esc(heirRelText) + ' ' + buildHeirsNumbered() + ' ' + modePhrase1 + ' അവകാശവിചാരണ പോക്കുവരവ് ചെയ്ത് ലഭിക്കുന്നതിന് വേണ്ടിയാണ് അപേക്ഷ സമർപ്പിച്ചിട്ടുള്ളത്.' +
-    '</p>' +
-    '<p class="n-p">' +
-      'പോക്കുവരവ് ചട്ടങ്ങൾ 1966 നിയമം 27 പ്രകാരം അപേക്ഷാവസ്തു ' + lateDeceasedPoss + ' അവകാശികളായ ' + buildHeirsPlain() + ' ' + modePhrase2 + ' അവകാശവിചാരണ പോക്കുവരവ് ചെയ്ത് നൽകുന്നതിന് ആർക്കെങ്കിലും ആക്ഷേപങ്ങൾ ഉണ്ടെങ്കിൽ ആയത് സംബന്ധിച്ച അസ്സൽ രേഖകൾ സഹിതം ഈ പരസ്യം പ്രസിദ്ധപ്പെടുത്തി ' + esc(noticeDays) + ' ദിവസത്തിനകം ' + ph(voPlace, '………………………') + ' വില്ലേജ് ഓഫീസറെ അറിയിക്കേണ്ടതാണ്. ' +
-      'നിശ്ചിത സമയപരിധിക്കുള്ളിൽ ആക്ഷേപങ്ങൾ യാതൊന്നും ലഭ്യമാകാത്ത പക്ഷം ജി ഒ (എം എസ്) 19/92/ആർ ഡി, തീയ്യതി 17/01/1992 പ്രകാരം പോക്കുവരവ് അനുവദിക്കാവുന്നതാണ് എന്ന് ഇതിനാൽ അറിയിക്കുന്നു.' +
-    '</p>' +
-    '<div class="n-sign">' +
-      '<div class="n-sign-box">' +
-        '<div class="n-sign-space"></div>' +
-        '<div>വില്ലേജ് ഓഫീസർ</div>' +
-        '<div>' + ph(voPlace, '…………………………') + '</div>' +
-      '</div>' +
-    '</div>' +
+    '<div class="n-sub">പോക്കുവരവ് ചട്ടങ്ങൾ ' + esc(c.ruleYear) + ' നിയമപ്രകാരം പ്രസിദ്ധീകരിക്കുന്നത്,</div>' +
+    propertyPara(c) + t.html +
+    '<p class="n-p">ആയതിനാൽ പോക്കുവരവ് ചട്ടങ്ങൾ ' + esc(c.ruleYear) + ' നിയമം 27 പ്രകാരം അപേക്ഷാവസ്തു മേൽപറഞ്ഞ ' + (t.n === 1 ? 'അവകാശിയുടെ' : 'അവകാശികളുടെ') + ' പേരിൽ അവകാശവിചാരണ പോക്കുവരവ് ചെയ്ത് നൽകുന്നതിന് ആർക്കെങ്കിലും ആക്ഷേപങ്ങൾ ഉണ്ടെങ്കിൽ ആയത് സംബന്ധിച്ച അസ്സൽ രേഖകൾ സഹിതം ഈ പരസ്യം പ്രസിദ്ധപ്പെടുത്തി ' + esc(val('noticeDays') || '15') + ' ദിവസത്തിനകം ' + ph(c.voPlace, '………………') + ' വില്ലേജ് ഓഫീസറെ അറിയിക്കേണ്ടതാണ്. നിശ്ചിത സമയപരിധിക്കുള്ളിൽ ആക്ഷേപങ്ങൾ യാതൊന്നും ലഭ്യമാകാത്ത പക്ഷം ജി ഒ (എം എസ്) 19/92/ആർ ഡി, തീയ്യതി 17/01/1992 പ്രകാരം പോക്കുവരവ് അനുവദിക്കുന്നതാണ് എന്ന് ഇതിനാൽ അറിയിക്കുന്നു.</p>' +
+    '<div class="n-sign"><div class="n-sign-box"><div class="n-sign-space"></div><div>വില്ലേജ് ഓഫീസർ</div><div>' + ph(c.voPlace, '…………………………') + '</div></div></div>' +
     '<div class="n-foot">' +
-      '<div class="f-head">കക്ഷിക്ക്' + (partyName ? ': ' + esc(partyName) : '') + '</div>' +
+      '<div class="f-head">കക്ഷിക്ക്' + (val('partyName') ? ': ' + esc(val('partyName')) : '') + '</div>' +
       '<div class="f-head">പകർപ്പ്:</div>' +
       '<ul>' +
-        '<li>1. സബ് രജിസ്ട്രാർ, ' + ph(copySro, '…………………………') + ' (നോട്ടീസ് ബോർഡിൽ പരസ്യപ്പെടുത്തുന്നതിന്)</li>' +
-        '<li>2. സെക്രട്ടറി, ' + cleanLocalBody(copyPanchayat, localBodyType) + ' (നോട്ടീസ് ബോർഡിൽ പരസ്യപ്പെടുത്തുന്നതിന്)</li>' +
-        '<li>3. താലൂക്ക് ഓഫീസ്, ' + ph(copyTaluk, '…………………………') + '</li>' +
+        '<li>1. സബ് രജിസ്ട്രാർ, ' + ph(val('copySro') || val('sroName'), '…………………………') + ' (നോട്ടീസ് ബോർഡിൽ പരസ്യപ്പെടുത്തുന്നതിന്)</li>' +
+        '<li>2. സെക്രട്ടറി, ' + c.lb + ' (നോട്ടീസ് ബോർഡിൽ പരസ്യപ്പെടുത്തുന്നതിന്)</li>' +
+        '<li>3. തഹസിൽദാർ, ' + ph(c.copyTaluk, '…………………………') + ' (നോട്ടീസ് ബോർഡിൽ പരസ്യപ്പെടുത്തുന്നതിന്)</li>' +
         '<li>4. വില്ലേജ് ഓഫീസ് നോട്ടീസ് ബോർഡ്</li>' +
         '<li>5. അപേക്ഷാ വസ്തുവിൽ പരസ്യപ്പെടുത്തുന്നതിന്</li>' +
       '</ul>' +
     '</div>';
+}
 
-  $('#noticePaper').innerHTML = html;
+/* ---------- പോക്കുവരവ് ഉത്തരവ് (നടപടി ക്രമം) ---------- */
+function renderOrder(){
+  var c = ctx(), t = heirsTable('o', c.isF);
+  var reads = [
+    ph(val('appAddr'), '…………………………………………') + ' ' + ph(val('applicant'), '…………………………') + ' സമർപ്പിച്ച ' + (val('appDate') ? esc(fmtDate(val('appDate'))) + ' ലെ ' : '') + 'അപേക്ഷ',
+    'ഈ ഓഫീസിലെ ' + ph(fmtDate(val('noticeDate')), '………………') + ' ലെ ' + ph(val('noticeNo'), '…………') + ' നം നോട്ടീസ്'
+  ];
+  val('extraReads').split(/\r?\n/).forEach(function(l){ if(l.trim()) reads.push(esc(l.trim())); });
+  var lastExtra = reads.length > 2 ? reads.length : 0;
+  var dropped = heirs.filter(function(h){ return h.n && !h.o && h.name.trim(); }).length;
+  var added = heirs.filter(function(h){ return h.o && !h.n && h.name.trim(); }).length;
+  var note = val('orderNote');
+  return '' +
+    '<div class="o-title">' + ph(c.village, '………………') + ' വില്ലേജ് ഓഫീസറുടെ നടപടി ക്രമം</div>' +
+    '<div class="o-hajar">( ഹാജർ : ' + ph(val('hajar'), '……………………') + ' )</div>' +
+    '<div class="n-top"><div class="n-no">നമ്പർ : ' + ph(val('orderNo') || val('noticeNo'), '………………') + '</div><div class="n-office">തീയതി : ' + ph(fmtDate(val('orderDate')), '…………………') + '</div></div>' +
+    '<div class="o-meta">' +
+      '<div class="k">വിഷയം :</div><div>അവകാശ വിചാരണ പോക്കുവരവ് — നടപടി ഉത്തരവാകുന്നത് സംബന്ധിച്ച്.</div>' +
+      '<div class="k">വായന :</div><div class="o-reads">' + reads.map(function(r, i){ return '<div>(' + (i + 1) + ') ' + r + '</div>'; }).join('') + '</div>' +
+    '</div>' +
+    '<div class="o-sep">————————</div>' +
+    propertyPara(c) + t.html +
+    ((dropped || added) && !note ? '<p class="n-p" style="color:#a15c00" data-noprint-hint="1">[ശ്രദ്ധിക്കുക: നോട്ടീസിലെ അവകാശികളിൽ നിന്ന് ഉത്തരവിൽ മാറ്റമുണ്ട് — കാരണം ഫോമിലെ “ഉത്തരവിൽ കൂടുതലായി ചേർക്കാനുള്ളത്” എന്നതിൽ എഴുതുക.]</p>' : '') +
+    (note ? '<p class="n-p">' + esc(note) + '</p>' : '') +
+    '<p class="n-p">ടി വസ്തു പോക്കുവരവ് ചെയ്ത് നൽകുന്നതിലേക്ക് ആർക്കെങ്കിലും ആക്ഷേപമുണ്ടെങ്കിൽ ബോധിപ്പിക്കുന്നതിലേക്കായി ' + locLb(c.lb) + ', ' + ph(c.copyTaluk, '………………') + ' താലൂക്ക് ഓഫീസിലും ഈ വില്ലേജിലും മറ്റും വായന (2) പ്രകാരം നോട്ടീസ് പരസ്യം ചെയ്തിട്ടുള്ളതും നിശ്ചിത സമയപരിധിക്കുള്ളിൽ ആരും തന്നെ ആക്ഷേപമൊന്നും ബോധിപ്പിച്ചിട്ടില്ലാത്തതുമാണ്. ' +
+      'ടി സാഹചര്യത്തിൽ ' + ph(c.propVillage, '………………') + ' വില്ലേജിൽ ഡിജിറ്റൽ സർവ്വെ ' + c.newDesc + ' ' + esc(c.newType) + ' ' + (lastExtra ? 'വായന (' + lastExtra + ') പ്രകാരമുള്ള നിബന്ധനകൾക്ക് വിധേയമായി ' : '') +
+      'മരണപ്പെട്ട ' + c.dPoss + ' നിയമാനുസൃത ' + (t.n === 1 ? 'അവകാശിയായ മേൽ പട്ടികയിൽ ചേർത്തയാളുടെ' : 'അവകാശികളായ മേൽ പട്ടികയിൽ ചേർത്തവരുടെ') + ' പേരിലേക്ക് അവകാശ വിചാരണ നടത്തി പോക്കുവരവ് ചെയ്ത് ഇതിനാൽ ഉത്തരവാകുന്നു.</p>' +
+    '<div class="o-end"><div class="n-foot">' +
+      '<div class="f-head">കക്ഷിക്ക്' + (val('partyName') ? ': ' + esc(val('partyName')) : '') + '</div>' +
+      '<div class="f-head">പകർപ്പ്:</div>' +
+      '<ul>' +
+        '<li>(1) സെക്രട്ടറി, ' + c.lb.replace(/ ഓഫീസ്$/, '') + '</li>' +
+        '<li>(2) തഹസിൽദാർ, ' + ph(c.copyTaluk, '…………………………') + '</li>' +
+        '<li>(3) ഓഫീസ് പകർപ്പ് / ഫയൽ</li>' +
+      '</ul>' +
+    '</div>' +
+    '<div class="n-sign"><div class="n-sign-box"><div class="n-sign-space"></div><div>വില്ലേജ് ഓഫീസർ</div><div>' + ph(c.voPlace, '…………………………') + '</div></div></div></div>';
+}
+
+function renderPreview(){
+  if(manualEdit) return;
+  $('#noticePaper').innerHTML = doc === 'order' ? renderOrder() : renderNotice();
+  $('#pvTitle').textContent = doc === 'order' ? '📄 ഉത്തരവ് പ്രിവ്യൂ (A4)' : '📄 നോട്ടീസ് പ്രിവ്യൂ (A4)';
+  document.querySelectorAll('#docTabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.doc === doc); });
 }
 
 function updateEmptyHighlights(){
   FIELD_IDS.forEach(function(id){
     var el = document.getElementById(id);
-    if(!el || el.tagName !== 'INPUT' || el.type === 'date' || id === 'partyName') return;
+    if(!el || el.tagName !== 'INPUT' || el.type === 'date' || OPTIONAL.indexOf(id) >= 0) return;
     el.classList.toggle('empty-hi', !String(el.value || '').trim());
   });
 }
 
 function saveState(){
   try{
-    var data = {fields:{}, heirs:heirs};
-    FIELD_IDS.forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) data.fields[id] = el.value;
-    });
+    var data = {fields:{}, heirs:heirs, oldRows:oldRows, doc:doc, v:2};
+    FIELD_IDS.forEach(function(id){ var el = document.getElementById(id); if(el) data.fields[id] = el.value; });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   }catch(e){}
 }
-
 function loadState(){
   try{
-    var raw = localStorage.getItem(STORAGE_KEY);
-    if(!raw) return false;
+    var raw = localStorage.getItem(STORAGE_KEY); if(!raw) return false;
     var data = JSON.parse(raw);
     if(data && data.fields){
-      FIELD_IDS.forEach(function(id){
-        var el = document.getElementById(id);
-        if(el && data.fields[id] != null) el.value = data.fields[id];
-      });
+      FIELD_IDS.forEach(function(id){ var el = document.getElementById(id); if(el && data.fields[id] != null) el.value = data.fields[id]; });
+      if(!data.oldRows && (data.fields.oldSurvey || data.fields.oldArea)){
+        oldRows = [{sy:data.fields.oldSurvey || '', area:data.fields.oldArea || '', unit:'are', type:data.fields.oldLandType || 'പുരയിടം'}];
+      }
     }
+    if(data && Array.isArray(data.oldRows) && data.oldRows.length) oldRows = data.oldRows.map(function(r){ return {sy:r.sy || '', area:r.area || '', unit:r.unit || 'are', type:r.type || 'പുരയിടം'}; });
     if(data && Array.isArray(data.heirs) && data.heirs.length){
-      heirs = data.heirs;
+      heirs = data.heirs.map(function(h){ return {name:h.name || '', age:h.age || '', rel:h.rel || '', n:h.n !== false, o:h.o !== false}; });
     }
+    if(data && data.doc) doc = data.doc === 'order' ? 'order' : 'notice';
     return true;
   }catch(e){ return false; }
 }
@@ -1214,64 +1316,71 @@ function loadState(){
 function fitPreview(){
   var box = $('#pvBox'), sc = $('#pvScale'), pg = $('#noticePaper');
   if(!box || !sc || !pg) return;
-  var avail = box.clientWidth - 28;
-  var pw = pg.offsetWidth || 794;
+  var avail = box.clientWidth - 28, pw = pg.offsetWidth || 794;
   var base = avail < pw ? (avail / pw) : 1;
   var s = Math.max(0.45, Math.min(1.4, base * zoom));
-  sc.style.transform = 'scale(' + s + ')';
-  sc.style.width = pw + 'px';
-  sc.style.height = (pg.offsetHeight * s) + 'px';
+  sc.style.transform = 'scale(' + s + ')'; sc.style.width = pw + 'px'; sc.style.height = (pg.offsetHeight * s) + 'px';
 }
-
-function syncAll(){
-  updateEmptyHighlights();
-  renderPreview();
-  saveState();
-  setTimeout(fitPreview, 20);
-}
+function syncAll(){ updateEmptyHighlights(); updateTotLine(); renderPreview(); saveState(); setTimeout(fitPreview, 20); }
 
 FIELD_IDS.forEach(function(id){
-  var el = document.getElementById(id);
-  if(!el) return;
-  el.addEventListener('input', syncAll);
-  el.addEventListener('change', syncAll);
+  var el = document.getElementById(id); if(!el) return;
+  el.addEventListener('input', syncAll); el.addEventListener('change', syncAll);
 });
 
-$('#heirList').addEventListener('input', function(e){
-  var t = e.target;
-  if(t.dataset.hi == null) return;
-  var i = +t.dataset.hi;
-  heirs[i][t.dataset.hk] = t.value;
+/* old survey rows */
+$('#oldList').addEventListener('input', function(e){
+  var t = e.target; if(t.dataset.oi == null) return;
+  oldRows[+t.dataset.oi][t.dataset.ok] = t.value;
   if(t.tagName === 'INPUT') t.classList.toggle('empty-hi', !t.value.trim());
-  renderPreview();
-  saveState();
+  syncAll();
+});
+$('#oldList').addEventListener('change', function(e){
+  var t = e.target; if(t.dataset.oi == null) return;
+  oldRows[+t.dataset.oi][t.dataset.ok] = t.value; syncAll();
+});
+$('#oldList').addEventListener('click', function(e){
+  var b = e.target.closest('[data-odel]'); if(!b || oldRows.length <= 1) return;
+  oldRows.splice(+b.dataset.odel, 1); renderOldForm(); syncAll();
+});
+$('#btnAddOld').addEventListener('click', function(){
+  var last = oldRows[oldRows.length - 1] || blankOld();
+  oldRows.push({sy:'', area:'', unit:'are', type:last.type || 'പുരയിടം'});
+  renderOldForm(); syncAll();
+  var ins = document.querySelectorAll('#oldList input[data-ok="sy"]'); if(ins.length) ins[ins.length - 1].focus();
 });
 
+/* heirs */
+$('#heirList').addEventListener('input', function(e){
+  var t = e.target; if(t.dataset.hi == null || t.type === 'checkbox') return;
+  heirs[+t.dataset.hi][t.dataset.hk] = t.value;
+  t.classList.toggle('empty-hi', !t.value.trim());
+  var dl = $('#heirNames'); if(dl && t.dataset.hk === 'name') dl.innerHTML = heirs.filter(function(h){ return h.name.trim(); }).map(function(h){ return '<option value="' + esc(h.name.trim()) + '">'; }).join('');
+  renderPreview(); saveState();
+});
 $('#heirList').addEventListener('change', function(e){
-  var t = e.target;
-  if(t.dataset.hi == null) return;
-  var i = +t.dataset.hi;
-  heirs[i][t.dataset.hk] = t.value;
-  renderPreview();
-  saveState();
+  var t = e.target; if(t.dataset.hi == null) return;
+  var h = heirs[+t.dataset.hi];
+  if(t.type === 'checkbox'){ h[t.dataset.hk] = t.checked; t.closest('.heir-card').classList.toggle('off', !h.n && !h.o); }
+  else h[t.dataset.hk] = t.value;
+  renderPreview(); saveState(); setTimeout(fitPreview, 20);
 });
-
 $('#heirList').addEventListener('click', function(e){
-  var btn = e.target.closest('[data-hdel]');
-  if(!btn || heirs.length <= 1) return;
-  heirs.splice(+btn.dataset.hdel, 1);
-  renderHeirsForm();
-  renderPreview();
-  saveState();
+  var btn = e.target.closest('[data-hdel]'); if(!btn || heirs.length <= 1) return;
+  heirs.splice(+btn.dataset.hdel, 1); renderHeirsForm(); renderPreview(); saveState(); setTimeout(fitPreview, 20);
+});
+$('#btnAddHeir').addEventListener('click', function(){
+  heirs.push(blankHeir(''));
+  renderHeirsForm(); renderPreview(); saveState(); setTimeout(fitPreview, 20);
+  var inputs = document.querySelectorAll('#heirList input[data-hk="name"]'); if(inputs.length) inputs[inputs.length - 1].focus();
 });
 
-$('#btnAddHeir').addEventListener('click', function(){
-  heirs.push({sal:'ശ്രീ.', name:''});
-  renderHeirsForm();
-  renderPreview();
-  saveState();
-  var inputs = document.querySelectorAll('#heirList input');
-  if(inputs.length) inputs[inputs.length - 1].focus();
+/* doc tabs */
+document.querySelectorAll('#docTabs button').forEach(function(b){
+  b.addEventListener('click', function(){
+    if(manualEdit) setManualEdit(false);
+    doc = b.dataset.doc; renderPreview(); saveState(); setTimeout(fitPreview, 20);
+  });
 });
 
 document.querySelectorAll('#viewBar button').forEach(function(b){
@@ -1279,8 +1388,7 @@ document.querySelectorAll('#viewBar button').forEach(function(b){
     var m = b.dataset.mode;
     document.querySelectorAll('#viewBar button').forEach(function(x){ x.classList.toggle('on', x === b); });
     var mw = $('#mainWrap');
-    mw.classList.toggle('mode-entry', m === 'entry');
-    mw.classList.toggle('mode-view', m === 'view');
+    mw.classList.toggle('mode-entry', m === 'entry'); mw.classList.toggle('mode-view', m === 'view');
     if(m === 'view') setTimeout(fitPreview, 30);
   });
 });
@@ -1296,103 +1404,79 @@ function setManualEdit(on){
   $('#btnEditMode').classList.toggle('active', manualEdit);
   $('#editBanner').classList.toggle('on', manualEdit);
   if(manualEdit){ p.focus(); toast('നേരിട്ട് തിരുത്തൽ ഓൺ ചെയ്തു'); }
-  else { renderPreview(); toast('ഫോമിൽ നിന്ന് നോട്ടീസ് പുതുക്കി'); }
+  else { renderPreview(); toast('ഫോമിൽ നിന്ന് വീണ്ടും തയ്യാറാക്കി'); }
 }
 $('#btnEditMode').addEventListener('click', function(){ setManualEdit(!manualEdit); });
 $('#btnResetEdit').addEventListener('click', function(){ setManualEdit(false); });
 
-function doPrint(){ window.print(); }
+function doPrint(){
+  var hints = document.querySelectorAll('[data-noprint-hint]');
+  hints.forEach(function(h){ h.style.display = 'none'; });
+  window.print();
+  setTimeout(function(){ hints.forEach(function(h){ h.style.display = ''; }); }, 500);
+}
 $('#btnPrint').addEventListener('click', doPrint);
 $('#btnPrintTop').addEventListener('click', doPrint);
 
 $('#btnCopy').addEventListener('click', function(){
   var txt = $('#noticePaper').innerText;
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(txt).then(function(){ toast('നോട്ടീസ് ക്ലിപ്പ്ബോർഡിലേക്ക് കോപ്പി ചെയ്തു'); }, function(){ toast('കോപ്പി ചെയ്യാൻ കഴിഞ്ഞില്ല'); });
-  } else {
-    toast('കോപ്പി ചെയ്യാൻ കഴിഞ്ഞില്ല');
-  }
+    navigator.clipboard.writeText(txt).then(function(){ toast((doc === 'order' ? 'ഉത്തരവ്' : 'നോട്ടീസ്') + ' കോപ്പി ചെയ്തു'); }, function(){ toast('കോപ്പി ചെയ്യാൻ കഴിഞ്ഞില്ല'); });
+  } else toast('കോപ്പി ചെയ്യാൻ കഴിഞ്ഞില്ല');
 });
 
 $('#btnSample').addEventListener('click', function(){
+  var v0 = val('offVillage') || 'പുറക്കാടി';
   var sample = {
-    noticeNo:'142/2026',
-    offVillage: val('offVillage') || 'പുറക്കാടി',
-    noticeDate: todayIso(),
-    offTaluk: val('offTaluk') || 'സുൽത്താൻ ബത്തേരി',
-    propVillage: val('propVillage') || val('offVillage') || 'പുറക്കാടി',
-    ruleYear:'1966',
-    oldSurvey:'245/2',
-    oldArea:'12.50',
-    oldLandType:'പുരയിടം',
-    thandaper:'4512',
-    blockNo:'14',
-    newSurvey:'112/4',
-    newArea:'12.50',
-    newLandType:'പുരയിടം',
-    ownerVillage: val('offVillage') || 'പുറക്കാടി',
-    ownerHouse:'തറവാട്ടിൽ',
-    parentName:'രാമൻ നായർ',
-    ownerRel:'മകൾ',
-    deceasedSal:'ശ്രീമതി.',
-    deceasedName:'ഭവാനിയമ്മ',
-    deathDate:'2024-06-15',
-    sroName: val('sroName') || 'പുൽപ്പള്ളി',
-    deedDate:'1998-03-20',
-    deedNo:'1456/1998',
-    heirRelText:'മക്കൾ',
-    mutationMode:'joint',
-    noticeDays:'15',
-    voPlace: val('voPlace') || val('offVillage') || 'പുറക്കാടി',
-    partyName:'ശ്രീ. സുരേഷ് കുമാർ',
-    copySro: val('copySro') || val('sroName') || 'പുൽപ്പള്ളി',
-    copyPanchayat: val('copyPanchayat') || 'മീനങ്ങാടി',
-    localBodyType:'ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്',
-    copyTaluk: val('copyTaluk') || val('offTaluk') || 'സുൽത്താൻ ബത്തേരി'
+    noticeNo:'25/2026', offVillage:v0, noticeDate:todayIso(), offTaluk: val('offTaluk') || 'സുൽത്താൻ ബത്തേരി',
+    propVillage: val('propVillage') || v0, ruleYear:'1966', oldTotal:'',
+    thandaper:'1184', blockNo:'7', newSurvey:'58', newArea:'7.62', newLandType:'പുരയിടം',
+    ownerVillage: v0 + ' വില്ലേജ്, കിഴക്കേമുറി', ownerHouse:'കിഴക്കേപ്പുര', parentName:'കേളു', ownerRel:'മകൻ', deedOwner:'',
+    deceasedSal:'ശ്രീ.', deceasedName:'മാധവൻ', deathDate:'2019-08-12',
+    sroName: val('sroName') || 'സുൽത്താൻ ബത്തേരി', deedDate:'1984-06-18', deedNo:'2214/1984',
+    applicant:'ശ്രീമതി. ലക്ഷ്മിക്കുട്ടി', fmcBy:'', fmcDate:'2025-03-24',
+    noticeDays:'15', voPlace: val('voPlace') || v0, partyName:'',
+    copySro: val('copySro') || val('sroName') || 'സുൽത്താൻ ബത്തേരി', copyPanchayat: val('copyPanchayat') || 'പൂതാടി', localBodyType:'ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്',
+    copyTaluk: val('copyTaluk') || val('offTaluk') || 'സുൽത്താൻ ബത്തേരി',
+    orderNo:'', orderDate:todayIso(), hajar: val('hajar') || '', appAddr: v0 + ' വില്ലേജിൽ കിഴക്കേമുറി കരയിൽ കിഴക്കേപ്പുര വീട്ടിൽ', appDate:'',
+    extraReads:'സർക്കാർ ഉത്തരവ് നം. ............ തീയതി ............', orderNote:''
   };
-  Object.keys(sample).forEach(function(k){
-    var el = document.getElementById(k);
-    if(el) el.value = sample[k];
-  });
+  Object.keys(sample).forEach(function(k){ var el = document.getElementById(k); if(el) el.value = sample[k]; });
+  oldRows = [
+    {sy:'211/4', area:'3.20', unit:'are', type:'പുരയിടം'},
+    {sy:'211/4-A', area:'4.10', unit:'are', type:'പുരയിടം'},
+    {sy:'211/4-B', area:'40', unit:'sqm', type:'പുരയിടം'}
+  ];
   heirs = [
-    {sal:'ശ്രീ.', name:'സുരേഷ് കുമാർ'},
-    {sal:'ശ്രീമതി.', name:'ലത കുമാരി'},
-    {sal:'ശ്രീ.', name:'രാജേഷ് കുമാർ'}
+    {name:'ലക്ഷ്മിക്കുട്ടി', age:'78', rel:'ഭാര്യ', n:true, o:true},
+    {name:'രാജീവ് കെ. എം.', age:'54', rel:'മകൻ', n:true, o:true},
+    {name:'ശോഭന കെ. എം.', age:'51', rel:'മകൾ', n:true, o:true},
+    {name:'സജിത കെ. എം.', age:'47', rel:'മകൾ', n:true, o:true}
   ];
   if(manualEdit) setManualEdit(false);
-  renderHeirsForm();
-  syncAll();
+  renderOldForm(); renderHeirsForm(); syncAll();
   toast('സാമ്പിൾ വിവരങ്ങൾ നിറച്ചു');
 });
 
 $('#btnReset').addEventListener('click', function(){
-  var keep = ['offVillage','offTaluk','propVillage','voPlace','copySro','copyPanchayat','copyTaluk','sroName','localBodyType'];
+  var keep = ['offVillage','offTaluk','propVillage','voPlace','copySro','copyPanchayat','copyTaluk','sroName','localBodyType','hajar','ruleYear','noticeDays'];
   FIELD_IDS.forEach(function(id){
     if(keep.indexOf(id) !== -1) return;
-    var el = document.getElementById(id);
-    if(!el) return;
+    var el = document.getElementById(id); if(!el) return;
     if(id === 'noticeDate') el.value = todayIso();
-    else if(id === 'ruleYear') el.value = '1966';
-    else if(id === 'noticeDays') el.value = '15';
-    else if(id === 'heirRelText') el.value = 'മക്കൾ';
-    else if(id === 'oldLandType' || id === 'newLandType') el.value = 'പുരയിടം';
+    else if(id === 'newLandType') el.value = 'പുരയിടം';
     else if(id === 'ownerRel') el.value = 'മകൻ';
     else if(id === 'deceasedSal') el.value = 'ശ്രീ.';
-    else if(id === 'mutationMode') el.value = 'joint';
     else el.value = '';
   });
-  heirs = [
-    {sal:'ശ്രീ.', name:''},
-    {sal:'ശ്രീമതി.', name:''},
-    {sal:'ശ്രീ.', name:''}
-  ];
+  heirs = [blankHeir('ഭാര്യ'), blankHeir('മകൻ'), blankHeir('മകൾ')];
+  oldRows = [blankOld()];
+  doc = 'notice';
   if(manualEdit) setManualEdit(false);
-  renderHeirsForm();
-  syncAll();
-  toast('പുതിയ നോട്ടീസിനായി ഫോം ശുദ്ധമാക്കി');
+  renderOldForm(); renderHeirsForm(); syncAll();
+  toast('പുതിയ അപേക്ഷയ്ക്കായി ഫോം ശുദ്ധമാക്കി');
 });
 
-/* Back to eoffice button */
 var backBtn = $('#btnBackEoffice');
 if(backBtn){
   backBtn.addEventListener('click', function(){
@@ -1400,9 +1484,8 @@ if(backBtn){
   });
 }
 
-if(!loadState()){
-  $('#noticeDate').value = todayIso();
-}
+if(!loadState()){ $('#noticeDate').value = todayIso(); }
+renderOldForm();
 renderHeirsForm();
 updateEmptyHighlights();
 renderPreview();
@@ -3749,8 +3832,8 @@ function eofficePokkuvaravuShim(APP){
     var P = window.parent;
     if(!P || P === window || !P.__voSuite || !P.__voSuite.openPokkuvaravu) return;
     var OLD_NOTICE_RE = /(പോക്കുവരവ.*(നോട്ടീസ്|പരസ്യം)|(നോട്ടീസ്|പരസ്യം).*പോക്കുവരവ|അവകാശ.*പോക്കുവരവ.*(നോട്ടീസ്|പരസ്യം))/;
-    var TITLE = 'ഡിജിറ്റൽ സർവ്വെ കഴിഞ്ഞ വില്ലേജുകളിലെ പോക്കുവരവിനും അവകാശ പോക്കുവരവിനുമുള്ള നോട്ടീസ്';
-    var SUB = 'വിഷയം: പോക്കുവരവ് ചട്ടങ്ങൾ 1966 നിയമം 27 പ്രകാരമുള്ള പൊതു നോട്ടീസ് (A4 പ്രിന്റ് / PDF)';
+    var TITLE = 'അവകാശ വിചാരണ പോക്കുവരവ് — നോട്ടീസ് + പോക്കുവരവ് ഉത്തരവ് (നടപടി ക്രമം)';
+    var SUB = 'ഒരിക്കൽ വിവരങ്ങൾ നൽകിയാൽ അവകാശികളുടെ പട്ടികയോടെ നോട്ടീസും (ചട്ടം 27) കാലാവധിക്ക് ശേഷമുള്ള ഉത്തരവും (A4 പ്രിന്റ് / PDF)';
     var CMDRF_TITLE = 'സി.എം.ഡി.ആർ.എഫ് (CMDRF) — ആവശ്യമായ രേഖകൾ ഹാജരാക്കാനുള്ള നോട്ടീസ് (7 / 15 ദിവസം)';
     var CMDRF_SUB = 'വിഷയം: രേഖകളില്ലാതെ സമർപ്പിച്ച CMDRF അപേക്ഷകർക്ക് വില്ലേജ് ഓഫീസർ നൽകുന്ന നോട്ടീസ് (A4 പ്രിന്റ് / PDF)';
     var CMDRF_CAT_RE = /CMDRF|ധനസഹായം|ദുരിതാശ്വാസ|ദുരന്തം/i;
@@ -4353,7 +4436,7 @@ function officeShim(APP){
       form67:{district:'district', taluk:'taluk', village:'village', voName:'officer', rdoOffice:'tharam'},
       patta:{district:'district', taluk:'taluk', village:'village'},
       cert:{defVillage:'village', defTaluk:'taluk', defRdo:'rdo'},
-      pokkuvaravu:{offVillage:'village', propVillage:'village', ownerVillage:'village', voPlace:'village', offTaluk:'taluk', copyTaluk:'taluk', sroName:'sro', copySro:'sro', copyPanchayat:'localBody'}
+      pokkuvaravu:{hajar:'officer', offVillage:'village', propVillage:'village', voPlace:'village', offTaluk:'taluk', copyTaluk:'taluk', sroName:'sro', copySro:'sro', copyPanchayat:'localBody'}
     };
     var KEY = 'voSuiteOfficeApplied:' + APP;
     function sig(o){ return JSON.stringify(o); }
