@@ -1923,6 +1923,9 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
   .pg{box-shadow:none;margin:0;width:auto;min-height:0;padding:0;page-break-after:always;break-after:page}
   .pg:last-child{page-break-after:auto;break-after:auto}
   body.only1 .pg:not(.pick){display:none!important}
+  body.onlyA7 .pg:not(.a7){display:none!important}
+  table.bk thead{display:table-header-group}
+  table.bk tr{page-break-inside:avoid}
 }
 </style>
 </head>
@@ -1939,7 +1942,7 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
 <div class="tabs" id="tabs">
   <button data-t="base" class="on"><span class="n">1</span>മുൻവർഷ വിവരം</button>
   <button data-t="land"><span class="n">2</span>ഭൂമി മാറ്റങ്ങൾ</button>
-  <button data-t="arr"><span class="n">3</span>കുടിശ്ശിക</button>
+  <button data-t="arr"><span class="n">3</span>കുടിശ്ശിക (A/c 7)</button>
   <button data-t="dem"><span class="n">4</span>മുതൽ (ഡിമാന്റ്)</button>
   <button data-t="col"><span class="n">5</span>പിരിവ്</button>
   <button data-t="rem"><span class="n">6</span>നിറുത്തൽ / കുറവ്</button>
@@ -1993,14 +1996,21 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
 
 <!-- 3. ARREARS -->
 <section class="panel" id="p-arr">
-  <div class="guide">👉 മുൻവർഷത്തെ തവണമുടക്കം <b>പേജ് 8</b> നോക്കുക: <b>കോളം 38</b> ലെ തുകകൾ “മുന്നാണ്ട് മുതൽ ബാക്കി”യിലും <b>കോളം 37</b> ലെ തുകകൾ “മുന്നാണ്ട് കുടിശ്ശിക”യിലും ചേർക്കുക. ഈ വർഷം പുതുതായി ചുമത്തിയ പഴയ കുടിശ്ശിക (പുതുക്കുടിശ്ശിക) ഉണ്ടെങ്കിൽ മാസം തിരിച്ച് താഴെ നൽകുക.</div>
-  <div class="card"><h3>മുന്നാണ്ടിലെ കുടിശ്ശിക</h3><div class="tw"><table class="gt" id="arrOpenT"></table></div></div>
+  <div class="guide">👉 <b>ശരിയായ രീതി:</b> കുടിശ്ശിക അക്കൗണ്ട് (A/c 7) ഏപ്രിൽ 1 ന് തന്നെ <b>കേസ് തിരിച്ച്</b> തയ്യാറാക്കുക — ഓരോ കക്ഷിയിൽ നിന്നും എത്ര കിട്ടാനുണ്ട് എന്ന്. ഓരോ തുക പിരിയുമ്പോഴും ആ കേസിൽ രേഖപ്പെടുത്തുക (കളക്ഷൻ രജിസ്റ്ററുമായി ഒക്കണം). ഓരോ കേസും മുൻ സാമ്പത്തിക വർഷം മാർച്ചിലെ കുടിശ്ശിക ആയിരിക്കണം.<br>കേസ് തിരിച്ച് ചെയ്യാൻ സമയമില്ലെങ്കിൽ: രജിസ്റ്റർ ഒഴിച്ചിട്ട്, മുൻവർഷം <b>പേജ് 8</b> ലെ <b>കോളം 38</b> → “മുന്നാണ്ട് മുതൽ ബാക്കി”, <b>കോളം 37</b> → “മുന്നാണ്ട് കുടിശ്ശിക” എന്ന് താഴെ ഇനം തിരിച്ച് ആകെ മാത്രം നൽകാം.</div>
+  <div class="card">
+    <h3>📒 കുടിശ്ശിക അക്കൗണ്ട് (അക്കൗണ്ട് 7) — കേസ് തിരിച്ച്</h3>
+    <div class="hint" style="margin-bottom:8px">ഏപ്രിൽ 1 ന് പിരിഞ്ഞുകിട്ടാനുള്ള ഓരോ കേസും (കക്ഷി, തുക) ഇവിടെ ഒരു വരിയായി ചേർക്കുക. ഓരോ പിരിവും (രസീത് നം. സഹിതം) / നിറുത്തൽ / കുറവും ആ കേസിന്റെ <b>💰</b> ബട്ടൺ വഴി. ഈ വർഷം പുതുതായി ചുമത്തിയ കുടിശ്ശിക — തരം “പുതുക്കുടിശ്ശിക”. ഒരു കേസെങ്കിലും ചേർത്താൽ താഴെയുള്ള ഇനം തിരിച്ച ആകെകളും ടാബ് 5 ലെ കുടിശ്ശിക പിരിവും ടാബ് 6 ലെ കുടിശ്ശിക കുറവും ഈ രജിസ്റ്ററിൽ നിന്ന് തനിയെ വരും. പ്രിന്റിൽ അക്കൗണ്ട് 7 ഉം മൂന്ന് അനുബന്ധങ്ങളും.</div>
+    <div class="row" style="margin-bottom:8px;align-items:center"><button class="b teal" id="addCase">➕ പുതിയ കേസ്</button><input class="i" id="caseQ" placeholder="🔍 കക്ഷി / ഇനം / ഫയൽ നം. തിരയുക" style="max-width:320px"><button class="b print sm" id="prA7">🖨️ അക്കൗണ്ട് 7 പ്രിന്റ്</button></div>
+    <div class="tw" style="max-height:62vh"><table class="gt" id="caseT"></table></div>
+  </div>
+  <div class="guide" id="arrMode" style="display:none">ℹ️ താഴെയുള്ള ആകെകൾ മുകളിലെ കുടിശ്ശിക രജിസ്റ്ററിൽ നിന്ന് തനിയെ കണക്കാക്കിയതാണ് — മാറ്റാൻ രജിസ്റ്ററിൽ തിരുത്തുക.</div>
+  <div class="card"><h3>മുന്നാണ്ടിലെ കുടിശ്ശിക (ഇനം തിരിച്ച് ആകെ)</h3><div class="tw"><table class="gt" id="arrOpenT"></table></div></div>
   <div class="card"><h3>പുതുക്കുടിശ്ശിക (ഈ വർഷം ചുമത്തിയ പഴയ ബാക്കി) — മാസം തിരിച്ച്</h3><div class="tw"><table class="gt" id="arrNewT"></table></div></div>
 </section>
 
 <!-- 4. DEMAND -->
 <section class="panel" id="p-dem">
-  <div class="guide">👉 ഓരോ മാസവും <b>ഈ വർഷത്തെ മുതൽ (ഡിമാന്റ്)</b> ആയി വന്ന തുക ഇനം തിരിച്ച് ചേർക്കുക. എല്ലാ മാസവും ഒരേ തുകയാണെങ്കിൽ ഏപ്രിലിൽ അടിച്ച് <b>“→12”</b> അമർത്തുക. <b>Enter</b> അമർത്തിയാൽ അടുത്ത വരിയിലേക്ക് പോകും.<br><b>BT</b> കോളത്തിൽ ആകെ അടിസ്ഥാന ഭൂനികുതി; അതിനുള്ളിലെ അംശക്കരം / പതിവ് മൂലമുള്ള വർദ്ധന / Re Sy Correction എന്നിവ (ഉണ്ടെങ്കിൽ) ചാരനിറത്തിലുള്ള വരികളിൽ — അവ ആകെയിൽ വീണ്ടും കൂട്ടില്ല.</div>
+  <div class="guide">👉 ഓരോ മാസവും <b>ഈ വർഷത്തെ മുതൽ (ഡിമാന്റ്)</b> ആയി വന്ന തുക ഇനം തിരിച്ച് ചേർക്കുക. എല്ലാ മാസവും ഒരേ തുകയാണെങ്കിൽ ഏപ്രിലിൽ അടിച്ച് <b>“→12”</b> അമർത്തുക. <b>Enter</b> അമർത്തിയാൽ അടുത്ത വരിയിലേക്ക് പോകും.<br><b>BT</b> കോളത്തിൽ ആകെ അടിസ്ഥാന ഭൂനികുതി; അതിനുള്ളിലെ അംശക്കരം / പതിവ് മൂലമുള്ള വർദ്ധന / Re Sy Correction എന്നിവ (ഉണ്ടെങ്കിൽ) ചാരനിറത്തിലുള്ള വരികളിൽ — അവ ആകെയിൽ വീണ്ടും കൂട്ടില്ല.<br>⚠️ <b>LROBT ൽ ചേർക്കരുത്:</b> ക്ഷേമനിധി ബോർഡുകളിലേക്ക് പിരിച്ചടയ്ക്കുന്ന തുക, വിവരാവകാശ നിയമ പ്രകാരമുള്ള പകർപ്പ് ഫീസ് (എന്നാൽ TP/BTR/FMB പകർപ്പ് 0029-00-800-92 ഹെഡിൽ ഒടുക്കിയതാണെങ്കിൽ ചേർക്കണം). കെട്ടിട നികുതി / ആഡംബര നികുതി കുടിശ്ശികയുടെ പലിശ (KBT Int, LT Int) പുതുമുതലാണ്.</div>
   <div class="card"><div class="tw" style="max-height:72vh"><table class="gt" id="demT"></table></div></div>
 </section>
 
@@ -2008,7 +2018,7 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
 <section class="panel" id="p-col">
   <div class="guide">👉 <b>ഈ വർഷത്തെ മുതലിൽ നിന്നുള്ള പിരിവ്</b>, <b>കുടിശ്ശികയിൽ നിന്നുള്ള പിരിവ്</b> എന്നിവ വേറെ വേറെ ചേർക്കുക. ഭൂനികുതി പിരിച്ച തുക മുഴുവനും <b>BT</b> വരിയിൽ; അതിൽ അംശക്കരം / പതിവ് മൂലമുള്ള ഭാഗം ഉണ്ടെങ്കിൽ ആ വരികളിലും (വിവരത്തിന് മാത്രം).<br>ഡിമാന്റിനേക്കാൾ കൂടുതൽ പിരിച്ചാൽ <span class="ec">EC</span> (അധികപ്പിരിവ്) എന്ന് കാണിക്കും.</div>
   <div class="card"><h3>ഈ വർഷത്തെ മുതലിൽ നിന്നുള്ള പിരിവ് (Current)</h3><div class="tw" style="max-height:70vh"><table class="gt" id="colT"></table></div></div>
-  <div class="card"><h3>കുടിശ്ശികയിൽ നിന്നുള്ള പിരിവ് (Arrear)</h3><div class="tw" style="max-height:70vh"><table class="gt" id="colAT"></table></div></div>
+  <div class="card"><h3>കുടിശ്ശികയിൽ നിന്നുള്ള പിരിവ് (Arrear)</h3><div class="guide" id="colAMode" style="display:none">ℹ️ ഇത് ടാബ് 3 ലെ കുടിശ്ശിക രജിസ്റ്ററിൽ (കേസ് തിരിച്ച്) നിന്ന് തനിയെ വരുന്നു. പിരിവ് ചേർക്കാൻ അവിടെ ആ കേസിന്റെ 💰 ബട്ടൺ അമർത്തുക.</div><div class="tw" style="max-height:70vh"><table class="gt" id="colAT"></table></div></div>
 </section>
 
 <!-- 6. REMISSION -->
@@ -2055,6 +2065,10 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
   </ol>
   <p class="hint" style="margin-top:10px">കണക്ക് രീതി: ബാക്കി = മുതൽ − പിരിവ് − നിറുത്തൽ − കുറവ് (പഴയ കുടിശ്ശികയ്ക്കും പുതുമുതലിനും വേറെ വേറെ). മാസാന്ത DCB: കോളം 7 = 4+5+6, 8 = 3+7, 9 = 2+8, 18 = 2−10−13−16, 19 = 8−11−14−17. എല്ലാം ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കുന്നു — ഇടയ്ക്ക് ബാക്കപ്പ് എടുക്കുക.</p>
 </div></div>
+<div class="ov" id="ovCase"><div class="md" style="max-width:900px"><button class="b out sm x" data-close>✕</button><h2>💰 പിരിവ് / നിറുത്തൽ / കുറവ് — <span id="cmT"></span></h2><div class="hint" id="cmS" style="margin-bottom:8px"></div>
+  <div class="row" style="margin-bottom:8px"><button class="b teal" id="cmAdd">➕ പുതിയ പിരിവ്</button></div>
+  <div class="tw"><table class="gt" id="cmTab"></table></div>
+  <div style="margin-top:10px;text-align:right"><button class="b save" data-close>✔ ശരി</button></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -2065,7 +2079,7 @@ var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySe
 var MONTHS = ['ഏപ്രിൽ','മേയ്','ജൂൺ','ജൂലൈ','ആഗസ്റ്റ്','സെപ്റ്റംബർ','ഒക്ടോബർ','നവംബർ','ഡിസംബർ','ജനുവരി','ഫെബ്രുവരി','മാർച്ച്'];
 var MSH = ['ഏപ്രി','മേയ്','ജൂൺ','ജൂലൈ','ആഗ','സെപ്','ഒക്ടോ','നവം','ഡിസം','ജനു','ഫെബ്രു','മാർ'];
 var SUB = ['അംശക്കരം','പതിവ് മൂലം വർദ്ധനവ്','Re Sy Correction'];
-var CUR = ['BT'].concat(SUB, ['Service Charge','PV Fees','CC','DNF','Plan Fees','Loc Sketch','TP/BTR/Co-Reln','BT (Int)','Sy Ch','Re Sy Ch','LC','Lease','Auction','Fine / Royalty','തനതിലാദായം','Land Value','Assign Ch','Tree Value','തടി നഷ്ടം','തരം മാറ്റം','Irrig Cess','Other Items','KBT Adl','LT Int','KBT','KBT Int','KBT Cess','Plant Tax','ഏലം പാട്ടം','ആയക്കെട്ട് അധിക പിരിവ്']);
+var CUR = ['BT'].concat(SUB, ['Service Charge','PV Fees','CC','DNF','Plan Fees','Loc Sketch','TP/BTR/Co-Reln','BT (Int)','Sy Ch','Re Sy Ch','LC','Lease','Auction','Fine / Royalty','തനതിലാദായം','Land Value','Assign Ch','Tree Value','തടി നഷ്ടം','തരം മാറ്റം','Irrig Cess','തറവാടക','ലൈസൻസ് ഫീസ്','Bought-in കെട്ടിട വാടക','Bought-in ഭൂമി ആദായം','Other Items','KBT Adl','LT Int','KBT','KBT Int','KBT Cess','Plant Tax','ഏലം പാട്ടം','ആയക്കെട്ട് അധിക പിരിവ്']);
 var MAIN = CUR.filter(function(x){ return SUB.indexOf(x) < 0; });
 var ARR = ['BT','PV Fees','DNF','Re Sy Ch','LC','Lease','Fine / Royalty','Land Value','Assign Ch','Tree Value','തടി നഷ്ടം','തരം മാറ്റം','Irrig Cess','Other Items','KBT Adl','KBT','Plant Tax','ഏലം പാട്ടം','ആയക്കെട്ട് അധിക പിരിവ്'];
 var REMOK = ['BT','DNF','Re Sy Ch','LC','Lease','Fine / Royalty','Land Value','Assign Ch','ആയക്കെട്ട് അധിക പിരിവ്','Tree Value','തടി നഷ്ടം','തരം മാറ്റം','Irrig Cess','Plant Tax','ഏലം പാട്ടം','KBT','KBT Adl'];
@@ -2097,6 +2111,7 @@ var REASONS = [
   {k:'rate', n:'പോക്കുവരവ് / നിരക്ക് വ്യത്യാസം (കരം മാത്രം)', dec:5, inc:2, f:'', t:'pur'},
   {k:'tharam', n:'തരം മാറ്റം', dec:5, inc:4, f:'nil', t:'pur'},
   {k:'sea', n:'കടലോ കായലോ ആറോ എടുത്തത്', dec:1, inc:4, f:'pur', t:''},
+  {k:'border', n:'വില്ലേജ് അതിർത്തി മാറ്റം (മറ്റൊരു വില്ലേജിലേക്ക് / നിന്ന്)', dec:5, inc:4, f:'', t:''},
   {k:'other', n:'മറ്റ് കാരണങ്ങളാൽ', dec:5, inc:4, f:'', t:''}
 ];
 var RN = {}; REASONS.forEach(function(r){ RN[r.k] = r; });
@@ -2111,7 +2126,7 @@ function lsSet(k, v){ try{ localStorage.setItem(k, v); return true; }catch(e){ r
 
 function arr12(){ var a = []; for(var i = 0; i < 12; i++) a.push(''); return a; }
 function blank(){
-  var s = {v:'', tk:'', y:'', sg:{va:'', vo:''}, prev:{}, san:{prev:{}, dec:{}, inc:{}}, sanAuto:true, misc:{}, ch:[], arrOpen:{}, arrOld:{}, arrNew:{}, dem:{}, col:{}, colA:{}, rem:[]};
+  var s = {v:'', tk:'', y:'', sg:{va:'', vo:''}, prev:{}, san:{prev:{}, dec:{}, inc:{}}, sanAuto:true, misc:{}, ch:[], arrOpen:{}, arrOld:{}, arrNew:{}, dem:{}, col:{}, colA:{}, rem:[], cases:[]};
   TYPES.forEach(function(t){ s.prev[t.k] = {a:'', t:''}; });
   return s;
 }
@@ -2135,12 +2150,34 @@ function fA(ha, keep){
   return (neg ? '−' : '') + h + '-' + (a < 10 ? '0' : '') + a + '-' + (s < 10 ? '0' : '') + s;
 }
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var CTY = {bal:'മുന്നാണ്ട് മുതൽ ബാക്കി (കോളം 38)', old:'മുന്നാണ്ട് കുടിശ്ശിക (കോളം 37)', nw:'പുതുക്കുടിശ്ശിക (ഈ വർഷം)'};
+var DER = null;
+function caseMode(){ return !!(S.cases && S.cases.length); }
+function caseSum(c){ var p = 0, n = 0, k = 0; (c.e || []).forEach(function(e){ var a = num(e.a); if(e.k === 'n') n += a; else if(e.k === 'k') k += a; else p += a; }); return {p:p, n:n, k:k, b:num(c.a) - p - n - k}; }
+function derive(){
+  if(!caseMode()){ DER = null; return; }
+  var D = {arrOpen:{}, arrOld:{}, arrNew:{}, colA:{}, rem:[]};
+  S.cases.forEach(function(c){
+    var it = ARR.indexOf(c.it) >= 0 ? c.it : 'Other Items', amt = num(c.a);
+    if(c.ty === 'nw'){ if(!D.arrNew[it]) D.arrNew[it] = arr12(); var mm = +c.m || 0; D.arrNew[it][mm] = String(num(D.arrNew[it][mm]) + amt); }
+    else if(c.ty === 'old') D.arrOld[it] = String(num(D.arrOld[it]) + amt);
+    else D.arrOpen[it] = String(num(D.arrOpen[it]) + amt);
+    (c.e || []).forEach(function(e){ var a = num(e.a); if(!a) return; var m = +e.m || 0;
+      if(e.k === 'n' || e.k === 'k') D.rem.push({m:m, it:it, k:e.k, s:'o', a:a});
+      else { if(!D.colA[it]) D.colA[it] = arr12(); D.colA[it][m] = String(num(D.colA[it][m]) + a); } });
+  });
+  DER = D;
+}
+function src(store){ return DER && DER[store] ? DER[store] : S[store]; }
+function boughtRem(){ var L = []; S.ch.forEach(function(c, i){ if(c.r === 'bought' && c.ck !== false && num(c.tf) > 0) L.push({m:c.m, it:'BT', k:'k', s:'n', a:c.tf, auto:i}); }); return L; }
+function allRem(){ return S.rem.concat(DER ? DER.rem : [], boughtRem()); }
 function getG(store, it){ if(!S[store][it]) S[store][it] = arr12(); return S[store][it]; }
-function sum12(store, it){ var a = S[store][it]; if(!a) return 0; var t = 0; for(var i = 0; i < 12; i++) t += num(a[i]); return t; }
+function sum12(store, it){ var a = src(store)[it]; if(!a) return 0; var t = 0; for(var i = 0; i < 12; i++) t += num(a[i]); return t; }
 function arrOf(it){ if(SUB.indexOf(it) >= 0) return 'BT'; return ARR.indexOf(it) >= 0 ? it : 'Other Items'; }
 
 /* ---------- compute everything ---------- */
 function compute(){
+  derive();
   var C = {T:{}, dec:[], inc:[], it:{}, m:[], tot:{}};
   TYPES.forEach(function(t){ C.T[t.k] = {pa:parseA(S.prev[t.k].a), pt:num(S.prev[t.k].t), da:0, dt:0, ia:0, it:0}; });
   for(var r = 0; r < 5; r++){ C.dec.push({}); } for(r = 0; r < 4; r++){ C.inc.push({}); }
@@ -2161,13 +2198,13 @@ function compute(){
   // remission
   var remM = []; for(var m = 0; m < 12; m++) remM.push({no:0, nn:0, ko:0, kn:0});
   var remIt = {};
-  S.rem.forEach(function(x){ var a = num(x.a); if(!a || !x.it) return; var mi = +x.m || 0; var key = (x.k === 'k' ? 'k' : 'n') + (x.s === 'o' ? 'o' : 'n'); remM[mi][key] += a; if(!remIt[x.it]) remIt[x.it] = {no:0, nn:0, ko:0, kn:0}; remIt[x.it][key] += a; });
+  allRem().forEach(function(x){ var a = num(x.a); if(!a || !x.it) return; var mi = +x.m || 0; var key = (x.k === 'k' ? 'k' : 'n') + (x.s === 'o' ? 'o' : 'n'); remM[mi][key] += a; if(!remIt[x.it]) remIt[x.it] = {no:0, nn:0, ko:0, kn:0}; remIt[x.it][key] += a; });
   C.remM = remM;
   // per item
   var T = {mo:0, mn:0, po:0, pn:0, ro:0, rn:0, bo:0, bn:0, ex:0};
   MAIN.forEach(function(it){
     var isA = ARR.indexOf(it) >= 0;
-    var mo = isA ? num(S.arrOpen[it]) + num(S.arrOld[it]) + sum12('arrNew', it) : 0;
+    var mo = isA ? num(src('arrOpen')[it]) + num(src('arrOld')[it]) + sum12('arrNew', it) : 0;
     var mn = sum12('dem', it);
     var po = isA ? sum12('colA', it) : 0;
     var pn = sum12('col', it);
@@ -2181,7 +2218,7 @@ function compute(){
   C.tot = T;
   C.subDem = {}; C.subCol = {}; SUB.forEach(function(s){ C.subDem[s] = sum12('dem', s); C.subCol[s] = sum12('col', s); });
   // monthly DCB
-  var openArr = ARR.reduce(function(s, it){ return s + num(S.arrOpen[it]) + num(S.arrOld[it]); }, 0);
+  var openArr = ARR.reduce(function(s, it){ return s + num(src('arrOpen')[it]) + num(src('arrOld')[it]); }, 0);
   C.openArr = openArr;
   var p18 = 0, p19 = 0;
   for(m = 0; m < 12; m++){
@@ -2202,7 +2239,7 @@ function compute(){
   }
   return C;
 }
-function getV(store, it, m){ var a = S[store][it]; return a ? a[m] : ''; }
+function getV(store, it, m){ var a = src(store)[it]; return a ? a[m] : ''; }
 
 /* ---------- input tables ---------- */
 function inp(attrs, val, cls){ return '<input class="g ' + (cls || '') + (val !== '' && val != null ? ' has' : '') + '" ' + attrs + ' value="' + esc(val) + '" inputmode="decimal" autocomplete="off">'; }
@@ -2241,7 +2278,7 @@ function buildCh(){
     h += '<tr data-ci="' + i + '"><td>' + (i + 1) + '</td><td><select class="i" data-c="m" style="width:110px">' + mo + '</select></td><td style="text-align:left"><select class="i" data-c="r" style="width:250px">' + ro + '</select></td>' +
       '<td><select class="i" data-c="f" style="width:200px">' + typeOpts(c.f, rate ? '— (ഇല്ല)' : '—') + '</select></td><td><select class="i" data-c="t" style="width:200px">' + typeOpts(c.t) + '</select></td>' +
       '<td>' + (rate ? '<span class="hint">കരം മാത്രം</span>' : inp('data-c="a"', c.a, 'wa') + '<div class="hint" data-cha>' + (c.a ? fA(parseA(c.a)) : '') + '</div>') + '</td>' +
-      '<td>' + inp('data-c="tf"', c.tf, 'w') + '</td><td>' + inp('data-c="tt"', c.tt, 'w') + '</td><td><input class="i" data-c="fn" value="' + esc(c.fn) + '" style="width:150px"></td><td><button class="b del sm" data-chdel="' + i + '" title="നീക്കം ചെയ്യുക">🗑</button></td></tr>';
+      '<td>' + inp('data-c="tf"', c.tf, 'w') + (c.r === 'bought' ? '<label class="hint" style="display:flex;gap:4px;align-items:center;justify-content:center;white-space:normal;max-width:140px;margin:3px auto 0"><input type="checkbox" data-ck' + (c.ck !== false ? ' checked' : '') + '> ഈ കരം ഭൂനികുതി മുതലിൽ നിന്ന് കുറവ് (ടാബ് 6)</label>' : '') + '</td><td>' + inp('data-c="tt"', c.tt, 'w') + '</td><td><input class="i" data-c="fn" value="' + esc(c.fn) + '" style="width:150px"></td><td><button class="b del sm" data-chdel="' + i + '" title="നീക്കം ചെയ്യുക">🗑</button></td></tr>';
   });
   $('#chT').innerHTML = h + '</tbody>';
   buildChSum();
@@ -2260,9 +2297,9 @@ function grid(store, items, opts){
   var h = gridHead(opts.extraH);
   h += '<tbody>';
   items.forEach(function(it){
-    var a = getG(store, it), sub = SUB.indexOf(it) >= 0;
+    var a = opts.ro ? null : getG(store, it), sub = SUB.indexOf(it) >= 0;
     h += '<tr class="' + (sub ? 'sub' : '') + '"><td class="it">' + esc(it) + (opts.fill ? ' <button class="fill" data-fill="' + store + '|' + esc(it) + '" title="ഏപ്രിലിലെ തുക എല്ലാ മാസത്തിലും">→12</button>' : '') + '</td>';
-    for(var m = 0; m < 12; m++) h += '<td>' + inp('data-gs="' + store + '" data-it="' + esc(it) + '" data-m="' + m + '"', a[m]) + '</td>';
+    for(var m = 0; m < 12; m++) h += '<td>' + (opts.ro ? fP(num(getV(store, it, m))) : inp('data-gs="' + store + '" data-it="' + esc(it) + '" data-m="' + m + '"', a[m])) + '</td>';
     h += '<td class="tot' + (opts.extraH ? '' : ' stk') + '" data-gt="' + store + '|' + esc(it) + '">' + fP(sum12(store, it)) + '</td>' + (opts.extraC ? opts.extraC(it) : '') + '</tr>';
   });
   h += '</tbody><tfoot><tr><td class="it">ആകെ' + (opts.footNote || '') + '</td>';
@@ -2281,18 +2318,75 @@ function ecCell(it){
   var t = Math.round(c) - Math.round(d) > 0 ? '<span class="ec" title="ഡിമാന്റിനേക്കാൾ കൂടുതൽ പിരിവ്">EC +' + fP(c - d) + '</span>' : (c && Math.round(c) < Math.round(d) ? '<span class="hint">C&lt;D</span>' : '');
   return '<td data-ec="' + esc(it) + '">' + t + '</td>';
 }
-function buildArr(){
+function buildArr(){ derive(); buildCases(); buildArrTotalsOnly(); }
+function caseItemOpts(sel){ return ARR.map(function(it){ return '<option' + (sel === it ? ' selected' : '') + '>' + esc(it) + '</option>'; }).join(''); }
+function buildCases(){
+  var el = $('#caseT'); if(!el) return;
+  var h = '<thead><tr><th>#</th><th>ഇനം</th><th>കക്ഷി / വിലാസം</th><th>ഫയൽ / RR / രജിസ്റ്റർ നം.</th><th>കാലയളവ്</th><th>തരം</th><th>മാസം<br><small>(പുതുക്കുടിശ്ശിക)</small></th><th>തുക</th><th>പിരിവ്</th><th>നിറുത്തൽ / കുറവ്</th><th class="tot">ബാക്കി</th><th></th></tr></thead><tbody>';
+  if(!S.cases.length) h += '<tr><td colspan="12" class="hint" style="padding:14px;text-align:left">കേസുകൾ ഒന്നും ചേർത്തിട്ടില്ല. ചേർക്കാതെയും മുന്നോട്ടുപോകാം — അപ്പോൾ താഴെ ഇനം തിരിച്ചുള്ള ആകെ മാത്രം നൽകിയാൽ മതി.</td></tr>';
+  S.cases.forEach(function(c, i){
+    var x = caseSum(c);
+    var mo = MONTHS.map(function(n, j){ return '<option value="' + j + '"' + (+c.m === j ? ' selected' : '') + '>' + n + '</option>'; }).join('');
+    var ty = Object.keys(CTY).map(function(k){ return '<option value="' + k + '"' + ((c.ty || 'bal') === k ? ' selected' : '') + '>' + CTY[k] + '</option>'; }).join('');
+    h += '<tr data-ki="' + i + '" data-q="' + esc((c.it + ' ' + (c.p || '') + ' ' + (c.r || '')).toLowerCase()) + '"><td>' + (i + 1) + '</td>' +
+      '<td><select class="i" data-k="it" style="width:150px">' + caseItemOpts(c.it) + '</select></td>' +
+      '<td><input class="i" data-k="p" value="' + esc(c.p) + '" style="width:200px"></td>' +
+      '<td><input class="i" data-k="r" value="' + esc(c.r) + '" style="width:130px"></td>' +
+      '<td><input class="i" data-k="yr" value="' + esc(c.yr) + '" style="width:100px" placeholder="2019-22"></td>' +
+      '<td><select class="i" data-k="ty" style="width:190px">' + ty + '</select></td>' +
+      '<td>' + (c.ty === 'nw' ? '<select class="i" data-k="m" style="width:105px">' + mo + '</select>' : '<span class="hint">—</span>') + '</td>' +
+      '<td>' + inp('data-k="a"', c.a, 'w') + '</td>' +
+      '<td data-kp>' + fP(x.p) + '</td><td data-kr>' + fP(x.n + x.k) + '</td><td class="tot" data-kb>' + (x.b < -0.004 ? '<span class="ec">' + fP(x.b) + '</span>' : fP(x.b)) + '</td>' +
+      '<td style="white-space:nowrap"><button class="b teal sm" data-kpay="' + i + '" title="പിരിവ് / നിറുത്തൽ / കുറവ് ചേർക്കുക">💰 ' + ((c.e || []).length || '') + '</button> <button class="b del sm" data-kdel="' + i + '">🗑</button></td></tr>';
+  });
+  h += '</tbody>';
+  if(S.cases.length){
+    var t = {bal:0, old:0, nw:0, p:0, r:0, b:0};
+    S.cases.forEach(function(c){ var x = caseSum(c); t[c.ty || 'bal'] += num(c.a); t.p += x.p; t.r += x.n + x.k; t.b += x.b; });
+    h += '<tfoot><tr><td colspan="7" style="text-align:left">ആകെ ' + S.cases.length + ' കേസുകൾ — മുതൽ ബാക്കി ' + fP(t.bal) + ' · കുടിശ്ശിക ' + fP(t.old) + ' · പുതുക്കുടിശ്ശിക ' + fP(t.nw) + '</td><td>' + fP(t.bal + t.old + t.nw) + '</td><td>' + fP(t.p) + '</td><td>' + fP(t.r) + '</td><td>' + fP(t.b) + '</td><td></td></tr></tfoot>';
+  }
+  el.innerHTML = h; filterCases();
+}
+function filterCases(){ var q = ($('#caseQ').value || '').trim().toLowerCase(); $$('#caseT [data-ki]').forEach(function(r){ r.style.display = !q || r.dataset.q.indexOf(q) >= 0 ? '' : 'none'; }); }
+function refreshCaseRow(i){
+  var r = document.querySelector('#caseT [data-ki="' + i + '"]'); if(!r) return; var c = S.cases[i], x = caseSum(c);
+  r.querySelector('[data-kp]').textContent = fP(x.p); r.querySelector('[data-kr]').textContent = fP(x.n + x.k);
+  r.querySelector('[data-kb]').innerHTML = x.b < -0.004 ? '<span class="ec">' + fP(x.b) + '</span>' : fP(x.b);
+  r.dataset.q = (c.it + ' ' + (c.p || '') + ' ' + (c.r || '')).toLowerCase();
+}
+function caseTotalsRefresh(){ derive(); var keep = document.activeElement; buildArrTotalsOnly(); }
+function buildArrTotalsOnly(){
+  // refresh the read-only item tables under the register without touching the register inputs
+  var ro = caseMode(); $('#arrMode').style.display = ro ? '' : 'none';
   var h = '<thead><tr><th class="it">ഇനം</th><th>മുന്നാണ്ട് മുതൽ ബാക്കി<br><small>(മുൻവർഷം പേജ് 8 കോളം 38)</small></th><th>മുന്നാണ്ട് കുടിശ്ശിക<br><small>(കോളം 37)</small></th><th class="tot">ആകെ</th></tr></thead><tbody>';
-  ARR.forEach(function(it){ h += '<tr><td class="it">' + esc(it) + '</td><td>' + inp('data-ao="arrOpen" data-it="' + esc(it) + '"', S.arrOpen[it] || '', 'w') + '</td><td>' + inp('data-ao="arrOld" data-it="' + esc(it) + '"', S.arrOld[it] || '', 'w') + '</td><td class="tot" data-at="' + esc(it) + '">' + fP(num(S.arrOpen[it]) + num(S.arrOld[it])) + '</td></tr>'; });
+  ARR.forEach(function(it){ h += '<tr><td class="it">' + esc(it) + '</td><td>' + (ro ? fP(num(src('arrOpen')[it])) : inp('data-ao="arrOpen" data-it="' + esc(it) + '"', S.arrOpen[it] || '', 'w')) + '</td><td>' + (ro ? fP(num(src('arrOld')[it])) : inp('data-ao="arrOld" data-it="' + esc(it) + '"', S.arrOld[it] || '', 'w')) + '</td><td class="tot" data-at="' + esc(it) + '">' + fP(num(src('arrOpen')[it]) + num(src('arrOld')[it])) + '</td></tr>'; });
   h += '</tbody><tfoot><tr><td class="it">ആകെ</td><td id="aoT1"></td><td id="aoT2"></td><td id="aoT3"></td></tr></tfoot>';
   $('#arrOpenT').innerHTML = h; updArrTot();
-  $('#arrNewT').innerHTML = grid('arrNew', ARR); colTotals('arrNew', ARR);
+  $('#arrNewT').innerHTML = grid('arrNew', ARR, {ro:ro}); colTotals('arrNew', ARR);
 }
-function updArrTot(){ var a = 0, b = 0; ARR.forEach(function(it){ a += num(S.arrOpen[it]); b += num(S.arrOld[it]); }); $('#aoT1').textContent = fP(a); $('#aoT2').textContent = fP(b); $('#aoT3').textContent = fP(a + b); }
+var cmIdx = -1;
+function openCaseModal(i){
+  cmIdx = i; var c = S.cases[i]; if(!c.e) c.e = [];
+  $('#cmT').textContent = '#' + (i + 1) + ' ' + (c.it || '') + (c.p ? ' — ' + c.p : '');
+  renderCaseModal(); $('#ovCase').classList.add('on');
+}
+function renderCaseModal(){
+  var c = S.cases[cmIdx]; if(!c) return; var x = caseSum(c);
+  $('#cmS').innerHTML = 'തുക <b>' + fP(num(c.a)) + '</b> · പിരിവ് <b>' + fP(x.p) + '</b> · നിറുത്തൽ/കുറവ് <b>' + fP(x.n + x.k) + '</b> · ബാക്കി <b' + (x.b < -0.004 ? ' class="ec"' : '') + '>' + fP(x.b) + '</b>' + (c.r ? ' · ഫയൽ: ' + esc(c.r) : '');
+  var h = '<thead><tr><th>#</th><th>മാസം</th><th>തരം</th><th>തുക</th><th>രസീത് / ഉത്തരവ് നം., തീയതി</th><th></th></tr></thead><tbody>';
+  if(!c.e.length) h += '<tr><td colspan="6" class="hint" style="padding:12px">ഇതുവരെ ഒന്നുമില്ല — “➕ പുതിയ പിരിവ്” അമർത്തുക.</td></tr>';
+  c.e.forEach(function(e, j){
+    var mo = MONTHS.map(function(n, k){ return '<option value="' + k + '"' + (+e.m === k ? ' selected' : '') + '>' + n + '</option>'; }).join('');
+    h += '<tr data-ei="' + j + '"><td>' + (j + 1) + '</td><td><select class="i" data-e="m" style="width:115px">' + mo + '</select></td><td><select class="i" data-e="k" style="width:180px"><option value="p"' + (e.k !== 'n' && e.k !== 'k' ? ' selected' : '') + '>പിരിവ്</option><option value="n"' + (e.k === 'n' ? ' selected' : '') + '>നിറുത്തൽ (Suspension)</option><option value="k"' + (e.k === 'k' ? ' selected' : '') + '>കുറവ് (Remission/W.O.)</option></select></td><td>' + inp('data-e="a"', e.a, 'w') + '</td><td><input class="i" data-e="rc" value="' + esc(e.rc) + '" style="width:230px"></td><td><button class="b del sm" data-edel="' + j + '">🗑</button></td></tr>';
+  });
+  $('#cmTab').innerHTML = h + '</tbody>';
+}
+function updArrTot(){ var a = 0, b = 0; ARR.forEach(function(it){ a += num(src('arrOpen')[it]); b += num(src('arrOld')[it]); }); $('#aoT1').textContent = fP(a); $('#aoT2').textContent = fP(b); $('#aoT3').textContent = fP(a + b); }
 function buildDem(){ $('#demT').innerHTML = grid('dem', CUR, {fill:true, footNote:' <small style="font-weight:400">(ചാര വരികൾ ഒഴികെ)</small>'}); colTotals('dem', CUR); }
 function buildCol(){
   $('#colT').innerHTML = grid('col', CUR, {extraH:'<th>നില</th>', extraC:ecCell, footNote:' <small style="font-weight:400">(ചാര വരികൾ ഒഴികെ)</small>'}); colTotals('col', CUR);
-  $('#colAT').innerHTML = grid('colA', ARR, {extraH:'<th>കുടിശ്ശിക</th>', extraC:function(it){ var C = num(S.arrOpen[it]) + num(S.arrOld[it]) + sum12('arrNew', it); var c = sum12('colA', it); return '<td data-aw="' + esc(it) + '">' + (r2(c - C) > 0 ? '<span class="ec">കുടിശ്ശിക ' + fP(C) + ' മാത്രം!</span>' : '<span class="hint">' + fP(C) + '</span>') + '</td>'; }}); colTotals('colA', ARR);
+  derive(); $('#colAMode').style.display = caseMode() ? '' : 'none';
+  $('#colAT').innerHTML = grid('colA', ARR, {ro:caseMode(), extraH:'<th>കുടിശ്ശിക</th>', extraC:function(it){ var C = num(src('arrOpen')[it]) + num(src('arrOld')[it]) + sum12('arrNew', it); var c = sum12('colA', it); return '<td data-aw="' + esc(it) + '">' + (r2(c - C) > 0 ? '<span class="ec">കുടിശ്ശിക ' + fP(C) + ' മാത്രം!</span>' : '<span class="hint">' + fP(C) + '</span>') + '</td>'; }}); colTotals('colA', ARR);
 }
 function buildRem(){
   var h = '<thead><tr><th>#</th><th>മാസം</th><th>ഇനം</th><th>നിറുത്തൽ / കുറവ്</th><th>ഏതിൽ നിന്ന്</th><th>തുക (രൂ)</th><th>ഉത്തരവ് നം. / തീയതി</th><th></th></tr></thead><tbody>';
@@ -2305,6 +2399,13 @@ function buildRem(){
       '<td><select class="i" data-r="s" style="width:150px"><option value="n"' + (x.s !== 'o' ? ' selected' : '') + '>പുതുമുതൽ</option><option value="o"' + (x.s === 'o' ? ' selected' : '') + '>പഴയ കുടിശ്ശിക</option></select></td>' +
       '<td>' + inp('data-r="a"', x.a, 'w') + '</td><td><input class="i" data-r="o" value="' + esc(x.o) + '" style="width:200px"></td><td><button class="b del sm" data-remdel="' + i + '">🗑</button></td></tr>';
   });
+  derive();
+  var auto = boughtRem().map(function(x){ return [x, 'Bought-in — ഭൂമി മാറ്റം #' + (x.auto + 1)]; });
+  if(DER) S.cases.forEach(function(c, ci){ (c.e || []).forEach(function(e){ if((e.k === 'n' || e.k === 'k') && num(e.a)) auto.push([{m:e.m, it:c.it, k:e.k, s:'o', a:e.a}, 'കുടിശ്ശിക രജിസ്റ്റർ — കേസ് #' + (ci + 1) + (c.p ? ' (' + c.p + ')' : '') + (e.rc ? ' · ' + e.rc : '')]); }); });
+  if(auto.length){
+    h += '<tr><td colspan="8" style="text-align:left;background:#EEF6F4;font-weight:700">തനിയെ വന്നവ (മാറ്റാൻ: ഭൂമി മാറ്റങ്ങൾ / കുടിശ്ശിക രജിസ്റ്റർ ടാബിൽ)</td></tr>';
+    auto.forEach(function(z){ var x = z[0]; h += '<tr style="background:#F7FBFA"><td>—</td><td>' + MONTHS[+x.m || 0] + '</td><td>' + esc(x.it) + '</td><td>' + (x.k === 'k' ? 'കുറവ്' : 'നിറുത്തൽ') + '</td><td>' + (x.s === 'o' ? 'പഴയ കുടിശ്ശിക' : 'പുതുമുതൽ') + '</td><td style="text-align:right">' + fP(num(x.a)) + '</td><td style="text-align:left" class="hint">' + esc(z[1]) + '</td><td></td></tr>'; });
+  }
   $('#remT').innerHTML = h + '</tbody>';
 }
 function buildAll(){ $$('[data-s]').forEach(function(el){ var p = el.dataset.s.split('.'); el.value = p.length === 2 ? (S[p[0]][p[1]] || '') : (S[p[0]] || ''); }); buildPrev(); buildSan(); buildMisc(); buildCh(); buildArr(); buildDem(); buildCol(); buildRem(); updSub(); if(curTab === 'out') renderOut(); }
@@ -2321,20 +2422,26 @@ document.addEventListener('input', function(e){
   else if(d.sn){ S.san[d.sn][d.k] = el.value; }
   else if(d.ms){ if(!S.misc[d.ms]) S.misc[d.ms] = {}; S.misc[d.ms][d.f] = el.value; }
   else if(d.gs){ getG(d.gs, d.it)[+d.m] = el.value; var tc = document.querySelector('[data-gt="' + d.gs + '|' + cssq(d.it) + '"]'); if(tc) tc.textContent = fP(sum12(d.gs, d.it)); colTotals(d.gs, d.gs === 'arrNew' || d.gs === 'colA' ? ARR : CUR); if(d.gs === 'col' || d.gs === 'dem'){ var ec = document.querySelector('[data-ec="' + cssq(d.it) + '"]'); if(ec && SUB.indexOf(d.it) < 0) ec.outerHTML = ecCell(d.it); } if(d.it === 'Lease' && d.gs === 'dem') updSanLease(); }
-  else if(d.ao){ S[d.ao][d.it] = el.value; var at = document.querySelector('[data-at="' + cssq(d.it) + '"]'); if(at) at.textContent = fP(num(S.arrOpen[d.it]) + num(S.arrOld[d.it])); updArrTot(); }
-  else if(d.c && el.closest('[data-ci]')){ var ci = +el.closest('[data-ci]').dataset.ci; S.ch[ci][d.c] = el.value; if(d.c === 'a'){ var hx = el.parentNode.querySelector('[data-cha]'); if(hx) hx.textContent = el.value ? fA(parseA(el.value)) : ''; } buildChSum(); }
+  else if(d.ao){ S[d.ao][d.it] = el.value; var at = document.querySelector('[data-at="' + cssq(d.it) + '"]'); if(at) at.textContent = fP(num(src('arrOpen')[d.it]) + num(src('arrOld')[d.it])); updArrTot(); }
+  else if(d.c && el.closest('[data-ci]')){ var ci = +el.closest('[data-ci]').dataset.ci; S.ch[ci][d.c] = el.value; if(d.c === 'tf' && S.ch[ci].r === 'bought') buildRem(); if(d.c === 'a'){ var hx = el.parentNode.querySelector('[data-cha]'); if(hx) hx.textContent = el.value ? fA(parseA(el.value)) : ''; } buildChSum(); }
   else if(d.r && el.closest('[data-ri]')){ S.rem[+el.closest('[data-ri]').dataset.ri][d.r] = el.value; }
+  else if(d.k && el.closest('[data-ki]') && el.tagName === 'INPUT'){ var ki = +el.closest('[data-ki]').dataset.ki; S.cases[ki][d.k] = el.value; refreshCaseRow(ki); caseTotalsRefresh(); }
+  else if(d.e && el.closest('[data-ei]') && el.tagName === 'INPUT'){ var c0 = S.cases[cmIdx]; c0.e[+el.closest('[data-ei]').dataset.ei][d.e] = el.value; var x0 = caseSum(c0); $('#cmS').innerHTML = $('#cmS').innerHTML; renderCaseSummaryOnly(); refreshCaseRow(cmIdx); caseTotalsRefresh(); }
+  else if(el.id === 'caseQ'){ filterCases(); return; }
   dirty();
 });
 document.addEventListener('change', function(e){
   var el = e.target;
   if(el.id === 'sanAuto'){ S.sanAuto = el.checked; updSanLease(); dirty(); return; }
+  if(el.hasAttribute && el.hasAttribute('data-ck') && el.closest('[data-ci]')){ S.ch[+el.closest('[data-ci]').dataset.ci].ck = el.checked; buildRem(); dirty(); return; }
   if(el.tagName === 'SELECT' && el.dataset.c && el.closest('[data-ci]')){
     var ci = +el.closest('[data-ci]').dataset.ci, c = S.ch[ci]; c[el.dataset.c] = el.value;
-    if(el.dataset.c === 'r'){ var R = RN[el.value]; if(R){ c.f = R.f; c.t = R.t; } buildCh(); }
+    if(el.dataset.c === 'r'){ var R = RN[el.value]; if(R){ c.f = R.f; c.t = R.t; } buildCh(); buildRem(); }
     else buildChSum();
     dirty();
   }
+  if(el.tagName === 'SELECT' && el.dataset.k && el.closest('[data-ki]')){ var ki = +el.closest('[data-ki]').dataset.ki; S.cases[ki][el.dataset.k] = el.value; if(el.dataset.k === 'ty' || el.dataset.k === 'it') buildCases(); caseTotalsRefresh(); dirty(); return; }
+  if(el.tagName === 'SELECT' && el.dataset.e && el.closest('[data-ei]')){ S.cases[cmIdx].e[+el.closest('[data-ei]').dataset.ei][el.dataset.e] = el.value; renderCaseSummaryOnly(); refreshCaseRow(cmIdx); caseTotalsRefresh(); dirty(); return; }
   if(el.tagName === 'SELECT' && el.dataset.r && el.closest('[data-ri]')){ S.rem[+el.closest('[data-ri]').dataset.ri][el.dataset.r] = el.value; dirty(); }
 });
 function cssq(s){ return String(s).replace(/["\\]/g, '\\$&'); }
@@ -2349,19 +2456,26 @@ document.addEventListener('keydown', function(e){
 });
 document.addEventListener('click', function(e){
   var t = e.target.closest ? e.target.closest('button,[data-close]') : null; if(!t) return;
-  if(t.hasAttribute('data-close') || t.closest('[data-close]')){ var ov = t.closest('.ov'); if(ov) ov.classList.remove('on'); return; }
+  if(t.hasAttribute('data-close') || t.closest('[data-close]')){ var ov = t.closest('.ov'); if(ov){ ov.classList.remove('on'); if(ov.id === 'ovCase'){ buildCases(); caseTotalsRefresh(); } } return; }
   if(t.dataset.t){ showTab(t.dataset.t); return; }
   if(t.dataset.fill){ var p = t.dataset.fill.split('|'), st = p[0], it = p.slice(1).join('|'); var a = getG(st, it); for(var m = 1; m < 12; m++) a[m] = a[0]; if(st === 'dem') buildDem(); else buildCol(); if(it === 'Lease') updSanLease(); dirty(); toast('ഏപ്രിലിലെ തുക 12 മാസത്തിലും ചേർത്തു'); return; }
   if(t.dataset.chdel != null){ if(confirm('ഈ മാറ്റം നീക്കം ചെയ്യട്ടെ?')){ S.ch.splice(+t.dataset.chdel, 1); buildCh(); dirty(); } return; }
   if(t.dataset.remdel != null){ if(confirm('ഈ വരി നീക്കം ചെയ്യട്ടെ?')){ S.rem.splice(+t.dataset.remdel, 1); buildRem(); dirty(); } return; }
+  if(t.dataset.kpay != null){ openCaseModal(+t.dataset.kpay); return; }
+  if(t.dataset.kdel != null){ var cc = S.cases[+t.dataset.kdel]; if(confirm('കേസ് #' + (+t.dataset.kdel + 1) + (cc.p ? ' (' + cc.p + ')' : '') + ' നീക്കം ചെയ്യട്ടെ? അതിലെ പിരിവുകളും പോകും.')){ S.cases.splice(+t.dataset.kdel, 1); buildArr(); dirty(); } return; }
+  if(t.dataset.edel != null){ if(confirm('ഈ വരി നീക്കം ചെയ്യട്ടെ?')){ S.cases[cmIdx].e.splice(+t.dataset.edel, 1); renderCaseModal(); refreshCaseRow(cmIdx); buildCases(); caseTotalsRefresh(); dirty(); } return; }
   if(t.dataset.savedopen){ openSaved(t.dataset.savedopen); return; }
   if(t.dataset.saveddel){ delSaved(t.dataset.saveddel); return; }
   if(t.dataset.pp != null){ printOne(+t.dataset.pp); return; }
 });
 $('#addCh').onclick = function(){ var last = S.ch[S.ch.length - 1]; S.ch.push({m:last ? last.m : 0, r:'assign', f:'pmb', t:'pur', a:'', tf:'', tt:'', fn:''}); buildCh(); dirty(); var rows = $$('#chT [data-ci]'); var r = rows[rows.length - 1]; if(r){ var s = r.querySelector('[data-c="r"]'); if(s) s.focus(); } };
+function renderCaseSummaryOnly(){ var c = S.cases[cmIdx]; if(!c) return; var x = caseSum(c); $('#cmS').innerHTML = 'തുക <b>' + fP(num(c.a)) + '</b> · പിരിവ് <b>' + fP(x.p) + '</b> · നിറുത്തൽ/കുറവ് <b>' + fP(x.n + x.k) + '</b> · ബാക്കി <b' + (x.b < -0.004 ? ' class="ec"' : '') + '>' + fP(x.b) + '</b>' + (c.r ? ' · ഫയൽ: ' + esc(c.r) : ''); }
+$('#addCase').onclick = function(){ var last = S.cases[S.cases.length - 1]; S.cases.push({it:last ? last.it : 'BT', p:'', r:'', yr:'', ty:last ? last.ty : 'bal', m:0, a:'', e:[]}); buildArr(); dirty(); var rows = $$('#caseT [data-ki]'); var r = rows[rows.length - 1]; if(r){ r.scrollIntoView({block:'nearest'}); var q = r.querySelector('[data-k="p"]'); if(q) q.focus(); } };
+$('#cmAdd').onclick = function(){ var c = S.cases[cmIdx]; if(!c) return; var last = c.e[c.e.length - 1]; c.e.push({m:last ? last.m : 0, k:'p', a:'', rc:''}); renderCaseModal(); var rs = $$('#cmTab [data-ei]'); var r = rs[rs.length - 1]; if(r) r.querySelector('[data-e="a"]').focus(); buildCases(); dirty(); };
+$('#prA7').onclick = function(){ if(!caseMode()){ alert('കുടിശ്ശിക രജിസ്റ്ററിൽ കേസുകൾ ഒന്നും ചേർത്തിട്ടില്ല.'); return; } showTab('out'); document.body.classList.add('onlyA7'); setTimeout(function(){ window.print(); setTimeout(function(){ document.body.classList.remove('onlyA7'); }, 400); }, 80); };
 $('#addRem').onclick = function(){ S.rem.push({m:0, it:'', k:'n', s:'n', a:'', o:''}); buildRem(); dirty(); };
 var curTab = 'base';
-function showTab(k){ curTab = k; $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.t === k); }); $$('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'p-' + k); }); if(k === 'land') buildChSum(); if(k === 'col') buildCol(); if(k === 'out') renderOut(); window.scrollTo(0, 0); }
+function showTab(k){ curTab = k; $$('#tabs button').forEach(function(b){ b.classList.toggle('on', b.dataset.t === k); }); $$('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'p-' + k); }); if(k === 'land') buildChSum(); if(k === 'col') buildCol(); if(k === 'rem') buildRem(); if(k === 'arr') buildArr(); if(k === 'out') renderOut(); window.scrollTo(0, 0); }
 function toast(m){ var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2200); }
 
 /* ---------- save / open ---------- */
@@ -2378,7 +2492,7 @@ function renderSaved(){
 }
 function openSaved(k){ var o = savedAll()[k]; if(!o) return; S = fix(o.s); curId = k; buildAll(); dirty(); $('#ovSaved').classList.remove('on'); toast('തുറന്നു — ' + o.label); }
 function delSaved(k){ var all = savedAll(); if(!all[k]) return; if(!confirm('“' + all[k].label + '” നീക്കം ചെയ്യട്ടെ? (തിരിച്ചെടുക്കാനാവില്ല)')) return; delete all[k]; lsSet(KEY_SAVED, JSON.stringify(all)); if(k === curId) curId = null; renderSaved(); toast('നീക്കം ചെയ്തു'); }
-function fix(s){ var b = blank(); s = s || {}; Object.keys(b).forEach(function(k){ if(s[k] == null) s[k] = b[k]; }); TYPES.forEach(function(t){ if(!s.prev[t.k]) s.prev[t.k] = {a:'', t:''}; }); ['prev','dec','inc'].forEach(function(z){ if(!s.san[z]) s.san[z] = {}; }); if(!s.sg) s.sg = {va:'', vo:''}; return s; }
+function fix(s){ var b = blank(); s = s || {}; Object.keys(b).forEach(function(k){ if(s[k] == null) s[k] = b[k]; }); TYPES.forEach(function(t){ if(!s.prev[t.k]) s.prev[t.k] = {a:'', t:''}; }); ['prev','dec','inc'].forEach(function(z){ if(!s.san[z]) s.san[z] = {}; }); if(!s.sg) s.sg = {va:'', vo:''}; if(!Array.isArray(s.cases)) s.cases = []; return s; }
 $('#thSave').onclick = function(){ saveNow(); };
 $('#thOpen').onclick = function(){ renderSaved(); $('#ovSaved').classList.add('on'); };
 $('#thMore').onclick = function(){ $('#ovMore').classList.add('on'); };
@@ -2399,10 +2513,14 @@ $('#mNext').onclick = function(){
   var m = String(S.y || '').match(/(\d{4})\D+(\d{2,4})/); if(m){ var a = +m[1] + 1, b = +m[2]; b = b < 100 ? (b + 1) % 100 : b + 1; N.y = a + '-' + (m[2].length === 2 ? (b < 10 ? '0' : '') + b : b); }
   TYPES.forEach(function(t){ var x = C.T[t.k]; N.prev[t.k] = {a:x.fa ? fA(x.fa) : '', t:t.tax && r2(x.ft) ? String(r2(x.ft)) : ''}; });
   SAN.forEach(function(sc){ var f = r2(C.san[sc[0]].f); N.san.prev[sc[0]] = f ? String(f) : ''; });
+  if(caseMode()){
+    S.cases.forEach(function(c){ var b = Math.round(caseSum(c).b); if(b > 0) N.cases.push({it:c.it, p:c.p, r:c.r, yr:c.yr || S.y, ty:'old', m:0, a:String(b), e:[]}); });
+    MAIN.forEach(function(it){ var bn = Math.round(C.it[it].bn); if(bn > 0) N.cases.push({it:arrOf(it), p:'(' + it + ' — ' + (S.y || '') + ' ബാക്കി: കക്ഷി തിരിച്ച് വിഭജിക്കുക)', r:'', yr:S.y || '', ty:'bal', m:0, a:String(bn), e:[]}); });
+  } else
   MAIN.forEach(function(it){ var o = C.it[it], A = arrOf(it); var bn = Math.round(o.bn), bo = Math.round(o.bo); if(bn > 0) N.arrOpen[A] = String(num(N.arrOpen[A]) + bn); if(bo > 0) N.arrOld[A] = String(num(N.arrOld[A]) + bo); });
   S = N; curId = null; buildAll(); dirty(); $('#ovMore').classList.remove('on'); showTab('base'); toast('അടുത്ത വർഷം (' + (N.y || '') + ') തുടങ്ങി — മുൻവർഷ വിവരം നിറഞ്ഞു');
 };
-function hasData(){ return !!(S.v || S.ch.length || S.rem.length || Object.keys(S.dem).some(function(k){ return S.dem[k].some(function(x){ return x !== ''; }); }) || TYPES.some(function(t){ return S.prev[t.k].a; })); }
+function hasData(){ return !!(S.v || S.ch.length || S.rem.length || S.cases.length || Object.keys(S.dem).some(function(k){ return S.dem[k].some(function(x){ return x !== ''; }); }) || TYPES.some(function(t){ return S.prev[t.k].a; })); }
 function officeFill(){ try{ var P = window.parent; var o = P && P !== window && P.__voSuite && P.__voSuite.office ? P.__voSuite.office() : null; if(o){ if(!S.v && o.village) S.v = o.village; if(!S.tk && o.taluk) S.tk = o.taluk; } }catch(e){} }
 window.__voApplyOffice = function(){ var b = !S.v || !S.tk; officeFill(); if(b){ buildAll(); dirty(); } };
 
@@ -2419,6 +2537,16 @@ function sample(){
   var ay = at(0, '69395'); ay[11] = '69395'; s.dem['ആയക്കെട്ട് അധിക പിരിവ്'] = ay;
   s.col = {'BT':at(0, '1194661'), 'PV Fees':at(0, '91600'), 'CC':at(0, '45688'), 'DNF':at(0, '4594'), 'Plan Fees':at(0, '158885'), 'Loc Sketch':at(0, '127300'), 'TP/BTR/Co-Reln':at(0, '72300'), 'BT (Int)':at(0, '39662'), 'Lease':at(0, '20'), 'തരം മാറ്റം':at(0, '1218051'), 'KBT Adl':at(0, '150000'), 'LT Int':at(0, '886'), 'KBT':at(0, '1486000'), 'KBT Int':at(0, '27677'), 'KBT Cess':at(0, '2078'), 'ആയക്കെട്ട് അധിക പിരിവ്':at(11, '69395')};
   s.colA = {'DNF':at(0, '1700'), 'KBT Adl':at(0, '35000')};
+  function cs(it, p, r, yr, a, e){ return {it:it, p:p, r:r, yr:yr, ty:'bal', m:0, a:a, e:e || []}; }
+  s.cases = [
+    cs('DNF', 'ഉദാ: കക്ഷി 1, വാർഡ് 2', 'RR 14/2021', '2022-23', '1700', [{m:0, k:'p', a:'1700', rc:'രസീത് 0412, 06-04-2023'}]),
+    cs('Fine / Royalty', 'ഉദാ: കക്ഷി 2', 'ഫയൽ C-118/2022', '2022-23', '12357'),
+    cs('KBT Adl', 'ഉദാ: കക്ഷി 3 (വാണിജ്യ കെട്ടിടം)', 'KBT 22/2020', '2020-23', '80000', [{m:0, k:'p', a:'35000', rc:'രസീത് 0420, 12-04-2023'}]),
+    cs('KBT Adl', 'ഉദാ: കക്ഷി 4', 'KBT 31/2021', '2021-23', '43000'),
+    cs('KBT', 'ഉദാ: കക്ഷി 5', 'KBT 09/2019', '2019-23', '60000'),
+    cs('KBT', 'ഉദാ: കക്ഷി 6', 'KBT 17/2021', '2021-23', '50000'),
+    cs('KBT', 'ഉദാ: കക്ഷി 7', 'KBT 26/2022', '2022-23', '35750')
+  ];
   return s;
 }
 
@@ -2455,7 +2583,7 @@ function renderOut(){
   [['p','1. മുന്നാണ്ട് കണക്ക് പ്രകാരം'],['d','2. തന്നാണ്ട് കുറവ്'],['a','3. കുറവ് നീക്കി'],['i','4. തന്നാണ്ട് കൂടുതൽ'],['f','5. കൂടുതൽ ഉൾപ്പെടെ']].forEach(function(rw){ h45 += '<tr' + (rw[0] === 'f' || rw[0] === 'a' ? ' class="tt"' : '') + '><td class="l">' + rw[1] + '</td>' + SAN.map(function(sc){ return '<td>' + fR(C.san[sc[0]][rw[0]]) + '</td>'; }).join('') + '<td>' + fR(C.san.c17[rw[0]]) + '</td></tr>'; });
   h45 += '</tbody></table>' + (S.sanAuto ? '<div class="small" style="margin-top:3px">* കുത്തകപ്പാട്ടം — തന്നാണ്ട് കൂടുതലിൽ ഈ വർഷത്തെ Lease മുതൽ ഉൾപ്പെടുന്നു.</div>' : '') + '</div><div class="half"><div class="sub"><b>കുടിശ്ശിക</b></div><table class="bk"><thead><tr><th>ഇനം</th><th>പഴയ കുടിശ്ശിക</th><th>തന്നാണ്ട് കണക്കിൻപടി പുത്തനായി മുതൽ വന്ന കുടിശ്ശിക</th><th>ആകെ</th><th>റിമാർക്ക്</th></tr><tr class="cn"><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th></tr></thead><tbody>';
   var k19 = 0, k20 = 0;
-  KUDI.forEach(function(it){ var o = num(S.arrOpen[it]) + num(S.arrOld[it]), n = sum12('arrNew', it); k19 += o; k20 += n; h45 += '<tr><td class="l">' + esc(it) + '</td><td>' + fR(o) + '</td><td>' + fR(n) + '</td><td>' + fR(o + n) + '</td><td></td></tr>'; });
+  KUDI.forEach(function(it){ var o = num(src('arrOpen')[it]) + num(src('arrOld')[it]), n = sum12('arrNew', it); k19 += o; k20 += n; h45 += '<tr><td class="l">' + esc(it) + '</td><td>' + fR(o) + '</td><td>' + fR(n) + '</td><td>' + fR(o + n) + '</td><td></td></tr>'; });
   h45 += '<tr class="tt"><td class="l">ആകെ</td><td>' + fR(k19, 1) + '</td><td>' + fR(k20, 1) + '</td><td>' + fR(k19 + k20, 1) + '</td><td></td></tr></tbody></table></div></div>';
   P.push(h45);
   // Page 6-7
@@ -2508,23 +2636,80 @@ function renderOut(){
   });
   hd += '<tr class="tt"><td class="l">ആകെ</td><td></td><td></td>' + ['c4','c5','c6','c7'].map(function(k){ return '<td>' + fR(tsum[k], 1) + '</td>'; }).join('') + '<td></td><td></td>' + ['c10','c11','c12','c13','c14','c15','c16','c17'].map(function(k){ return '<td>' + fR(tsum[k], 1) + '</td>'; }).join('') + '<td>' + fR(C.m[11].c18, 1) + '</td><td>' + fR(C.m[11].c19, 1) + '</td><td>' + fR(C.m[11].c20, 1) + '</td><td></td></tr></tbody></table><div class="small" style="margin-top:3px">കോളം 2: ഏപ്രിലിൽ മുന്നാണ്ട് കുടിശ്ശിക ആകെ + പുതുക്കുടിശ്ശിക; തുടർന്ന് മുൻമാസത്തെ കോളം 18 + ആ മാസത്തെ പുതുക്കുടിശ്ശിക. കോളം 3 = മുൻമാസത്തെ കോളം 19.</div>';
   P.push(hd);
-  $('#pages').innerHTML = P.map(function(x, i){ return '<div class="pg"><button class="b out sm pgbtn" data-pp="' + i + '">🖨️ ഈ പേജ്</button>' + x + '</div>'; }).join('');
+  P.forEach(function(x, i){ P[i] = {h:x, c:''}; });
+  if(caseMode()) renderA7(C, V, Y, TK).forEach(function(x){ P.push({h:x, c:'a7'}); });
+  $('#pages').innerHTML = P.map(function(x, i){ return '<div class="pg ' + x.c + '"><button class="b out sm pgbtn" data-pp="' + i + '">🖨️ ഈ പേജ്</button>' + x.h + '</div>'; }).join('');
   renderChecks(C);
+}
+function renderA7(C, V, Y, TK){
+  var out = [], cs = S.cases.map(function(c, i){ return {c:c, i:i, x:caseSum(c)}; });
+  function byItem(list){ var g = {}; list.forEach(function(z){ var it = z.c.it || 'Other Items'; (g[it] = g[it] || []).push(z); }); return ARR.filter(function(it){ return g[it]; }).map(function(it){ return [it, g[it]]; }); }
+  var head = function(r){ return pgHead('അക്കൗണ്ട് 7 · കുടിശ്ശിക അക്കൗണ്ട്', r) + '<div class="sub">വില്ലേജ്: <b>' + V + '</b> &nbsp; താലൂക്ക്: <b>' + TK + '</b> &nbsp; വർഷം: <b>' + Y + '</b></div>'; };
+  // main register (opening)
+  var op = cs.filter(function(z){ return z.c.ty !== 'nw'; });
+  var h = head('ഏപ്രിൽ 1 പ്രകാരം') + '<h4>കുടിശ്ശിക അക്കൗണ്ട് — ' + Y + ' ഏപ്രിൽ 1 ന് പിരിഞ്ഞുകിട്ടാനുള്ളവ</h4><table class="bk"><thead><tr><th>ക്രമ നം.</th><th>കേസ് നം.</th><th>കക്ഷി / വിലാസം</th><th>ഫയൽ / RR നം.</th><th>കാലയളവ്</th><th>മുന്നാണ്ട് മുതൽ ബാക്കി</th><th>മുന്നാണ്ട് കുടിശ്ശിക</th><th>ആകെ</th></tr></thead><tbody>';
+  var gt = [0, 0], n = 0;
+  byItem(op).forEach(function(g){
+    var st = [0, 0]; h += '<tr class="hd"><td colspan="8">' + esc(g[0]) + '</td></tr>';
+    g[1].forEach(function(z){ n++; var a = num(z.c.a), b = z.c.ty === 'old' ? 1 : 0; st[b] += a; h += '<tr><td class="c">' + n + '</td><td class="c">' + (z.i + 1) + '</td><td class="l">' + esc(z.c.p) + '</td><td class="l">' + esc(z.c.r) + '</td><td class="c">' + esc(z.c.yr) + '</td><td>' + (b ? '' : fR(a)) + '</td><td>' + (b ? fR(a) : '') + '</td><td>' + fR(a) + '</td></tr>'; });
+    gt[0] += st[0]; gt[1] += st[1];
+    h += '<tr class="tt"><td colspan="5" class="l">' + esc(g[0]) + ' — ആകെ</td><td>' + fR(st[0], 1) + '</td><td>' + fR(st[1], 1) + '</td><td>' + fR(st[0] + st[1], 1) + '</td></tr>';
+  });
+  h += '<tr class="tt"><td colspan="5" class="l">ആകെ കുടിശ്ശിക</td><td>' + fR(gt[0], 1) + '</td><td>' + fR(gt[1], 1) + '</td><td>' + fR(gt[0] + gt[1], 1) + '</td></tr></tbody></table><div class="sig"><div>വില്ലേജ് അസിസ്റ്റന്റ്</div><div>വില്ലേജ് ഓഫീസർ</div></div>';
+  out.push(h);
+  // Annex 1: per-case collection & balance
+  h = head('ഒന്നാം അനുബന്ധം') + '<h4>ഒന്നാം അനുബന്ധം — ഓരോ കേസിലും പിരിഞ്ഞ തുകയും ബാക്കിയും</h4><table class="bk"><thead><tr><th>കേസ് നം.</th><th>കക്ഷി</th><th>ഫയൽ / RR നം.</th><th>തുക</th><th>പിരിവ് (മാസം — രസീത്)</th><th>പിരിവ് ആകെ</th><th>നിറുത്തൽ</th><th>കുറവ്</th><th>ബാക്കി</th></tr></thead><tbody>';
+  var T1 = {a:0, p:0, n:0, k:0, b:0};
+  byItem(cs).forEach(function(g){
+    var st = {a:0, p:0, n:0, k:0, b:0}; h += '<tr class="hd"><td colspan="9">' + esc(g[0]) + '</td></tr>';
+    g[1].forEach(function(z){ var a = num(z.c.a); st.a += a; st.p += z.x.p; st.n += z.x.n; st.k += z.x.k; st.b += z.x.b;
+      var det = (z.c.e || []).filter(function(e){ return num(e.a); }).map(function(e){ return MSH[+e.m || 0] + ' ' + fR(num(e.a)) + (e.k === 'n' ? ' (നി)' : e.k === 'k' ? ' (കു)' : '') + (e.rc ? ' — ' + esc(e.rc) : ''); }).join('<br>');
+      h += '<tr><td class="c">' + (z.i + 1) + (z.c.ty === 'nw' ? '*' : '') + '</td><td class="l">' + esc(z.c.p) + '</td><td class="l">' + esc(z.c.r) + '</td><td>' + fR(a) + '</td><td class="l small">' + det + '</td><td>' + fR(z.x.p) + '</td><td>' + fR(z.x.n) + '</td><td>' + fR(z.x.k) + '</td><td>' + fR(z.x.b) + '</td></tr>'; });
+    Object.keys(T1).forEach(function(k){ T1[k] += st[k]; });
+    h += '<tr class="tt"><td colspan="3" class="l">' + esc(g[0]) + ' — ആകെ</td><td>' + fR(st.a, 1) + '</td><td></td><td>' + fR(st.p, 1) + '</td><td>' + fR(st.n, 1) + '</td><td>' + fR(st.k, 1) + '</td><td>' + fR(st.b, 1) + '</td></tr>';
+  });
+  h += '<tr class="tt"><td colspan="3" class="l">ആകെ</td><td>' + fR(T1.a, 1) + '</td><td></td><td>' + fR(T1.p, 1) + '</td><td>' + fR(T1.n, 1) + '</td><td>' + fR(T1.k, 1) + '</td><td>' + fR(T1.b, 1) + '</td></tr></tbody></table><div class="small" style="margin-top:3px">* പുതുക്കുടിശ്ശിക. (നി) = നിറുത്തൽ, (കു) = കുറവ്.</div>';
+  out.push(h);
+  // Annex 2: monthly collection summary
+  function monthGrid(title, getter){
+    var g = '<table class="bk"><thead><tr><th>ഇനം</th>' + MSH.map(function(m){ return '<th>' + m + '</th>'; }).join('') + '<th>ആകെ</th></tr></thead><tbody>', ct = [0,0,0,0,0,0,0,0,0,0,0,0], any = false;
+    ARR.forEach(function(it){ var row = [], t = 0; for(var m = 0; m < 12; m++){ var v = getter(it, m); row.push(v); t += v; ct[m] += v; } if(!t) return; any = true; g += '<tr><td class="l">' + esc(it) + '</td>' + row.map(function(v){ return '<td>' + fR(v) + '</td>'; }).join('') + '<td><b>' + fR(t) + '</b></td></tr>'; });
+    if(!any) g += '<tr><td colspan="14" class="c">— ഇല്ല —</td></tr>';
+    return g + '<tr class="tt"><td class="l">ആകെ</td>' + ct.map(function(v){ return '<td>' + fR(v, 1) + '</td>'; }).join('') + '<td>' + fR(ct.reduce(function(a, b){ return a + b; }, 0), 1) + '</td></tr></tbody></table>';
+  }
+  function remGet(kind){ return function(it, m){ var t = 0; cs.forEach(function(z){ if((z.c.it || 'Other Items') !== it) return; (z.c.e || []).forEach(function(e){ if((+e.m || 0) === m && (kind === 'p' ? (e.k !== 'n' && e.k !== 'k') : e.k === kind)) t += num(e.a); }); }); return t; }; }
+  h = head('രണ്ടാം അനുബന്ധം') + '<h4>രണ്ടാം അനുബന്ധം — കുടിശ്ശിക പിരിവിന്റെ മാസാടിസ്ഥാനത്തിലുള്ള സംക്ഷിപ്തം</h4>' + monthGrid('', remGet('p')) + '<div class="sub" style="margin-top:6px"><b>നിറുത്തൽ / കുറവ് — മാസം തിരിച്ച്</b></div>' + monthGrid('', function(it, m){ return remGet('n')(it, m) + remGet('k')(it, m); });
+  out.push(h);
+  // Annex 3: new arrears
+  var nw = cs.filter(function(z){ return z.c.ty === 'nw'; });
+  h = head('മൂന്നാം അനുബന്ധം') + '<h4>മൂന്നാം അനുബന്ധം — പുതുക്കുടിശ്ശിക</h4><table class="bk"><thead><tr><th>കേസ് നം.</th><th>മാസം</th><th>ഇനം</th><th>കക്ഷി</th><th>ഫയൽ / RR നം.</th><th>കാലയളവ്</th><th>തുക</th></tr></thead><tbody>';
+  var nt = 0;
+  if(!nw.length) h += '<tr><td colspan="7" class="c">— ഈ വർഷം പുതുക്കുടിശ്ശിക ഇല്ല —</td></tr>';
+  nw.slice().sort(function(a, b){ return (+a.c.m || 0) - (+b.c.m || 0); }).forEach(function(z){ nt += num(z.c.a); h += '<tr><td class="c">' + (z.i + 1) + '</td><td class="l">' + MONTHS[+z.c.m || 0] + '</td><td class="l">' + esc(z.c.it) + '</td><td class="l">' + esc(z.c.p) + '</td><td class="l">' + esc(z.c.r) + '</td><td class="c">' + esc(z.c.yr) + '</td><td>' + fR(num(z.c.a)) + '</td></tr>'; });
+  h += '<tr class="tt"><td colspan="6" class="l">ആകെ</td><td>' + fR(nt, 1) + '</td></tr></tbody></table><div class="sub" style="margin-top:6px"><b>മാസാടിസ്ഥാനത്തിലുള്ള സംക്ഷിപ്തം</b></div>' + monthGrid('', function(it, m){ var t = 0; nw.forEach(function(z){ if((z.c.it || 'Other Items') === it && (+z.c.m || 0) === m) t += num(z.c.a); }); return t; }) + '<div class="small" style="margin-top:3px">ഭൂസംരക്ഷണ നിയമ രജിസ്റ്റർ (A/c 3), ഭൂമിപതിവ് രജിസ്റ്റർ (A/c 4) എന്നിവയിലെ പുതുക്കുടിശ്ശികയുമായി ഒത്തുനോക്കുക.</div>';
+  out.push(h);
+  return out;
 }
 function renderChecks(C){
   var L = [];
   var btTax = C.T.nil.ft + C.T.pur.ft + C.T.rbn.ft + C.T.rbp.ft, btDem = sum12('dem', 'BT');
   if(!S.v || !S.y) L.push(['w', 'വില്ലേജിന്റെ പേരും സാമ്പത്തിക വർഷവും നൽകുക (ടാബ് 1).']);
-  if(btDem && r2(btDem - btTax) !== 0) L.push(['w', 'BT ഡിമാന്റ് (' + fP(btDem) + ') പേജ് 2 ലെ “കൂടുതൽ ഉൾപ്പെടെ” കരത്തിൽ (' + fP(btTax) + ') നിന്ന് വ്യത്യാസം: ' + fP(btDem - btTax) + '. ഭൂമി മാറ്റങ്ങളോ ഡിമാന്റോ ഒന്നുകൂടി നോക്കുക.']);
+  var bRem = boughtRem().reduce(function(s, x){ return s + num(x.a); }, 0);
+  if(bRem) L.push(['', 'Bought-in ഭൂമിയുടെ കരം ' + fP(bRem) + ' ഭൂനികുതി (BT) മുതലിൽ നിന്ന് “കുറവ്” ആയി കുറച്ചു (ടാബ് 6 ൽ കാണാം).']);
+  if(bRem) btTax += bRem;
+  if(btDem && r2(btDem - btTax) !== 0) L.push(['w', (bRem ? 'BT ഡിമാന്റ് (' + fP(btDem) + ') — പേജ് 2 ലെ അന്തിമ കരം + Bought-in കുറവ് (' : 'BT ഡിമാന്റ് (' + fP(btDem) + ') — പേജ് 2 ലെ “കൂടുതൽ ഉൾപ്പെടെ” കരം (') + fP(btTax) + ') — വ്യത്യാസം: ' + fP(btDem - btTax) + '. ഭൂമി മാറ്റങ്ങളോ ഡിമാന്റോ ഒന്നുകൂടി നോക്കുക.']);
+  if(false) L.push(['w', 'BT ഡിമാന്റ് (' + fP(btDem) + ') പേജ് 2 ലെ “കൂടുതൽ ഉൾപ്പെടെ” കരത്തിൽ (' + fP(btTax) + ') നിന്ന് വ്യത്യാസം: ' + fP(btDem - btTax) + '. ഭൂമി മാറ്റങ്ങളോ ഡിമാന്റോ ഒന്നുകൂടി നോക്കുക.']);
   else if(btDem) L.push(['', 'BT ഡിമാന്റ് = പേജ് 2 ലെ അന്തിമ കരം (' + fP(btTax) + ') ✔']);
   TYPES.forEach(function(t){ var x = C.T[t.k]; if(x.fa < -0.00005) L.push(['e', t.n + ' — വിസ്തീർണ്ണം നെഗറ്റീവ് ആയി (' + fA(x.fa) + '). മുൻവർഷ വിവരം / മാറ്റങ്ങൾ പരിശോധിക്കുക.']); if(t.tax && x.ft < -0.004) L.push(['e', t.n + ' — കരം നെഗറ്റീവ്.']); });
   var vd = C.village.f - C.village.p;
-  if(Math.abs(vd) > 0.00005) L.push(['w', 'വില്ലേജ് മൊത്തം വിസ്തീർണ്ണം ' + fA(C.village.p) + ' → ' + fA(C.village.f) + ' (' + (vd > 0 ? '+' : '') + fA(vd) + '). “എവിടെ നിന്ന് / എവിടേക്ക്” രണ്ടും ഇല്ലാത്ത മാറ്റങ്ങൾ മൂലമാണ് — കടൽ എടുത്തത് പോലുള്ളവയ്ക്ക് മാത്രമേ ഇത് ശരിയാകൂ.']);
+  if(Math.abs(vd) > 0.00005) L.push(['w', 'വില്ലേജ് മൊത്തം വിസ്തീർണ്ണം ' + fA(C.village.p) + ' → ' + fA(C.village.f) + ' (' + (vd > 0 ? '+' : '') + fA(vd) + '). “എവിടെ നിന്ന് / എവിടേക്ക്” ഒന്ന് മാത്രമുള്ള മാറ്റങ്ങൾ മൂലമാണ് — വില്ലേജ് അതിർത്തി മാറ്റം, കടൽ/കായൽ എടുത്തത്, റീസർവ്വേ തിരുത്തൽ എന്നിവയ്ക്ക് മാത്രമേ ഇത് ശരിയാകൂ (കടൽ എടുത്തതിന് ജില്ലാ കളക്ടർ / ജമാബന്ദി ഓഫീസറുടെ ഉത്തരവ് വേണം).']);
   else if(C.village.p) L.push(['', 'വില്ലേജ് മൊത്തം വിസ്തീർണ്ണം മാറിയിട്ടില്ല: ' + fA(C.village.f) + ' ✔']);
   S.ch.forEach(function(c, i){ if(c.f && c.f === c.t) L.push(['e', 'ഭൂമി മാറ്റം #' + (i + 1) + ': “എവിടെ നിന്ന്”, “എവിടേക്ക്” ഒന്നുതന്നെ.']); if(c.r !== 'rate' && !parseA(c.a)) L.push(['w', 'ഭൂമി മാറ്റം #' + (i + 1) + ': വിസ്തീർണ്ണം നൽകിയിട്ടില്ല.']); if(!c.f && !c.t) L.push(['e', 'ഭൂമി മാറ്റം #' + (i + 1) + ': എവിടെ നിന്ന് / എവിടേക്ക് തിരഞ്ഞെടുത്തിട്ടില്ല.']); });
   var ecs = MAIN.filter(function(it){ return C.it[it].ec; });
   if(ecs.length) L.push(['w', 'അധികപ്പിരിവ് (EC): ' + ecs.map(function(it){ return it + ' ' + fP(C.it[it].ec); }).join(', ') + ' — ആകെ ' + fP(C.tot.ex) + '. ഡിമാന്റിൽ വിട്ടുപോയതുണ്ടോ എന്ന് നോക്കുക.']);
   MAIN.forEach(function(it){ var o = C.it[it]; if(o.isA && o.bo < -0.004) L.push(['e', it + ': കുടിശ്ശികയിൽ നിന്നുള്ള പിരിവ്/കുറവ് കുടിശ്ശികയേക്കാൾ കൂടുതൽ (' + fP(o.bo) + ').']); });
+  S.cases.forEach(function(c, i){ var x = caseSum(c); if(x.b < -0.004) L.push(['e', 'കുടിശ്ശിക കേസ് #' + (i + 1) + (c.p ? ' (' + c.p + ')' : '') + ': പിരിവ്/കുറവ് തുകയേക്കാൾ കൂടുതൽ (' + fP(x.b) + ').']); if(!num(c.a)) L.push(['w', 'കുടിശ്ശിക കേസ് #' + (i + 1) + ': തുക നൽകിയിട്ടില്ല.']); });
+  if(caseMode() && S.rem.some(function(x){ return x.s === 'o' && num(x.a); })) L.push(['w', 'കുടിശ്ശിക രജിസ്റ്റർ ഉപയോഗിക്കുമ്പോൾ പഴയ കുടിശ്ശികയിലെ നിറുത്തൽ/കുറവ് ആ കേസിന്റെ 💰 വഴി ചേർക്കുക — ടാബ് 6 ൽ നേരിട്ട് ചേർത്തത് കേസിന്റെ ബാക്കിയിൽ കുറയില്ല.']);
   S.rem.forEach(function(x, i){ if(num(x.a) && !x.it) L.push(['e', 'നിറുത്തൽ/കുറവ് #' + (i + 1) + ': ഇനം തിരഞ്ഞെടുത്തിട്ടില്ല.']); });
   var a = C.m[11];
   L.push(['', 'വർഷാവസാന ബാക്കി — കുടിശ്ശിക ' + fP(a.c18) + ' + പുതുമുതൽ ' + fP(a.c19) + ' = ' + fP(a.c20) + ' (പേജ് 8 ആകെയുമായി ഒത്തുനോക്കി ✔)']);
