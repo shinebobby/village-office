@@ -2002,6 +2002,47 @@ label.f input.empty-hi,label.f textarea.empty-hi{background:var(--warn-bg);borde
   .g2,.g3,.doc-checks{grid-template-columns:1fr}
   .span2,.span3{grid-column:auto}
 }
+
+/* ===== 15-ാം നമ്പർ അക്കൗണ്ട് ===== */
+.a4-page.land{width:297mm;min-height:210mm;padding:10mm 11mm;font-size:10pt;line-height:1.35}
+.ac-help{margin:0;padding-left:20px;font-size:13px;line-height:1.6}
+@media screen and (min-width:901px){
+  body.m-acc15 main.split{grid-template-columns:1fr!important}
+  body.m-acc15 #panel-acc15.on{display:grid;grid-template-columns:1fr 1.5fr;gap:14px;align-items:start}
+  body.m-acc15 #panel-acc15 .card{margin:0}
+  body.m-acc15 #previewPane{position:static}
+}
+.ac-swatch{display:inline-block;width:14px;height:12px;background:#eef1ef;border:1px solid #9aa;vertical-align:middle}
+.ac-head{text-align:center;margin:0 0 6px}
+.ac-head h1{font-size:14pt;margin:0;line-height:1.3}
+.ac-head p{margin:2px 0 0;font-size:10.5pt}
+.ac-part{margin:0 0 9px;break-inside:avoid;page-break-inside:avoid}
+.ac-part h3{font-size:10.6pt;margin:4px 0 3px;line-height:1.3}
+.ac-t{width:100%;border-collapse:collapse;table-layout:fixed}
+.ac-t th,.ac-t td{border:1px solid #000;padding:1px 4px;vertical-align:middle;line-height:1.25}
+.ac-t th{font-weight:700;text-align:center;background:#f4f4f4}
+.ac-t tr.cn td{text-align:center;font-size:8.6pt;padding:0 2px;background:#fafafa}
+.ac-t td.lb{text-align:left}
+.ac-t tr.sub td.lb{padding-left:14px}
+.ac-t tr.grp td{font-weight:700;background:#fbfbfb}
+.ac-t tr.tot td{font-weight:700}
+.ac-t td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ac-t td.cc{background:#eef1ef}
+.ac-t td.ci{padding:0}
+.ac-t input.ac{width:100%;box-sizing:border-box;border:0;background:#fffef5;font:inherit;text-align:right;padding:1px 4px;height:100%;min-height:18px;outline:none}
+.ac-t input.ac.tx{text-align:left}
+.ac-t input.ac:focus{background:#fff3c4;box-shadow:inset 0 0 0 2px #d4a017}
+.ac-sign{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px;margin-top:22px;break-inside:avoid;text-align:center;font-weight:700}
+.ac-sign div{padding-top:30px}
+.ac-pb{break-before:page;page-break-before:always}
+@page acc15{size:A4 landscape;margin:7mm 8mm}
+@media print{
+  .a4-page.land{page:acc15;padding:0!important;font-size:10.4pt}
+  .ac-t th,.ac-t td{padding:2px 5px}
+  .ac-part h3{font-size:12pt;margin:0 0 5px}
+  .ac-t input.ac{background:none!important;box-shadow:none!important}
+  .ac-t td.cc,.ac-t th,.ac-t tr.cn td,.ac-t tr.grp td{background:none!important}
+}
 @page{size:A4;margin:14mm 14mm}
 @media print{
   html,body{background:#fff!important;height:auto!important}
@@ -2685,6 +2726,40 @@ label.f input.empty-hi,label.f textarea.empty-hi{background:var(--warn-bg);borde
       </div>
     </div>
 
+
+    <!-- ==================== MODE 6: JAMABANDHI ACCOUNT No. 15 ==================== -->
+    <div class="mode-panel" id="panel-acc15">
+      <div class="card">
+        <h2><span class="num">1</span> അക്കൗണ്ട് വിവരങ്ങൾ</h2>
+        <div class="g3">
+          <label class="f">ജമാബന്ദി വർഷം
+            <input type="text" id="a_year" placeholder="ഉദാ: 2025-26">
+          </label>
+          <label class="f">വില്ലേജ്
+            <input type="text" id="a_village" data-off="village" placeholder="വില്ലേജിന്റെ പേര്">
+          </label>
+          <label class="f">താലൂക്ക്
+            <input type="text" id="a_taluk" data-off="taluk" placeholder="താലൂക്കിന്റെ പേര്">
+          </label>
+          <label class="f">തയ്യാറാക്കിയ തീയതി
+            <input type="date" id="a_date">
+          </label>
+        </div>
+        <textarea id="a_data" hidden></textarea>
+      </div>
+      <div class="card">
+        <h2><span class="num">2</span> എങ്ങനെ പൂരിപ്പിക്കാം?</h2>
+        <ol class="ac-help">
+          <li>താഴെയുള്ള പട്ടികകളിലെ <b>വെള്ള കള്ളികളിൽ</b> നേരിട്ട് അക്കങ്ങൾ ടൈപ്പ് ചെയ്യുക. <b>Enter</b> അമർത്തിയാൽ അടുത്ത കള്ളിയിലേക്ക് പോകും.</li>
+          <li><span class="ac-swatch"></span> ചാര നിറമുള്ള കള്ളികൾ (ആകെ, കുറവ് നീക്കി, ബാക്കി…) <b>തനിയെ കണക്കാക്കും</b>.</li>
+          <li>ഭാഗം 3-ലെ പലവക “പുതുകുടിശ്ശിഖ” ഭാഗം 4-ലേക്കും, ഭാഗം 3-ലെ മുതൽ ഭാഗം 5-ലേക്കും, ഭാഗം 1-ലെ നിലം / പുരയിടം വിസ്തീർണ്ണം ഭാഗം 7-ലേക്കും തനിയെ വരും.</li>
+          <li>ബാക്കി (ഭാഗം 6) = ആകെ മുതൽ − പിരിവ് − നിർത്തൽ − കുറവ്.</li>
+          <li>വിസ്തീർണ്ണം ഹെക്ടറിലും തുക രൂപയിലും നൽകുക.</li>
+        </ol>
+        <button type="button" class="btn" id="a_next" style="margin-top:6px">➡️ അടുത്ത വർഷത്തേക്ക് — തന്നാണ്ട് നിലയും ബാക്കിയും “തലേയാണ്ട്” ആക്കി പുതിയ അക്കൗണ്ട് തുടങ്ങുക</button>
+        <p style="margin:8px 0 0;font-size:12px;color:var(--sub)">പ്രിന്റ് A4 തിരശ്ചീനമായി (landscape) വരും. പഴയ വർഷത്തേത് ആദ്യം 💾 സേവ് ചെയ്തിട്ട് മാത്രം “അടുത്ത വർഷത്തേക്ക്” അമർത്തുക.</p>
+      </div>
+    </div>
   </section>
 
   <!-- RIGHT: LIVE A4 PREVIEW -->
@@ -2743,6 +2818,11 @@ var META = {
   bdreg: {
     head: '👶🕯️ ജനന / മരണ രജിസ്ട്രേഷൻ (കാലതാമസം) — RDO-യ്ക്കുള്ള റിപ്പോർട്ടും മൊഴികളും',
     sub: 'വില്ലേജ് ഓഫീസറുടെ അന്വേഷണ റിപ്പോർട്ട്, അപേക്ഷകന്റെ മൊഴി, രണ്ട് സാക്ഷിമൊഴികൾ — ഓരോന്നും പ്രത്യേക പേജിൽ (A4 പ്രിന്റ് / PDF)',
+    back: '← കത്തുകൾ, റിപ്പോർട്ടുകൾ & നോട്ടീസ്'
+  },
+  acc15: {
+    head: '📒 ജമാബന്ദി — 15-ാം നമ്പർ അക്കൗണ്ട്',
+    sub: 'മുതൽ, പിരിവ്, ബാക്കി, വിസ്തീർണ്ണ വിവരം — 7 ഭാഗങ്ങളും; ആകെകളും ബാക്കിയും തനിയെ കണക്കാക്കും',
     back: '← കത്തുകൾ, റിപ്പോർട്ടുകൾ & നോട്ടീസ്'
   },
   ncl: {
@@ -3169,9 +3249,198 @@ function renderBdreg(){
   return parts.join('<div class="pbreak"></div>');
 }
 
+
+/* ===================== 15-ാം നമ്പർ അക്കൗണ്ട് (ജമാബന്ദി) ===================== */
+var AC_SAN = [['aad','ആഡംബര നികുതി'],['pat','പാട്ടം'],['tho','തോട്ട നികുതി'],['nir','നിരോധന കരം'],['irr','ഇറിഗേഷൻ സെസ്'],['mat','മറ്റിനങ്ങൾ']];
+var AC_PAL = [['ket','കെട്ടിട നികുതി'],['not','നോട്ടീസ് പടി'],['col','കളക്ഷൻ ചാർജ്'],['pok','പോക്കുവരവ് ഫീസ്'],['pla','പ്ലാൻ ഫീസ് (FMB + BTR)'],['kaw','KAWWF'],['lrp','LR പലിശ'],['res','റീസർവെ ചാർജസ്'],['kes','കെട്ടിട നികുതി സെസ്'],['kbt','തടിവില (KBT Interest)'],['tha','തരംമാറ്റം ഫീസ് (നിലം - പുരയിടം)'],['loc','ലൊക്കേഷൻ സ്കെച്ച് ഫീസ്'],['tan','തണ്ടപ്പേർ പകർപ്പ് ഫീസ്'],['pad','Paddy and Wet Land Fees'],['cou','Court Fees'],['rti','RTI Fee']];
+var AC_JX = ['jx','ജമാബന്ധിയിൽ അധിക കണ്ടെത്തൽ'];
+var AC_P1R = {d:[['d1','കായലോ കടലോ ആറോ എടുത്ത വകയിൽ'],['d2','ഭൂമി പൊതു ആവശ്യത്തിന് എടുത്ത വകയിൽ'],['d3','റീസർവെ തെറ്റ് തീർത്ത വകയിൽ'],['d4','മറ്റ് കാരണങ്ങളാൽ']],
+              i:[['i1','പട്ടയം നല്കിയ വകയിൽ'],['i2','റീസർവെ തെറ്റ് തീർത്ത വകയിൽ'],['i3','പോക്കുവരവ് നിമിത്തം'],['i4','മറ്റ് കാരണങ്ങളാൽ']]};
+function acGet(){ try{ return JSON.parse(val('a_data') || '{}') || {}; }catch(e){ return {}; } }
+function acSet(A){ var t = document.getElementById('a_data'); if(t) t.value = JSON.stringify(A); }
+function acNum(x){ if(x == null) return null; var t = String(x).replace(/[,\s₹]/g, ''); if(t === '' || t === '-') return null; var n = parseFloat(t); return isFinite(n) ? n : null; }
+function acSum(arr){ var any = false, t = 0; arr.forEach(function(v){ if(v != null){ any = true; t += v; } }); return any ? t : null; }
+function acSub(a, arr){ if(a == null && acSum(arr) == null) return null; return (a || 0) - (acSum(arr) || 0); }
+function acFmt(v, area){
+  if(v == null) return '';
+  if(area){ var s = (Math.round(v * 10000) / 10000).toFixed(4); return s.replace(/\.?0+$/, ''); }
+  var r = Math.round(v * 100) / 100; return (r % 1 === 0) ? String(r) : r.toFixed(2);
+}
+/* എല്ലാ കണക്കുകൂട്ടലുകളും — {key: value} */
+function acCompute(A){
+  var g = function(k){ return acNum(A[k]); }, C = {};
+  // ഭാഗം 1
+  ['na','nt','pa','pt'].forEach(function(c){
+    var prev = g('p1.prev.' + c);
+    var dT = acSum(AC_P1R.d.map(function(r){ return g('p1.' + r[0] + '.' + c); }));
+    var iT = acSum(AC_P1R.i.map(function(r){ return g('p1.' + r[0] + '.' + c); }));
+    var aft = acSub(prev, [dT]);
+    C['p1.dT.' + c] = dT; C['p1.aft.' + c] = aft; C['p1.iT.' + c] = iT; C['p1.fin.' + c] = acSum([aft, iT]);
+    C['p1.prev.' + c] = prev;
+    AC_P1R.d.concat(AC_P1R.i).forEach(function(r){ C['p1.' + r[0] + '.' + c] = g('p1.' + r[0] + '.' + c); });
+  });
+  ['prev','d1','d2','d3','d4','dT','aft','i1','i2','i3','i4','iT','fin'].forEach(function(r){
+    C['p1.' + r + '.ta'] = acSum([C['p1.' + r + '.na'], C['p1.' + r + '.pa']]);
+    C['p1.' + r + '.tt'] = acSum([C['p1.' + r + '.nt'], C['p1.' + r + '.pt']]);
+  });
+  // ഭാഗം 2
+  AC_SAN.forEach(function(it){
+    var k = it[0], prev = g('p2.prev.' + k), dec = g('p2.dec.' + k), inc = g('p2.inc.' + k);
+    C['p2.prev.' + k] = prev; C['p2.dec.' + k] = dec; C['p2.inc.' + k] = inc;
+    C['p2.aft.' + k] = acSub(prev, [dec]); C['p2.fin.' + k] = acSum([C['p2.aft.' + k], inc]);
+  });
+  ['prev','dec','aft','inc','fin'].forEach(function(r){ C['p2.' + r + '.tot'] = acSum(AC_SAN.map(function(it){ return C['p2.' + r + '.' + it[0]]; })); });
+  // ഭാഗം 3
+  var p3items = [['blt']].concat(AC_SAN, AC_PAL);
+  p3items.forEach(function(it){ var k = it[0]; C['p3.' + k + '.o'] = g('p3.' + k + '.o'); C['p3.' + k + '.n'] = g('p3.' + k + '.n'); C['p3.' + k + '.t'] = acSum([C['p3.' + k + '.o'], C['p3.' + k + '.n']]); });
+  ['o','n','t'].forEach(function(c){ C['p3.tot.' + c] = acSum(p3items.map(function(it){ return C['p3.' + it[0] + '.' + c]; })); });
+  // ഭാഗം 4
+  AC_PAL.forEach(function(it){ C['p4.' + it[0]] = C['p3.' + it[0] + '.n']; });
+  C['p4.jx'] = g('p4.jx');
+  C['p4.tot'] = acSum(AC_PAL.map(function(it){ return C['p4.' + it[0]]; }).concat([C['p4.jx']]));
+  // ഭാഗം 5, 6
+  var p5items = [['blt']].concat(AC_SAN, AC_PAL, [AC_JX]);
+  p5items.forEach(function(it){
+    var k = it[0];
+    var o = k === 'jx' ? null : C['p3.' + k + '.o'], n = k === 'jx' ? C['p4.jx'] : C['p3.' + k + '.n'];
+    C['p5.' + k + '.do'] = o; C['p5.' + k + '.dn'] = n; C['p5.' + k + '.dt'] = acSum([o, n]);
+    var co = g('p5.' + k + '.co'), cn = g('p5.' + k + '.cn');
+    C['p5.' + k + '.co'] = co; C['p5.' + k + '.cn'] = cn; C['p5.' + k + '.ct'] = acSum([co, cn]);
+    var so = g('p6.' + k + '.so'), sn = g('p6.' + k + '.sn'), rk = g('p6.' + k + '.k');
+    C['p6.' + k + '.so'] = so; C['p6.' + k + '.sn'] = sn; C['p6.' + k + '.st'] = acSum([so, sn]); C['p6.' + k + '.k'] = rk;
+    var bo = acSub(o, [co, so]), bn = acSub(n, [cn, sn, rk]);
+    C['p6.' + k + '.bo'] = bo; C['p6.' + k + '.bn'] = bn; C['p6.' + k + '.bt'] = acSum([bo, bn]);
+  });
+  ['do','dn','dt','co','cn','ct'].forEach(function(c){ C['p5.tot.' + c] = acSum(p5items.map(function(it){ return C['p5.' + it[0] + '.' + c]; })); });
+  ['so','sn','st','k','bo','bn','bt'].forEach(function(c){ C['p6.tot.' + c] = acSum(p5items.map(function(it){ return C['p6.' + it[0] + '.' + c]; })); });
+  // ഭാഗം 7
+  var p7map = {prev:'prev', dec:'dT', inc:'iT'};
+  ['prev','dec','inc'].forEach(function(r){
+    ['pur','thar','out'].forEach(function(c){ C['p7.' + r + '.' + c] = g('p7.' + r + '.' + c); });
+    C['p7.' + r + '.nil'] = C['p1.' + p7map[r] + '.na']; C['p7.' + r + '.pura'] = C['p1.' + p7map[r] + '.pa'];
+  });
+  ['pur','thar','nil','pura','out'].forEach(function(c){
+    C['p7.aft.' + c] = acSub(C['p7.prev.' + c], [C['p7.dec.' + c]]);
+    C['p7.fin.' + c] = acSum([C['p7.aft.' + c], C['p7.inc.' + c]]);
+  });
+  ['prev','dec','aft','inc','fin'].forEach(function(r){ C['p7.' + r + '.tot'] = acSum(['pur','thar','nil','pura','out'].map(function(c){ return C['p7.' + r + '.' + c]; })); });
+  return C;
+}
+var AC_AREA = /^p1\..*\.(na|pa|ta)$|^p7\./;
+function renderAcc15(stat){
+  var A = acGet(), C = acCompute(A);
+  var isA = function(k){ return AC_AREA.test(k); };
+  var IN = function(k, tx){
+    if(stat) return '<td class="n' + (tx ? ' lb' : '') + '">' + esc(A[k] || '') + '</td>';
+    return '<td class="ci"><input class="ac' + (tx ? ' tx' : '') + '" data-k="' + k + '" value="' + esc(A[k] || '') + '"' + (tx ? '' : ' inputmode="decimal"') + '></td>';
+  };
+  var CC = function(k){ return '<td class="n cc" data-c="' + k + '">' + esc(acFmt(C[k], isA(k))) + '</td>'; };
+  var row = function(label, cells, cls){ return '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td class="lb">' + label + '</td>' + cells + '</tr>'; };
+  var grp = function(label, span){ return '<tr class="grp"><td class="lb" colspan="' + span + '">' + label + '</td></tr>'; };
+  var cn = function(arr){ return '<tr class="cn">' + arr.map(function(x){ return '<td>' + x + '</td>'; }).join('') + '</tr>'; };
+  var h = '';
+  var yr = val('a_year'), vil = val('a_village'), tal = val('a_taluk');
+  h += '<div class="ac-head"><h1>15-ാം നമ്പർ അക്കൗണ്ട്</h1><p>' + (yr ? esc(yr) + ' ലെ ജമാബന്ദി' : '<span class="blank">……</span> ലെ ജമാബന്ദി') + ' — ' + (vil ? esc(vil) : '<span class="blank">……</span>') + ' വില്ലേജ്' + (tal ? ', ' + esc(tal) + ' താലൂക്ക്' : '') + '</p></div>';
+  // ---- 1
+  var c1 = ['na','nt','pa','pt'];
+  var r1 = function(r, input){ return c1.map(function(c){ return input ? IN('p1.' + r + '.' + c) : CC('p1.' + r + '.' + c); }).join('') + CC('p1.' + r + '.ta') + CC('p1.' + r + '.tt'); };
+  h += '<div class="ac-part"><h3>1. അടിസ്ഥാന ഭൂനികുതി (മുതൽ വിവരം)</h3><table class="ac-t"><colgroup><col style="width:28%"><col span="6"></colgroup>' +
+    '<tr><th rowspan="2">ഇനവിവരം</th><th colspan="2">നിലം</th><th colspan="2">പുരയിടം</th><th colspan="2">ആകെ</th></tr>' +
+    '<tr><th>വിസ്തീർണം (ഹെക്ടർ)</th><th>കരം (രൂപ)</th><th>വിസ്തീർണം (ഹെക്ടർ)</th><th>കരം (രൂപ)</th><th>വിസ്തീർണം (ഹെക്ടർ)</th><th>കരം (രൂപ)</th></tr>' + cn([1,2,3,4,5,6,7]) +
+    row('തലേയാണ്ട് കണക്ക് പ്രകാരം', r1('prev', true)) + grp('ആയക്കെട്ടിൽ കുറവ്', 7) +
+    AC_P1R.d.map(function(x){ return row(x[1], r1(x[0], true), 'sub'); }).join('') +
+    row('കുറവ് ആകെ', r1('dT'), 'tot') + row('കുറവ് നീക്കി', r1('aft'), 'tot') + grp('ആയക്കെട്ടിൽ കൂടുതൽ', 7) +
+    AC_P1R.i.map(function(x){ return row(x[1], r1(x[0], true), 'sub'); }).join('') +
+    row('കൂടുതൽ ആകെ', r1('iT'), 'tot') + row('കൂടുതൽ ഉൾപ്പെടെ', r1('fin'), 'tot') + '</table></div>';
+  // ---- 2
+  var r2 = function(r, input){ return AC_SAN.map(function(it){ return input ? IN('p2.' + r + '.' + it[0]) : CC('p2.' + r + '.' + it[0]); }).join('') + CC('p2.' + r + '.tot'); };
+  h += '<div class="ac-part"><h3>2. സഞ്ചായം (മുതൽ വിവരം)</h3><table class="ac-t"><colgroup><col style="width:22%"><col span="7"></colgroup>' +
+    '<tr><th>ഇനവിവരം</th>' + AC_SAN.map(function(it){ return '<th>' + it[1] + '</th>'; }).join('') + '<th>ആകെ</th></tr>' + cn([8,9,10,11,12,13,14,15]) +
+    row('തലേയാണ്ട് കണക്ക് പ്രകാരം', r2('prev', true)) + row('തന്നാണ്ട് കുറവ്', r2('dec', true)) + row('കുറവ് നീക്കി', r2('aft'), 'tot') +
+    row('തന്നാണ്ട് കൂടുതൽ', r2('inc', true)) + row('കൂടുതൽ ഉൾപ്പെടെ', r2('fin'), 'tot') + '</table></div>';
+  // ---- 7 (ഭാഗം 1, 2 കഴിഞ്ഞ് അതേ പേജിൽ ഒതുങ്ങാൻ ഇവിടെ വയ്ക്കുന്നില്ല — ക്രമം പാലിക്കുന്നു)
+  // ---- 3
+  var r3 = function(k){ return IN('p3.' + k + '.o') + IN('p3.' + k + '.n') + CC('p3.' + k + '.t'); };
+  h += '<div class="ac-part"><h3>3. പഴയ കുടിശ്ശിഖയും പുതുകുടിശ്ശിഖയും (മുതൽ വിവരം)</h3><table class="ac-t"><colgroup><col style="width:40%"><col span="3"></colgroup>' +
+    '<tr><th>ഇന വിവരം</th><th>പഴയ കുടിശ്ശിഖ (രൂപ)</th><th>പുതുകുടിശ്ശിഖ (രൂപ)</th><th>ആകെ (രൂപ)</th></tr>' + cn([16,17,18,19]) +
+    row('അടിസ്ഥാന ഭൂനികുതി', r3('blt')) + grp('സഞ്ചായം', 4) + AC_SAN.map(function(it){ return row(it[1], r3(it[0]), 'sub'); }).join('') +
+    grp('പലവക', 4) + AC_PAL.map(function(it){ return row(it[1], r3(it[0]), 'sub'); }).join('') +
+    row('ഒട്ടാകെ', CC('p3.tot.o') + CC('p3.tot.n') + CC('p3.tot.t'), 'tot') + '</table></div>';
+  // ---- 4
+  h += '<div class="ac-part"><h3>4. പലവക (മുതൽ വിവരം)</h3><table class="ac-t"><colgroup><col style="width:40%"><col style="width:22%"><col></colgroup>' +
+    '<tr><th>ഇന വിവരം</th><th>പുതുമുതൽ (രൂപ)</th><th>റിമാർക്സ്</th></tr>' + cn([20,21,22]) +
+    AC_PAL.map(function(it){ return row(it[1], CC('p4.' + it[0]) + IN('p4.rem.' + it[0], true)); }).join('') +
+    row(AC_JX[1], IN('p4.jx') + IN('p4.rem.jx', true)) + row('ആകെ', CC('p4.tot') + '<td></td>', 'tot') + '</table></div>';
+  // ---- 5
+  var items56 = function(fn, span){ return row('അടിസ്ഥാന ഭൂനികുതി', fn('blt')) + grp('സഞ്ചായം', span) + AC_SAN.map(function(it){ return row(it[1], fn(it[0]), 'sub'); }).join('') +
+    grp('പലവക', span) + AC_PAL.map(function(it){ return row(it[1], fn(it[0]), 'sub'); }).join('') + row(AC_JX[1], fn('jx')); };
+  h += '<div class="ac-part"><h3>5. പിരിവ് വിവരം</h3><table class="ac-t"><colgroup><col style="width:27%"><col span="6"><col style="width:13%"></colgroup>' +
+    '<tr><th rowspan="2">ഇനവിവരം</th><th colspan="3">ആകെ മുതൽ</th><th colspan="3">ആകെ പിരിവ്</th><th rowspan="2">റിമാർക്സ്</th></tr>' +
+    '<tr><th>പഴയ കുടിശ്ശിഖ</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>പഴയ കുടിശ്ശിഖ</th><th>പുതുമുതൽ</th><th>ആകെ</th></tr>' + cn([23,24,25,26,27,28,29,30]) +
+    items56(function(k){ return CC('p5.' + k + '.do') + CC('p5.' + k + '.dn') + CC('p5.' + k + '.dt') + IN('p5.' + k + '.co') + IN('p5.' + k + '.cn') + CC('p5.' + k + '.ct') + IN('p5.' + k + '.rem', true); }, 8) +
+    row('ആകെ', CC('p5.tot.do') + CC('p5.tot.dn') + CC('p5.tot.dt') + CC('p5.tot.co') + CC('p5.tot.cn') + CC('p5.tot.ct') + '<td></td>', 'tot') + '</table></div>';
+  // ---- 6
+  h += '<div class="ac-part"><h3>6. ബാക്കി</h3><table class="ac-t"><colgroup><col style="width:27%"><col span="7"></colgroup>' +
+    '<tr><th rowspan="2">ഇനവിവരം</th><th colspan="3">നിർത്തൽ</th><th>കുറവ്</th><th colspan="3">ബാക്കി</th></tr>' +
+    '<tr><th>പഴയ കുടിശ്ശിഖ</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>പുതുമുതൽ</th><th>പഴയ കുടിശ്ശിഖ</th><th>പുതുമുതൽ</th><th>ആകെ</th></tr>' + cn([31,32,33,34,35,36,37,'']) +
+    items56(function(k){ return IN('p6.' + k + '.so') + IN('p6.' + k + '.sn') + CC('p6.' + k + '.st') + IN('p6.' + k + '.k') + CC('p6.' + k + '.bo') + CC('p6.' + k + '.bn') + CC('p6.' + k + '.bt'); }, 8) +
+    row('ആകെ', ['so','sn','st','k','bo','bn','bt'].map(function(c){ return CC('p6.tot.' + c); }).join(''), 'tot') + '</table></div>';
+  // ---- 7
+  var c7 = ['pur','thar','nil','pura','out'];
+  var r7 = function(r, input){ return c7.map(function(c){ return (input && (c === 'pur' || c === 'thar' || c === 'out')) ? IN('p7.' + r + '.' + c) : CC('p7.' + r + '.' + c); }).join('') + CC('p7.' + r + '.tot'); };
+  h += '<div class="ac-part"><h3>7. വിസ്തീർണ വിവരവും അനുഭവക്രമങ്ങളും</h3><table class="ac-t"><colgroup><col style="width:22%"><col span="6"></colgroup>' +
+    '<tr><th rowspan="2">ഇനവിവരം</th><th rowspan="2">പുറമ്പോക്ക് (ഹെക്ടർ)</th><th rowspan="2">തരിശ് (ഹെക്ടർ)</th><th colspan="2">കരം കൊണ്ട വസ്തുക്കൾ</th><th rowspan="2">സംസ്ഥാനത്തിനു വെളിയിലുള്ള സർക്കാർ വസ്തുക്കൾ (ഹെ.)</th><th rowspan="2">വില്ലേജിന്റെ മൊത്ത വിസ്തീർണം (ഹെ.)</th></tr>' +
+    '<tr><th>നിലം (ഹെ.)</th><th>പുരയിടം (ഹെ.)</th></tr>' + cn([38,39,40,41,42,43,44]) +
+    row('തലേയാണ്ട് കണക്ക് പ്രകാരം', r7('prev', true)) + row('തന്നാണ്ട് കുറവ്', r7('dec', true)) + row('കുറവ് നീക്കി', r7('aft'), 'tot') +
+    row('തന്നാണ്ട് കൂടുതൽ', r7('inc', true)) + row('കൂടുതൽ ഉൾപ്പെടെ', r7('fin'), 'tot') + '</table>' +
+    (stat ? '' : '<p data-noprint-hint class="no-print" style="font-size:8.6pt;color:#666;margin:3px 0 0">നിലം / പുരയിടം വിസ്തീർണ്ണം ഭാഗം 1-ൽ നിന്ന് തനിയെ; മൊത്ത വിസ്തീർണം = 39 മുതൽ 43 വരെയുള്ള കോളങ്ങളുടെ ആകെ.</p>') +
+    '<div class="ac-sign"><div>വി. എ. / എസ്. വി. ഒ.</div><div>വില്ലേജ് ഓഫീസർ</div><div>തഹസിൽദാർ</div><div>ജമാബന്ദി ഓഫീസർ</div></div></div>';
+  return h;
+}
+function acRefresh(){
+  var C = acCompute(acGet());
+  $$('#docPaper [data-c]').forEach(function(td){ var k = td.getAttribute('data-c'); var t = acFmt(C[k], AC_AREA.test(k)); if(td.textContent !== t) td.textContent = t; });
+}
+$('#docPaper').addEventListener('input', function(e){
+  var k = e.target && e.target.getAttribute && e.target.getAttribute('data-k');
+  if(!k || mode !== 'acc15') return;
+  var A = acGet(); if(String(e.target.value).trim() === '') delete A[k]; else A[k] = e.target.value; acSet(A);
+  acRefresh(); saveState();
+});
+$('#docPaper').addEventListener('keydown', function(e){
+  if(mode !== 'acc15' || !e.target.classList || !e.target.classList.contains('ac')) return;
+  if(e.key === 'Enter' || e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    var all = $$('#docPaper input.ac'), i = all.indexOf(e.target), nx = null;
+    if(e.key === 'Enter') nx = all[i + (e.shiftKey ? -1 : 1)];
+    else {
+      var td = e.target.closest('td'), tr = td.parentNode, col = Array.prototype.indexOf.call(tr.children, td);
+      var r = tr;
+      while((r = (e.key === 'ArrowDown' ? r.nextElementSibling : r.previousElementSibling))){ var c = r.children[col]; var inp = c && c.querySelector('input.ac'); if(inp){ nx = inp; break; } }
+    }
+    if(nx){ e.preventDefault(); nx.focus(); nx.select(); }
+  }
+});
+$('#a_next').addEventListener('click', function(){
+  var A = acGet(), C = acCompute(A);
+  if(!Object.keys(A).length){ toast('ഇപ്പോഴത്തെ അക്കൗണ്ടിൽ ഒന്നും പൂരിപ്പിച്ചിട്ടില്ല'); return; }
+  if(!confirm('ഈ വർഷത്തെ “കൂടുതൽ ഉൾപ്പെടെ” നിലയും ഭാഗം 6-ലെ ബാക്കിയും അടുത്ത വർഷത്തെ “തലേയാണ്ട്” / “പഴയ കുടിശ്ശിഖ” ആക്കി, ബാക്കി എല്ലാ അക്കങ്ങളും മായ്ക്കും. ഈ വർഷത്തേത് 💾 സേവ് ചെയ്തിട്ടുണ്ടോ?')) return;
+  var N = {}, put = function(k, v, area){ if(v != null) N[k] = acFmt(v, area); };
+  ['na','nt','pa','pt'].forEach(function(c){ put('p1.prev.' + c, C['p1.fin.' + c], c === 'na' || c === 'pa'); });
+  AC_SAN.forEach(function(it){ put('p2.prev.' + it[0], C['p2.fin.' + it[0]]); });
+  ['pur','thar','out'].forEach(function(c){ put('p7.prev.' + c, C['p7.fin.' + c], true); });
+  [['blt']].concat(AC_SAN, AC_PAL).forEach(function(it){ var b = C['p6.' + it[0] + '.bt']; if(b) put('p3.' + it[0] + '.o', b); });
+  acSet(N);
+  var y = val('a_year'), m = /^(\d{4})\s*-\s*(\d{2,4})$/.exec(y);
+  if(m){ var a1 = +m[1] + 1, b1 = (+m[2] + 1) % (m[2].length === 2 ? 100 : 10000); document.getElementById('a_year').value = a1 + '-' + String(b1).padStart(m[2].length, '0'); }
+  if(typeof curSaved !== 'undefined') delete curSaved.acc15;
+  renderPreview(); saveState(); toast('➡️ പുതിയ വർഷത്തെ അക്കൗണ്ട് തുടങ്ങി — തലേയാണ്ട് കണക്കുകൾ നിറച്ചു');
+});
+
 function renderPreview(){
   if(manualEdit) return;
-  var html = mode === 'cmdrf' ? renderCmdrf() : (mode === 'building' ? renderBuilding() : (mode === 'ncl' ? renderNcl() : (mode === 'bdreg' ? renderBdreg() : renderUnmarried())));
+  var html = mode === 'cmdrf' ? renderCmdrf() : (mode === 'building' ? renderBuilding() : (mode === 'ncl' ? renderNcl() : (mode === 'bdreg' ? renderBdreg() : (mode === 'acc15' ? renderAcc15(false) : renderUnmarried()))));
+  $('#docPaper').classList.toggle('land', mode === 'acc15');
+  document.body.classList.toggle('m-acc15', mode === 'acc15');
   $('#docPaper').innerHTML = html;
   setTimeout(fitPreview, 20);
 }
@@ -3179,7 +3448,7 @@ function renderPreview(){
 function updateHighlights(){
   $$('#panel-' + mode + ' input[type="text"], #panel-' + mode + ' textarea').forEach(function(el){
     if(el.hasAttribute('data-opt') || (el.closest('.bd-b,.bd-d') && el.closest('.bd-b,.bd-d').style.display === 'none')) { el.classList.remove('empty-hi'); return; }
-    if(el.id === 'c_extraDocs' || el.id === 'b_bldgArea' || el.id === 'n_spouse' || el.id === 'n_fsal' || el.id === 'n_msal' || el.id === 'n_moth') return;
+    if(el.id === 'a_data' || el.id === 'c_extraDocs' || el.id === 'b_bldgArea' || el.id === 'n_spouse' || el.id === 'n_fsal' || el.id === 'n_msal' || el.id === 'n_moth') return;
     el.classList.toggle('empty-hi', !String(el.value || '').trim());
   });
 }
@@ -3254,7 +3523,7 @@ function setMode(m){
   $('#pageHead').childNodes[0].nodeValue = info.head;
   $('#pageSub').textContent = info.sub;
   $('#btnBack').textContent = info.back;
-  var dId = m === 'cmdrf' ? 'c_date' : (m === 'building' ? 'b_date' : (m === 'ncl' ? 'n_date' : (m === 'bdreg' ? 'r_date' : 'u_date')));
+  var dId = m === 'cmdrf' ? 'c_date' : (m === 'building' ? 'b_date' : (m === 'ncl' ? 'n_date' : (m === 'bdreg' ? 'r_date' : (m === 'acc15' ? 'a_date' : 'u_date'))));
   if(m === 'bdreg') bdToggle();
   if(!val(dId)) document.getElementById(dId).value = todayIso();
   applyOffice(false);
@@ -3321,8 +3590,14 @@ function richCopy(el, label){
     navigator.clipboard.writeText(el.innerText).then(function(){ toast('✓ ' + label + ' കോപ്പി ചെയ്തു (ടെക്സ്റ്റ് മാത്രം) — ഇ-ഓഫീസിൽ Ctrl+V ചെയ്യുക'); }, function(){ toast('കോപ്പി ആയില്ല — രേഖയിൽ ഞെക്കി Ctrl+A, Ctrl+C ചെയ്യുക'); });
   } else toast('കോപ്പി ആയില്ല — രേഖയിൽ ഞെക്കി Ctrl+A, Ctrl+C ചെയ്യുക');
 }
-$('#btnCopy').addEventListener('click', function(){ richCopy($('#docPaper'), 'രേഖ'); });
-$('#btnCopy2').addEventListener('click', function(){ richCopy($('#docPaper'), 'രേഖ'); });
+function copyTarget(){
+  if(mode !== 'acc15' || manualEdit) return $('#docPaper');
+  var t = document.getElementById('acCopyTmp');
+  if(!t){ t = document.createElement('div'); t.id = 'acCopyTmp'; t.className = 'a4-page land'; t.style.cssText = 'position:fixed;left:-99999px;top:0'; document.body.appendChild(t); }
+  t.innerHTML = renderAcc15(true); return t;
+}
+$('#btnCopy').addEventListener('click', function(){ richCopy(copyTarget(), 'രേഖ'); });
+$('#btnCopy2').addEventListener('click', function(){ richCopy(copyTarget(), 'രേഖ'); });
 
 $('#btnSample').addEventListener('click', function(){
   var samples = {
@@ -3338,6 +3613,14 @@ $('#btnSample').addEventListener('click', function(){
       r_fAge:'34', r_mAge:'30', r_mExtra:'പ്രസവം വീട്ടിൽ വെച്ച് വയറ്റാട്ടിയുടെ സഹായത്തോടെയായിരുന്നു.'},
     ncl: {n_no:'325/2026', n_village:val('n_village')||'പുറക്കാടി', n_date:todayIso(), n_taluk:val('n_taluk')||'സുൽത്താൻ ബത്തേരി', n_district:val('n_district')||'വയനാട്', n_ref:'അപേക്ഷ നം. 945210 / ' + fmtDate(todayIso()), n_cat:'സംസ്ഥാന സർക്കാർ (State OBC / SEBC)', n_name:'അരുൺ കുമാർ കെ.പി.', n_age:'24 (15/05/2002)', n_addr:'കുന്നത്തൂർ വീട്, മീനങ്ങാടി പി.ഒ., വയനാട് - 673591', n_religion:'ഹിന്ദു', n_caste:'ഈഴവ', n_purpose:'PSC / ഉദ്യോഗ ആവശ്യത്തിനായി', n_fname:'കൃഷ്ണൻ കെ.പി.', n_fjob:'കൃഷി / കൂലിപ്പണി', n_fsal:'0', n_foth:'96,000', n_mname:'ലീല കെ.പി.', n_mjob:'വീട്ടമ്മ', n_msal:'0', n_moth:'0', n_spouse:'', n_y1:'96,000', n_y2:'1,02,000', n_y3:'1,10,000', n_land:'തണ്ടപ്പേർ നം. 2410, വിസ്തീർണ്ണം 12 സെന്റ് (ഭൂപരിഷ്കരണ പരിധിക്കുള്ളിൽ)'}
   };
+  samples.acc15 = {a_year:'2023-24', a_village:val('a_village')||'പുറക്കാടി', a_taluk:val('a_taluk')||'സുൽത്താൻ ബത്തേരി', a_date:todayIso(), a_data:JSON.stringify({
+    'p1.prev.na':'346.7033','p1.prev.nt':'92780','p1.prev.pa':'2316.751','p1.prev.pt':'1512431',
+    'p2.prev.aad':'821500','p2.prev.pat':'208880','p2.prev.irr':'95',
+    'p3.blt.o':'0','p3.blt.n':'2981049','p3.aad.o':'0','p3.aad.n':'891500','p3.pat.n':'55130','p3.irr.n':'95',
+    'p3.ket.n':'7770167','p3.not.n':'2590','p3.col.n':'8044','p3.pok.n':'153200','p3.pla.n':'230071','p3.kaw.n':'151094','p3.kes.n':'12670','p3.kbt.n':'29232','p3.tha.n':'2559663','p3.loc.n':'148010','p3.tan.n':'180855','p3.rti.n':'27',
+    'p5.blt.cn':'2981049','p5.aad.cn':'881500','p5.pat.cn':'55130','p5.irr.cn':'95','p5.ket.cn':'7770167','p5.not.cn':'2590','p5.col.cn':'8044','p5.pok.cn':'153200','p5.pla.cn':'230071','p5.kaw.cn':'151094','p5.kes.cn':'12670','p5.kbt.cn':'29232','p5.tha.cn':'2559663','p5.loc.cn':'148010','p5.tan.cn':'180855','p5.rti.cn':'27',
+    'p7.prev.pur':'114.1274'
+  })};
   var s = samples[mode];
   Object.keys(s).forEach(function(k){ var el = document.getElementById(k); if(el) el.value = s[k]; });
   if(mode === 'bdreg'){ var rb = document.getElementById('r_typeB'); if(rb) rb.checked = true; ['r_pgF','r_pgM'].forEach(function(id){ var x = document.getElementById(id); if(x) x.checked = true; }); bdToggle(); }
@@ -3365,8 +3648,8 @@ function panelApply(d){
     if(el.type === 'checkbox' || el.type === 'radio') el.checked = !!v; else el.value = v;
   });
 }
-var WHO = {cmdrf:['c_name'], building:['b_name'], unmarried:['u_name'], ncl:['n_name'], bdreg:['r_pname','r_aName']};
-var NO = {cmdrf:'c_no', building:'b_no', unmarried:'u_no', ncl:'n_no', bdreg:'r_no'};
+var WHO = {cmdrf:['c_name'], building:['b_name'], unmarried:['u_name'], ncl:['n_name'], bdreg:['r_pname','r_aName'], acc15:['a_year']};
+var NO = {cmdrf:'c_no', building:'b_no', unmarried:'u_no', ncl:'n_no', bdreg:'r_no', acc15:'a_village'};
 function whoOf(){ var w = ''; (WHO[mode] || []).some(function(id){ w = val(id); return !!w; }); return w; }
 function saveDoc(){
   var snap = panelSnap(), who = whoOf(), no = val(NO[mode] || '');
@@ -3425,7 +3708,7 @@ $('#btnReset').addEventListener('click', function(){
   $$('#panel-' + mode + ' input, #panel-' + mode + ' textarea').forEach(function(el){
     if(el.hasAttribute('data-off') || el.type === 'checkbox') return;
     if(el.type === 'radio') return;
-    if(el.id === 'c_date' || el.id === 'b_date' || el.id === 'u_date' || el.id === 'n_date' || el.id === 'r_date') el.value = todayIso();
+    if(el.id === 'c_date' || el.id === 'b_date' || el.id === 'u_date' || el.id === 'n_date' || el.id === 'r_date' || el.id === 'a_date') el.value = todayIso();
     else el.value = '';
   });
   if(manualEdit) setManualEdit(false);
@@ -4270,6 +4553,10 @@ function eofficePokkuvaravuShim(APP){
     var BD_SUB = 'ഫോം പൂരിപ്പിച്ചാൽ റിപ്പോർട്ടും മൂന്ന് മൊഴികളും ഓരോ പേജിലായി തയ്യാറാകും (A4 പ്രിന്റ് / PDF)';
     var BD_CAT_RE = /ജനന|മരണ/;
     function openBd(){ try{ if(P.__voSuite.openExtraDoc) P.__voSuite.openExtraDoc('bdreg'); }catch(e){} }
+    var ACC_TITLE = 'ജമാബന്ദി — 15-ാം നമ്പർ അക്കൗണ്ട് (മുതൽ, പിരിവ്, ബാക്കി, വിസ്തീർണ്ണം)';
+    var ACC_SUB = '7 ഭാഗങ്ങളും ഒറ്റ പേജിൽ; ആകെകൾ, കുറവ് നീക്കി, ബാക്കി എന്നിവ തനിയെ കണക്കാക്കും (A4 landscape പ്രിന്റ്)';
+    var ACC_CAT_RE = /ഭൂനികുതി/;
+    function openAcc(){ try{ if(P.__voSuite.openExtraDoc) P.__voSuite.openExtraDoc('acc15'); }catch(e){} }
     var moMain = null, moList = null, busy = false;
     function openNotice(){ try{ P.__voSuite.openPokkuvaravu(); }catch(e){} }
     function openCmdrf(){ try{ if(P.__voSuite.openExtraDoc) P.__voSuite.openExtraDoc('cmdrf'); }catch(e){} }
@@ -4322,6 +4609,15 @@ function eofficePokkuvaravuShim(APP){
           renumberRows(lrowsC);
         }
       }
+      if(h2 && ACC_CAT_RE.test(h2.textContent || '')){
+        var lrowsA = main.querySelector('.lrows');
+        if(lrowsA && !lrowsA.querySelector('[data-vo-accrow="1"]')){
+          var ra0 = makeLrow('data-vo-accrow', 'data-accopen', ACC_TITLE, ACC_SUB);
+          var pvr = lrowsA.querySelector('[data-vo-pvrow="1"]');
+          if(pvr && pvr.nextSibling) lrowsA.insertBefore(ra0, pvr.nextSibling); else lrowsA.insertBefore(ra0, lrowsA.firstChild);
+          renumberRows(lrowsA);
+        }
+      }
       if(h2 && BD_CAT_RE.test(h2.textContent || '')){
         var lrowsB = main.querySelector('.lrows');
         if(lrowsB && !lrowsB.querySelector('[data-vo-bdrow="1"]')){
@@ -4343,6 +4639,12 @@ function eofficePokkuvaravuShim(APP){
           r.querySelector('i').textContent = '📋'; r.style.marginBottom = '8px';
           var firstLrows = wr.querySelector('.lrows');
           if(firstLrows) firstLrows.insertBefore(r, firstLrows.firstChild); else wr.appendChild(r);
+        }
+        if(/ജമാബന്ദി|ജമാബന്ധി|അക്കൗണ്ട്|അക്കൌണ്ട്|15|jamabandhi|account|പിരിവ്|ബാക്കി/i.test(wq.value) && !wr.querySelector('[data-vo-accres="1"]')){
+          var ra = makeLrow('data-vo-accres', 'data-accopen', ACC_TITLE, ACC_SUB);
+          ra.querySelector('i').textContent = '📋'; ra.style.marginBottom = '8px';
+          var firstLrowsA = wr.querySelector('.lrows');
+          if(firstLrowsA) firstLrowsA.insertBefore(ra, firstLrowsA.firstChild); else wr.appendChild(ra);
         }
         if(/cmdrf|സിഎംഡി|ദുരിതാശ്വാസ|ധനസഹായ|രേഖകൾ|നോട്ടീസ്|notice/i.test(wq.value) && !wr.querySelector('[data-vo-cmdrfres="1"]')){
           var rc = makeLrow('data-vo-cmdrfres', 'data-cmdrfopen', CMDRF_TITLE, CMDRF_SUB);
@@ -4383,6 +4685,18 @@ function eofficePokkuvaravuShim(APP){
             itemsB.insertBefore(lib, itemsB.firstChild);
           }
         }
+        if(ACC_CAT_RE.test(nmTxt)){
+          var itemsA = cats[i].querySelector('.cat-items');
+          if(itemsA && !itemsA.querySelector('[data-vo-accside="1"]')){
+            var lia = document.createElement('div');
+            lia.className = 'li'; lia.setAttribute('role', 'button'); lia.setAttribute('tabindex', '0');
+            lia.setAttribute('data-vo-ui', '1'); lia.setAttribute('data-vo-accside', '1'); lia.setAttribute('data-accopen', '1');
+            lia.style.cssText = 'border-color:#90AEAD;background:#EAF1F1;margin-bottom:4px';
+            lia.innerHTML = '<div class="t"><b>📋 ' + ACC_TITLE + '</b><span class="meta">ജമാബന്ദി · വാർഷിക അക്കൗണ്ട്</span></div>';
+            var pvs = itemsA.querySelector('[data-vo-pvside="1"]');
+            if(pvs && pvs.nextSibling) itemsA.insertBefore(lia, pvs.nextSibling); else itemsA.insertBefore(lia, itemsA.firstChild);
+          }
+        }
         if(CMDRF_CAT_RE.test(nmTxt)){
           var itemsC = cats[i].querySelector('.cat-items');
           if(itemsC && !itemsC.querySelector('[data-vo-cmdrfside="1"]')){
@@ -4398,6 +4712,7 @@ function eofficePokkuvaravuShim(APP){
     }
     var SPECIALS = [
       {side:'data-vo-pvside', open:'data-pvopen', title:TITLE, meta:'പോക്കുവരവ് · നോട്ടീസ് + ഉത്തരവ്', re:/പോക്കുവരവ്|അവകാശ|നോട്ടീസ്|ഉത്തരവ്|pokku|notice|order/i},
+      {side:'data-vo-accside', open:'data-accopen', title:ACC_TITLE, meta:'ജമാബന്ദി · 15-ാം നമ്പർ അക്കൗണ്ട്', re:/ജമാബന്ദി|ജമാബന്ധി|അക്കൗണ്ട്|jamabandhi|account|15/i},
       {side:'data-vo-bdside', open:'data-bdopen', title:BD_TITLE, meta:'ജനന / മരണ രജിസ്ട്രേഷൻ · RDO റിപ്പോർട്ട്', re:/ജനന|മരണ|rdo|birth|death|മൊഴി/i},
       {side:'data-vo-cmdrfside', open:'data-cmdrfopen', title:CMDRF_TITLE, meta:'CMDRF · ധനസഹായം · നോട്ടീസ്', re:/cmdrf|ദുരിതാശ്വാസ|ധനസഹായ|രേഖകൾ|നോട്ടീസ്|notice/i}
     ];
@@ -4451,11 +4766,13 @@ function eofficePokkuvaravuShim(APP){
       if(e.target && e.target.closest && e.target.closest('[data-pvopen]')){ e.preventDefault(); openNotice(); }
       else if(e.target && e.target.closest && e.target.closest('[data-cmdrfopen]')){ e.preventDefault(); openCmdrf(); }
       else if(e.target && e.target.closest && e.target.closest('[data-bdopen]')){ e.preventDefault(); openBd(); }
+      else if(e.target && e.target.closest && e.target.closest('[data-accopen]')){ e.preventDefault(); openAcc(); }
     }, true);
     document.addEventListener('keydown', function(e){
       if(e.key === 'Enter' && e.target && e.target.closest && e.target.closest('[data-pvopen]')){ e.preventDefault(); openNotice(); }
       else if(e.key === 'Enter' && e.target && e.target.closest && e.target.closest('[data-cmdrfopen]')){ e.preventDefault(); openCmdrf(); }
       else if(e.key === 'Enter' && e.target && e.target.closest && e.target.closest('[data-bdopen]')){ e.preventDefault(); openBd(); }
+      else if(e.key === 'Enter' && e.target && e.target.closest && e.target.closest('[data-accopen]')){ e.preventDefault(); openAcc(); }
     }, true);
     document.addEventListener('input', function(e){
       if(e.target && e.target.id === 'wq') setTimeout(safeRun, 0);
