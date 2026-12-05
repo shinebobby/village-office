@@ -1804,7 +1804,7 @@ setTimeout(fitPreview, 80);
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>തവണമുടക്കം — 15-ാം നമ്പർ അക്കൗണ്ട്</title>
+<title>തവണമുടക്കം (അക്കൗണ്ട് 14) & വാർഷിക DCB (അക്കൗണ്ട് 15)</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -1932,7 +1932,7 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
 <body>
 <div class="th-bar" id="thBar">
   <button class="b back" id="thBack" title="തിരികെ">⬅ തിരികെ</button>
-  <div class="ttl">📒 തവണമുടക്കം — 15-ാം നമ്പർ അക്കൗണ്ട്<small id="thSub">ജമാബന്ദി · വാർഷിക മുതൽ–പിരിവ്–ബാക്കി, വിസ്തീർണ്ണ–കര സ്റ്റേറ്റ്മെന്റ്</small></div>
+  <div class="ttl">📒 തവണമുടക്കം (അക്കൗണ്ട് 14) & വാർഷിക DCB (അക്കൗണ്ട് 15)<small id="thSub">ജമാബന്ദി · വാർഷിക മുതൽ–പിരിവ്–ബാക്കി, വിസ്തീർണ്ണ–കര സ്റ്റേറ്റ്മെന്റ്</small></div>
   <button class="b save" id="thSave">💾 സേവ്</button>
   <button class="b out" id="thOpen">📂 സേവ് ചെയ്തവ</button>
   <button class="b ghost sm" id="thMore">⋯ കൂടുതൽ</button>
@@ -1946,7 +1946,7 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
   <button data-t="dem"><span class="n">4</span>മുതൽ (ഡിമാന്റ്)</button>
   <button data-t="col"><span class="n">5</span>പിരിവ്</button>
   <button data-t="rem"><span class="n">6</span>നിറുത്തൽ / കുറവ്</button>
-  <button data-t="out"><span class="n">7</span>📄 അക്കൗണ്ട് (പേജ് 1–11, DCB)</button>
+  <button data-t="out"><span class="n">7</span>📄 അക്കൗണ്ട് 14 (പേജ് 1–11) + 15 (DCB)</button>
 </div>
 <div class="wrap">
 
@@ -2061,7 +2061,7 @@ table.bk tr.hd td{font-weight:700;text-align:left;background:#FAFAFA}
     <li><b>4. മുതൽ</b> — Demand രജിസ്റ്റർ പ്രകാരം മാസം തിരിച്ച്.</li>
     <li><b>5. പിരിവ്</b> — Current, Arrear വേറെ വേറെ.</li>
     <li><b>6. നിറുത്തൽ / കുറവ്</b> — ഉത്തരവ് പ്രകാരം.</li>
-    <li><b>7. അക്കൗണ്ട്</b> — പേജ് 1 മുതൽ 11 വരെയും മാസാന്ത DCB സ്റ്റേറ്റ്മെന്റും തനിയെ തയ്യാറാകും. “പരിശോധന” പെട്ടിയിലെ ചുവപ്പ്/മഞ്ഞ മുന്നറിയിപ്പുകൾ നോക്കി തിരുത്തുക.</li>
+    <li><b>7. അക്കൗണ്ട്</b> — തവണമുടക്കം (അക്കൗണ്ട് 14, പേജ് 1–11), വാർഷിക DCB (അക്കൗണ്ട് 15), കുടിശ്ശിക അക്കൗണ്ട് (അക്കൗണ്ട് 7) എന്നിവ തനിയെ തയ്യാറാകും. “പരിശോധന” പെട്ടിയിലെ ചുവപ്പ്/മഞ്ഞ മുന്നറിയിപ്പുകൾ നോക്കി തിരുത്തുക.</li>
   </ol>
   <p class="hint" style="margin-top:10px">കണക്ക് രീതി: ബാക്കി = മുതൽ − പിരിവ് − നിറുത്തൽ − കുറവ് (പഴയ കുടിശ്ശികയ്ക്കും പുതുമുതലിനും വേറെ വേറെ). മാസാന്ത DCB: കോളം 7 = 4+5+6, 8 = 3+7, 9 = 2+8, 18 = 2−10−13−16, 19 = 8−11−14−17. എല്ലാം ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കുന്നു — ഇടയ്ക്ക് ബാക്കപ്പ് എടുക്കുക.</p>
 </div></div>
@@ -2409,7 +2409,7 @@ function buildRem(){
   $('#remT').innerHTML = h + '</tbody>';
 }
 function buildAll(){ $$('[data-s]').forEach(function(el){ var p = el.dataset.s.split('.'); el.value = p.length === 2 ? (S[p[0]][p[1]] || '') : (S[p[0]] || ''); }); buildPrev(); buildSan(); buildMisc(); buildCh(); buildArr(); buildDem(); buildCol(); buildRem(); updSub(); if(curTab === 'out') renderOut(); }
-function updSub(){ $('#thSub').textContent = (S.v ? S.v + ' വില്ലേജ്' : 'വില്ലേജ് —') + (S.y ? ' · ' + S.y : '') + ' · ജമാബന്ദി 15-ാം നമ്പർ അക്കൗണ്ട്'; }
+function updSub(){ $('#thSub').textContent = (S.v ? S.v + ' വില്ലേജ്' : 'വില്ലേജ് —') + (S.y ? ' · ' + S.y : '') + ' · ജമാബന്ദി — അക്കൗണ്ട് 14, 15'; }
 
 /* ---------- events ---------- */
 var saveT = null;
@@ -2557,7 +2557,7 @@ function renderOut(){
   var C = compute(), V = esc(S.v || '……………'), Y = esc(S.y || '……………'), TK = esc(S.tk || '……………');
   var P = [];
   // Page 1
-  P.push('<div class="cover"><div class="f">Revenue Board (L.R.) — GPE © Govt of Kerala</div><div class="a">അക്കൗണ്ട് നമ്പർ 15</div><div class="b1">തവണമുടക്കം അക്കൗണ്ട്</div><div class="y">' + Y + '</div><div class="v">' + V + ' വില്ലേജ്</div><div class="v" style="font-size:12pt">' + TK + ' താലൂക്ക്</div></div>');
+  P.push('<div class="cover"><div class="f">Revenue Board (L.R.) — GPE © Govt of Kerala</div><div class="a">അക്കൗണ്ട് നമ്പർ 14</div><div class="b1">തവണമുടക്കം അക്കൗണ്ട്</div><div class="y">' + Y + '</div><div class="v">' + V + ' വില്ലേജ്</div><div class="v" style="font-size:12pt">' + TK + ' താലൂക്ക്</div></div>');
   // Page 2-3
   var BT = ['nil', 'pur', 'rbn', 'rbp'];
   function row23(label, get, cls){
@@ -2565,7 +2565,7 @@ function renderOut(){
     BT.forEach(function(k){ var v = get(k); ta += v.a; tt += v.t; h += '<td>' + fA(v.a) + '</td><td>' + fR(v.t) + '</td>'; });
     return h + '<td>' + fA(ta) + '</td><td>' + fR(tt) + '</td></tr>';
   }
-  var h23 = pgHead('അക്കൗണ്ട് 15 · പേജ് 2', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 3') + '<h4>1. സാധാരണ നികുതി</h4><div class="sub">വില്ലേജ്: <b>' + V + '</b> &nbsp; താലൂക്ക്: <b>' + TK + '</b> &nbsp; വർഷം: <b>' + Y + '</b> &nbsp; <span class="small">(വിസ്തീർണ്ണം ഹെ-ആർ-ച.മീ, കരം രൂപ)</span></div>';
+  var h23 = pgHead('അക്കൗണ്ട് 14 · പേജ് 2', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 3') + '<h4>1. സാധാരണ നികുതി</h4><div class="sub">വില്ലേജ്: <b>' + V + '</b> &nbsp; താലൂക്ക്: <b>' + TK + '</b> &nbsp; വർഷം: <b>' + Y + '</b> &nbsp; <span class="small">(വിസ്തീർണ്ണം ഹെ-ആർ-ച.മീ, കരം രൂപ)</span></div>';
   h23 += '<table class="bk"><thead><tr><th rowspan="3" style="width:24%">വിവരം</th><th colspan="4">അധിഷ്ഠാന നികുതി ചുമത്തപ്പെട്ട ഭൂമികൾ</th><th colspan="4">രാജഭോഗം ചുമത്തപ്പെട്ട വസ്തുക്കൾ</th><th colspan="2" rowspan="2">ആകെ</th></tr><tr><th colspan="2">നിലം</th><th colspan="2">പുരയിടം</th><th colspan="2">നിലം</th><th colspan="2">പുരയിടം</th></tr><tr>' + 'വിസ്തീർണ്ണം|കരം|വിസ്തീർണ്ണം|കരം|വിസ്തീർണ്ണം|കരം|വിസ്തീർണ്ണം|കരം|വിസ്തീർണ്ണം|കരം'.split('|').map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr><tr class="cn">' + [1,2,3,4,5,6,7,8,9,10,11].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
   h23 += row23('1. തലയാണ്ട് തവണമുടക്കം പ്രകാരം മുതൽ', function(k){ return {a:C.T[k].pa, t:C.T[k].pt}; }, 'tt');
   h23 += '<tr class="hd"><td colspan="11">2. കുറവ്</td></tr>';
@@ -2579,7 +2579,7 @@ function renderOut(){
   h23 += '</tbody></table><div class="small" style="margin-top:4px">“പോക്കുവരവ് നിമിത്തം” — കരത്തിലെ വർദ്ധന മാത്രം. അടുത്ത വർഷം ഈ പേജിലെ 5-ാം വരിയിലെ കരം (കോളം 3, 5) “തലയാണ്ട്” ആയി എടുക്കണം.</div>';
   P.push(h23);
   // Page 4-5
-  var h45 = pgHead('അക്കൗണ്ട് 15 · പേജ് 4', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 5') + '<h4>സാധാരണ നികുതി</h4><div class="cols2"><div class="half"><div class="sub"><b>സഞ്ചായം</b></div><table class="bk"><thead><tr><th>വിവരം</th>' + SAN.map(function(sc){ return '<th style="font-weight:400;font-size:7.6pt">' + sc[1] + '</th>'; }).join('') + '<th>ആകെ</th></tr><tr class="cn"><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th></tr></thead><tbody>';
+  var h45 = pgHead('അക്കൗണ്ട് 14 · പേജ് 4', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 5') + '<h4>സാധാരണ നികുതി</h4><div class="cols2"><div class="half"><div class="sub"><b>സഞ്ചായം</b></div><table class="bk"><thead><tr><th>വിവരം</th>' + SAN.map(function(sc){ return '<th style="font-weight:400;font-size:7.6pt">' + sc[1] + '</th>'; }).join('') + '<th>ആകെ</th></tr><tr class="cn"><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th></tr></thead><tbody>';
   [['p','1. മുന്നാണ്ട് കണക്ക് പ്രകാരം'],['d','2. തന്നാണ്ട് കുറവ്'],['a','3. കുറവ് നീക്കി'],['i','4. തന്നാണ്ട് കൂടുതൽ'],['f','5. കൂടുതൽ ഉൾപ്പെടെ']].forEach(function(rw){ h45 += '<tr' + (rw[0] === 'f' || rw[0] === 'a' ? ' class="tt"' : '') + '><td class="l">' + rw[1] + '</td>' + SAN.map(function(sc){ return '<td>' + fR(C.san[sc[0]][rw[0]]) + '</td>'; }).join('') + '<td>' + fR(C.san.c17[rw[0]]) + '</td></tr>'; });
   h45 += '</tbody></table>' + (S.sanAuto ? '<div class="small" style="margin-top:3px">* കുത്തകപ്പാട്ടം — തന്നാണ്ട് കൂടുതലിൽ ഈ വർഷത്തെ Lease മുതൽ ഉൾപ്പെടുന്നു.</div>' : '') + '</div><div class="half"><div class="sub"><b>കുടിശ്ശിക</b></div><table class="bk"><thead><tr><th>ഇനം</th><th>പഴയ കുടിശ്ശിക</th><th>തന്നാണ്ട് കണക്കിൻപടി പുത്തനായി മുതൽ വന്ന കുടിശ്ശിക</th><th>ആകെ</th><th>റിമാർക്ക്</th></tr><tr class="cn"><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th></tr></thead><tbody>';
   var k19 = 0, k20 = 0;
@@ -2590,7 +2590,7 @@ function renderOut(){
   var others = MAIN.filter(function(it){ return it !== 'BT' && it !== 'Fine / Royalty'; });
   var fin = C.it['Fine / Royalty'];
   var lt24 = fin.mt, lt25 = fin.pt;
-  var h67 = pgHead('അക്കൗണ്ട് 15 · പേജ് 6', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 7') + '<h4>തന്നാണ്ടിലെ മുതൽ പിരിവ് ബാക്കിക്കുള്ള സ്റ്റേറ്റ്മെന്റ്</h4><div class="cols2" style="grid-template-columns:0.8fr 1.2fr"><div class="half"><table class="bk"><thead><tr><th>വിവരം</th><th>മുതൽ</th><th>പിരിവ്</th><th></th></tr><tr class="cn"><th>23</th><th>24</th><th>25</th><th></th></tr></thead><tbody>';
+  var h67 = pgHead('അക്കൗണ്ട് 14 · പേജ് 6', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 7') + '<h4>തന്നാണ്ടിലെ മുതൽ പിരിവ് ബാക്കിക്കുള്ള സ്റ്റേറ്റ്മെന്റ്</h4><div class="cols2" style="grid-template-columns:0.8fr 1.2fr"><div class="half"><table class="bk"><thead><tr><th>വിവരം</th><th>മുതൽ</th><th>പിരിവ്</th><th></th></tr><tr class="cn"><th>23</th><th>24</th><th>25</th><th></th></tr></thead><tbody>';
   h67 += '<tr><td class="l">1. നോട്ടീസ് പടി, പിഴ, പ്രായശ്ചിത്തം</td><td>' + fR(fin.mt) + '</td><td>' + fR(fin.pt) + '</td><td class="c ec">' + (fin.ec ? 'EC' : '') + '</td></tr>';
   MISC.forEach(function(x){ var o = S.misc[x[0]] || {}; var mm = num(o.m), pp = num(o.p); lt24 += mm; lt25 += pp; h67 += '<tr><td class="l">' + x[1] + '</td><td>' + fR(mm) + '</td><td>' + fR(pp) + '</td><td class="c ec">' + (r2(pp - mm) > 0 ? 'EC' : '') + '</td></tr>'; });
   h67 += '<tr class="hd"><td colspan="4">5. മറ്റിനങ്ങൾ</td></tr>';
@@ -2601,7 +2601,7 @@ function renderOut(){
   h67 += '<div class="small" style="margin-top:4px">EC എന്ന് കാണിച്ചിരിക്കുന്നത് അധികപ്പിരിവ് (അധിക തണ്ടൽ) ഉള്ള വകകളാണ്. &nbsp; അധികപ്പിരിവ് = <b>' + fR(C.tot.ex, 1) + '</b> /- രൂപ</div>';
   P.push(h67);
   // Page 8-9
-  var h89 = pgHead('അക്കൗണ്ട് 15 · പേജ് 8', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 9') + '<div class="cols2" style="grid-template-columns:1.15fr .85fr"><div class="half"><h4>തന്നാണ്ടിലെ മുതൽ പിരിവ് ബാക്കിക്കുള്ള സ്റ്റേറ്റ്മെന്റ്</h4><table class="bk"><thead><tr><th rowspan="2">ഇനങ്ങൾ</th><th colspan="3">നിറുത്തൽ / കുറവ്</th><th colspan="3">ബാക്കി</th><th rowspan="2">റിമാർക്ക്</th></tr><tr><th>പഴയ കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>പഴയ കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ ബാക്കി</th></tr><tr class="cn"><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th></tr></thead><tbody>';
+  var h89 = pgHead('അക്കൗണ്ട് 14 · പേജ് 8', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 9') + '<div class="cols2" style="grid-template-columns:1.15fr .85fr"><div class="half"><h4>തന്നാണ്ടിലെ മുതൽ പിരിവ് ബാക്കിക്കുള്ള സ്റ്റേറ്റ്മെന്റ്</h4><table class="bk"><thead><tr><th rowspan="2">ഇനങ്ങൾ</th><th colspan="3">നിറുത്തൽ / കുറവ്</th><th colspan="3">ബാക്കി</th><th rowspan="2">റിമാർക്ക്</th></tr><tr><th>പഴയ കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>പഴയ കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ ബാക്കി</th></tr><tr class="cn"><th>33</th><th>34</th><th>35</th><th>36</th><th>37</th><th>38</th><th>39</th><th>40</th></tr></thead><tbody>';
   MAIN.forEach(function(it){ var o = C.it[it]; h89 += '<tr><td class="l">' + esc(it) + '</td><td>' + (o.isA ? fR(o.ro) : '') + '</td><td>' + fR(o.rn) + '</td><td>' + fR(o.rt) + '</td><td>' + (o.isA ? fR(o.bo) : '') + '</td><td>' + fR(o.bn) + '</td><td>' + fR(o.bt) + '</td><td class="l small">' + (o.ec ? 'അധികപ്പിരിവ് ' + fR(o.ec) : '') + '</td></tr>'; });
   h89 += '<tr class="tt"><td class="l">ആകെ</td><td>' + fR(C.tot.ro, 1) + '</td><td>' + fR(C.tot.rn, 1) + '</td><td>' + fR(C.tot.ro + C.tot.rn, 1) + '</td><td>' + fR(C.tot.bo, 1) + '</td><td>' + fR(C.tot.bn, 1) + '</td><td>' + fR(C.tot.bo + C.tot.bn, 1) + '</td><td></td></tr></tbody></table><div class="small" style="margin-top:3px">അടുത്ത വർഷം: കോളം 37 → “മുന്നാണ്ട് കുടിശ്ശിക”, കോളം 38 → “മുന്നാണ്ട് മുതൽ ബാക്കി”.</div></div>';
   h89 += '<div class="half"><h4>അനുബന്ധം എ</h4><div class="sub">അനുഭവക്രമ ഇനങ്ങൾപടി വിസ്തീർണ്ണവും കരവും കാണിക്കുന്ന സ്റ്റേറ്റ്മെന്റ്</div><table class="bk"><thead><tr><th rowspan="2">അനുഭവക്രമ ഇനങ്ങൾ</th><th colspan="2">നിലം</th><th colspan="2">പുരയിടം</th><th colspan="2">ആകെ</th></tr><tr><th>വിസ്തീർണ്ണം</th><th>കരം</th><th>വിസ്തീർണ്ണം</th><th>കരം</th><th>വിസ്തീർണ്ണം</th><th>കരം</th></tr></thead><tbody>';
@@ -2619,7 +2619,7 @@ function renderOut(){
     var en = EXN.reduce(function(s, k){ return s + f(C.T[k]); }, 0), ep = EXP.reduce(function(s, k){ return s + f(C.T[k]); }, 0);
     return h + '<td>' + fA(en) + '</td><td>' + fA(ep) + '</td><td><b>' + fA(vt, 1) + '</b></td></tr>';
   }
-  var h1011 = pgHead('അക്കൗണ്ട് 15 · പേജ് 10', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 11') + '<h4>അനുബന്ധം — വിസ്തീർണ്ണം</h4><div class="sub">(ഹെ-ആർ-ച.മീ) &nbsp; വില്ലേജ്: <b>' + V + '</b> &nbsp; വർഷം: <b>' + Y + '</b></div><table class="bk" style="font-size:8pt"><thead><tr><th rowspan="3">വിവരം</th><th rowspan="3">പുറമ്പോക്ക്</th><th rowspan="3">തരിശ്</th><th colspan="4">കരം കൊണ്ട വസ്തുക്കൾ</th><th rowspan="3">സംസ്ഥാനത്തിന് വെളിയിലുള്ള സർക്കാർ വസ്തുക്കൾ</th><th colspan="10">അധിഷ്ഠാന നികുതി, രാജഭോഗം ഇവയിൽ നിന്നും ഒഴിവാക്കപ്പെട്ട വസ്തുക്കൾ</th><th rowspan="3">വില്ലേജ് മൊത്തം വിസ്തീർണ്ണം</th></tr><tr><th colspan="2">അധിഷ്ഠാന നികുതി</th><th colspan="2">രാജഭോഗം</th><th colspan="2">1121 ഭൂനികുതി വിളംബര ഒഴിവ് (ദേശം ഒഴിവ്)</th><th colspan="2">കണ്ടുകൃഷി</th><th colspan="2">ശ്രീപണ്ടാരം വക</th><th colspan="2">ശ്രീപാദം വക</th><th colspan="2">ആകെ</th></tr><tr>' + 'നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം'.split('|').map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr><tr class="cn">' + ['', 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  var h1011 = pgHead('അക്കൗണ്ട് 14 · പേജ് 10', 'തവണമുടക്കം അക്കൗണ്ട് · പേജ് 11') + '<h4>അനുബന്ധം — വിസ്തീർണ്ണം</h4><div class="sub">(ഹെ-ആർ-ച.മീ) &nbsp; വില്ലേജ്: <b>' + V + '</b> &nbsp; വർഷം: <b>' + Y + '</b></div><table class="bk" style="font-size:8pt"><thead><tr><th rowspan="3">വിവരം</th><th rowspan="3">പുറമ്പോക്ക്</th><th rowspan="3">തരിശ്</th><th colspan="4">കരം കൊണ്ട വസ്തുക്കൾ</th><th rowspan="3">സംസ്ഥാനത്തിന് വെളിയിലുള്ള സർക്കാർ വസ്തുക്കൾ</th><th colspan="10">അധിഷ്ഠാന നികുതി, രാജഭോഗം ഇവയിൽ നിന്നും ഒഴിവാക്കപ്പെട്ട വസ്തുക്കൾ</th><th rowspan="3">വില്ലേജ് മൊത്തം വിസ്തീർണ്ണം</th></tr><tr><th colspan="2">അധിഷ്ഠാന നികുതി</th><th colspan="2">രാജഭോഗം</th><th colspan="2">1121 ഭൂനികുതി വിളംബര ഒഴിവ് (ദേശം ഒഴിവ്)</th><th colspan="2">കണ്ടുകൃഷി</th><th colspan="2">ശ്രീപണ്ടാരം വക</th><th colspan="2">ശ്രീപാദം വക</th><th colspan="2">ആകെ</th></tr><tr>' + 'നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം|നിലം|പുരയിടം'.split('|').map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr><tr class="cn">' + ['', 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
   h1011 += r1011('1. തലേയാണ്ട് തവണമുടക്കം പ്രകാരം', function(x){ return x.pa; });
   h1011 += r1011('2. തന്നാണ്ടിൽ കുറവ്', function(x){ return x.da; });
   h1011 += r1011('3. കുറവ് നീക്കി', function(x){ return x.aa; }, 'tt');
@@ -2628,7 +2628,7 @@ function renderOut(){
   h1011 += '</tbody></table><div class="sig" style="margin-top:16mm"><div>വില്ലേജ് അസിസ്റ്റന്റ്' + (S.sg.va ? '<br><b>' + esc(S.sg.va) + '</b>' : '') + '</div><div>വില്ലേജ് ഓഫീസർ' + (S.sg.vo ? '<br><b>' + esc(S.sg.vo) + '</b>' : '') + '</div><div>തഹസിൽദാർ (ഭൂരേഖ)</div><div>ജമാബന്ദി ഓഫീസർ</div></div>';
   P.push(h1011);
   // DCB
-  var hd = pgHead('അക്കൗണ്ട് 15 · അനുബന്ധം', 'മാസാന്ത DCB സ്റ്റേറ്റ്മെന്റ്') + '<h4>DCB Statement — ' + V + ' വില്ലേജ് — ' + Y + '</h4><table class="bk" style="font-size:7.7pt"><thead><tr><th rowspan="2">മാസം</th><th colspan="8">മുതൽ</th><th colspan="3">പിരിവ്</th><th colspan="3">നിറുത്തൽ</th><th colspan="2">കുറവ്</th><th colspan="3">ബാക്കി</th><th rowspan="2">റിമാർക്സ്</th></tr><tr><th>കുടിശ്ശിക</th><th>മാസാരംഭത്തിൽ പുതുമുതൽ ബാക്കി</th><th>അടിസ്ഥാന ഭൂനികുതി — തന്മാസം വന്ന മുതൽ (കിസ്ത്)</th><th>അടി. ഭൂനികുതി — തന്മാസം കൂടുതൽ (1-ാം നം. അക്കൗണ്ട്)</th><th>അടി. ഭൂനികുതി ഒഴികെയുള്ള LR — തന്മാസം (3,4,5,6 അക്കൗണ്ട്)</th><th>4+5+6</th><th>പുതുമുതൽ ആകെ (3+7)</th><th>മാസാവസാനം പുതുമുതലും കുടിശ്ശികയും (2+8)</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th></tr><tr class="cn">' + [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
+  var hd = pgHead('അക്കൗണ്ട് 15 · വാർഷിക DCB', 'മാസാന്ത DCB സ്റ്റേറ്റ്മെന്റ്') + '<h4>വാർഷിക DCB (അക്കൗണ്ട് 15) — ' + V + ' വില്ലേജ് — ' + Y + '</h4><table class="bk" style="font-size:7.7pt"><thead><tr><th rowspan="2">മാസം</th><th colspan="8">മുതൽ</th><th colspan="3">പിരിവ്</th><th colspan="3">നിറുത്തൽ</th><th colspan="2">കുറവ്</th><th colspan="3">ബാക്കി</th><th rowspan="2">റിമാർക്സ്</th></tr><tr><th>കുടിശ്ശിക</th><th>മാസാരംഭത്തിൽ പുതുമുതൽ ബാക്കി</th><th>അടിസ്ഥാന ഭൂനികുതി — തന്മാസം വന്ന മുതൽ (കിസ്ത്)</th><th>അടി. ഭൂനികുതി — തന്മാസം കൂടുതൽ (1-ാം നം. അക്കൗണ്ട്)</th><th>അടി. ഭൂനികുതി ഒഴികെയുള്ള LR — തന്മാസം (3,4,5,6 അക്കൗണ്ട്)</th><th>4+5+6</th><th>പുതുമുതൽ ആകെ (3+7)</th><th>മാസാവസാനം പുതുമുതലും കുടിശ്ശികയും (2+8)</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>കുടിശ്ശിക</th><th>പുതുമുതൽ</th><th>ആകെ</th></tr><tr class="cn">' + [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(function(x){ return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
   var tsum = {}; ['c4','c5','c6','c7','c10','c11','c12','c13','c14','c15','c16','c17'].forEach(function(k){ tsum[k] = 0; });
   C.m.forEach(function(r, i){
     Object.keys(tsum).forEach(function(k){ tsum[k] += r[k]; });
@@ -5486,7 +5486,7 @@ function eofficePokkuvaravuShim(APP){
     var BD_SUB = 'ഫോം പൂരിപ്പിച്ചാൽ റിപ്പോർട്ടും മൂന്ന് മൊഴികളും ഓരോ പേജിലായി തയ്യാറാകും (A4 പ്രിന്റ് / PDF)';
     var BD_CAT_RE = /ജനന|മരണ/;
     function openBd(){ try{ if(P.__voSuite.openExtraDoc) P.__voSuite.openExtraDoc('bdreg'); }catch(e){} }
-    var ACC_TITLE = 'ജമാബന്ദി — തവണമുടക്കം (15-ാം നമ്പർ അക്കൗണ്ട്)';
+    var ACC_TITLE = 'ജമാബന്ദി — തവണമുടക്കം (അക്കൗണ്ട് 14), വാർഷിക DCB (അക്കൗണ്ട് 15), കുടിശ്ശിക (അക്കൗണ്ട് 7)';
     var ACC_SUB = 'മുതൽ, പിരിവ്, കുടിശ്ശിക, ഭൂമി മാറ്റങ്ങൾ നൽകിയാൽ പേജ് 1–11, മാസാന്ത DCB എന്നിവ തനിയെ; അടുത്ത വർഷത്തേക്ക് കൊണ്ടുപോകാം';
     var ACC_CAT_RE = /ഭൂനികുതി/;
     function openAcc(){ try{ if(P.__voSuite.openThavana) P.__voSuite.openThavana(); else if(P.__voSuite.openExtraDoc) P.__voSuite.openExtraDoc('acc15'); }catch(e){} }
@@ -5645,7 +5645,7 @@ function eofficePokkuvaravuShim(APP){
     }
     var SPECIALS = [
       {side:'data-vo-pvside', open:'data-pvopen', title:TITLE, meta:'പോക്കുവരവ് · നോട്ടീസ് + ഉത്തരവ്', re:/പോക്കുവരവ്|അവകാശ|നോട്ടീസ്|ഉത്തരവ്|pokku|notice|order/i},
-      {side:'data-vo-accside', open:'data-accopen', title:ACC_TITLE, meta:'ജമാബന്ദി · 15-ാം നമ്പർ അക്കൗണ്ട്', re:/ജമാബന്ദി|ജമാബന്ധി|അക്കൗണ്ട്|jamabandhi|account|15/i},
+      {side:'data-vo-accside', open:'data-accopen', title:ACC_TITLE, meta:'ജമാബന്ദി · അക്കൗണ്ട് 14, 15, 7', re:/ജമാബന്ദി|ജമാബന്ധി|അക്കൗണ്ട്|തവണ|കുടിശ്ശിക|jamabandhi|account|dcb|thavana|14|15/i},
       {side:'data-vo-bdside', open:'data-bdopen', title:BD_TITLE, meta:'ജനന / മരണ രജിസ്ട്രേഷൻ · RDO റിപ്പോർട്ട്', re:/ജനന|മരണ|rdo|birth|death|മൊഴി/i},
       {side:'data-vo-cmdrfside', open:'data-cmdrfopen', title:CMDRF_TITLE, meta:'CMDRF · ധനസഹായം · നോട്ടീസ്', re:/cmdrf|ദുരിതാശ്വാസ|ധനസഹായ|രേഖകൾ|നോട്ടീസ്|notice/i}
     ];
@@ -6473,7 +6473,7 @@ var thFrame = null;
 function openThavana(){
   if(!thFrame){
     var f = document.createElement('iframe');
-    f.className = 'appframe'; f.title = 'തവണമുടക്കം — 15-ാം നമ്പർ അക്കൗണ്ട്';
+    f.className = 'appframe'; f.title = 'തവണമുടക്കം (അക്കൗണ്ട് 14) & വാർഷിക DCB (അക്കൗണ്ട് 15)';
     f.setAttribute('allow', 'clipboard-read *; clipboard-write *; fullscreen *');
     f.addEventListener('load', function(){
       try{ if(f.contentWindow && f.contentWindow.__voSetTextSize) f.contentWindow.__voSetTextSize(currentSize); }catch(e){}
