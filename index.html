@@ -838,12 +838,15 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
 .l-tbl{table-layout:fixed}
 .l-tbl td,.l-tbl th{font-size:10.5pt}
 .l-tbl td{overflow-wrap:anywhere}
+.l-tbl.l-dg th,.l-tbl.l-dg td{font-size:8.8pt;padding:3px 2.5px;line-height:1.25;text-align:center;overflow-wrap:anywhere;word-break:break-word}
+.l-tbl.l-dg th{font-weight:700}
+.l-tbl.l-dg .dsy-col{font-weight:700;font-size:9.3pt}
 .l-deed td{font-size:9.5pt;padding:3px 4px}
 .l-deed th{font-size:9pt;padding:3px 3px;line-height:1.3}
 .lc-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
 .lc-head b{flex:1;color:var(--brand2);font-size:13.5px}
 .lc-grid{display:grid;gap:6px;margin-top:4px}
-.lc-grid.g-a{grid-template-columns:1fr .8fr 1.2fr 1.2fr}
+.lc-grid.g-a{grid-template-columns:.8fr 1.2fr 1.2fr}
 .lc-grid.g-b{grid-template-columns:1fr 1fr 1.4fr}
 .lc-grid.g-b.g-b4{grid-template-columns:1fr 1.15fr .9fr 1.2fr}
 .lf small{font-weight:500;opacity:.75}
@@ -960,7 +963,11 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
         <div id="landList"></div>
         <button type="button" class="add-btn" id="btnAddLand">+ മറ്റൊരു ഭൂമി (സർവ്വെ നമ്പർ) ചേർക്കുക</button>
         <div class="tot-line" id="landTot"></div>
-        <p class="hint2">ഓരോ ഭൂമിക്കും തണ്ടപ്പേർ, ബ്ലോക്ക്, സർവ്വെ നമ്പറുകൾ, വിസ്തീർണ്ണം, ആധാര വിവരങ്ങൾ ഇവിടെ തന്നെ നൽകുക. പുതിയ ഭൂമി ചേർക്കുമ്പോൾ തണ്ടപ്പേർ, ബ്ലോക്ക്, സബ് രജിസ്ട്രാർ ഓഫീസ് എന്നിവ മുകളിലെ ഭൂമിയിൽ നിന്ന് തനിയെ വരും — വ്യത്യാസമുണ്ടെങ്കിൽ മാത്രം മാറ്റുക.<br>എല്ലാ ഭൂമിക്കും ഒരേ തണ്ടപ്പേരും ഒരേ ആധാരവുമാണെങ്കിൽ അവ രേഖയിലെ വാചകത്തിൽ വരും; വ്യത്യസ്തമാണെങ്കിൽ മാത്രം പട്ടികയിൽ പ്രത്യേക കോളമായി വരും.</p>
+        <label id="deedColWrap" style="display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer">
+          <input type="checkbox" id="showDeedCol" checked style="width:16px;height:16px;accent-color:var(--brand)">
+          പട്ടികയിൽ “ആധാര നമ്പർ” കോളം കൂടി ഉൾപ്പെടുത്തുക (പോർട്രെയ്റ്റ് A4-ൽ ഒതുങ്ങും)
+        </label>
+        <p class="hint2">ഓരോ ഭൂമിക്കും ബ്ലോക്ക്, സർവ്വെ നമ്പറുകൾ, വിസ്തീർണ്ണം, ആധാര വിവരങ്ങൾ ഇവിടെ തന്നെ നൽകുക. പുതിയ ഭൂമി ചേർക്കുമ്പോൾ ബ്ലോക്ക്, സബ് രജിസ്ട്രാർ ഓഫീസ് എന്നിവ മുകളിലെ ഭൂമിയിൽ നിന്ന് തനിയെ വരും — വ്യത്യാസമുണ്ടെങ്കിൽ മാത്രം മാറ്റുക.</p>
       </div>
     </div>
 
@@ -988,7 +995,7 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
           <input type="text" id="deedOwner" placeholder="ഒഴിച്ചിട്ടാൽ പരേതന്റെ പേര്">
         </label>
         <input type="hidden" id="sroName">
-        <label class="f">തണ്ടപ്പേർ കക്ഷി (പരേതൻ/പരേത) — സംബോധന
+        <label class="f">പരേതൻ/പരേത — സംബോധന
           <select id="deceasedSal">
             <option value="ശ്രീ.">ശ്രീ. (പരേതനായ)</option>
             <option value="ശ്രീമതി.">ശ്രീമതി. (പരേതയായ)</option>
@@ -1214,13 +1221,14 @@ var LTYPES = ['പുരയിടം','നിലം','തോട്ടം','സ�
 function isDigital(){ return val('surveyType') !== 'resurvey'; }
 function landCols(){
   return isDigital()
-    ? [['dsy','ഡിജിറ്റൽ സർവ്വെ നമ്പർ','ഉദാ: 58'], ['rsy','റീസർവ്വെ നമ്പർ','ഉദാ: 211/4']]
+    ? [['dsy','ഡിജിറ്റൽ സർവ്വെ നമ്പർ','ഉദാ: 58'], ['rsy','മുൻ സർവ്വെ നമ്പർ (റീസർവ്വെ)','ഉദാ: 211/4']]
     : [['rsy','റീസർവ്വെ നമ്പർ','ഉദാ: 211/4'], ['osy','പഴയ സർവ്വെ നമ്പർ','ഉദാ: 142/15']];
 }
 function renderLandForm(){
   var dg = isDigital(), cols = landCols();
   lands.forEach(function(r){ if(!r.sro && val('sroName')) r.sro = val('sroName'); });
   document.querySelectorAll('#svType button').forEach(function(b){ b.classList.toggle('on', b.dataset.sv === (dg ? 'digital' : 'resurvey')); });
+  var dw = $('#deedColWrap'); if(dw) dw.style.display = dg ? 'flex' : 'none';
   var box = $('#landList'); box.innerHTML = '';
   lands.forEach(function(r, i){
     var c = document.createElement('div'); c.className = 'land-card';
@@ -1228,8 +1236,8 @@ function renderLandForm(){
     c.innerHTML =
       '<div class="lc-head"><span class="heir-idx">' + (i + 1) + '</span><b>ഭൂമി ' + (i + 1) + '</b>' +
         '<button type="button" class="heir-del" data-ldel="' + i + '" title="ഈ ഭൂമി നീക്കം ചെയ്യുക"' + (lands.length <= 1 ? ' disabled style="opacity:.35;cursor:default"' : '') + '>✕</button></div>' +
-      '<div class="lc-grid g-a">' + inp('tp', 'തണ്ടപ്പേർ നം.', 'ഉദാ: 1184') + inp('blk', 'ബ്ലോക്ക് നം.', 'ഉദാ: 7') + inp(cols[0][0], cols[0][1], cols[0][2]) + inp(cols[1][0], cols[1][1], cols[1][2], true) + '</div>' +
-      '<div class="lc-grid g-b' + (dg ? ' g-b4' : '') + '">' + inp('area', dg ? 'വിസ്തീർണ്ണം (ഡിജിറ്റൽ സർവ്വെ)' : 'വിസ്തീർണ്ണം', 'ഉദാ: 4.10') + (dg ? inp('rarea', 'റീസർവ്വെ വിസ്തീർണ്ണം <small>(വ്യത്യാസമുണ്ടെങ്കിൽ)</small>', 'ഉദാ: 4.15', true) : '') +
+      '<div class="lc-grid g-a">' + inp('blk', 'ബ്ലോക്ക് നം.', 'ഉദാ: 7') + inp(cols[0][0], cols[0][1], cols[0][2]) + inp(cols[1][0], cols[1][1], cols[1][2], true) + '</div>' +
+      '<div class="lc-grid g-b' + (dg ? ' g-b4' : '') + '">' + inp('area', dg ? 'വിസ്തീർണ്ണം (ഡിജിറ്റൽ സർവ്വെ)' : 'വിസ്തീർണ്ണം', 'ഉദാ: 4.10') + (dg ? inp('rarea', 'മുൻ സർവ്വെ വിസ്തീർണ്ണം <small>(വ്യത്യാസമുണ്ടെങ്കിൽ)</small>', 'ഉദാ: 4.15', true) : '') +
         '<label class="lf">അളവ്<select data-li="' + i + '" data-lk="unit"><option value="are"' + (r.unit === 'are' ? ' selected' : '') + '>ആർ</option><option value="ha"' + (r.unit === 'ha' ? ' selected' : '') + '>ഹെക്ടർ</option><option value="sqm"' + (r.unit === 'sqm' ? ' selected' : '') + '>സ്ക്വയർ മീറ്റർ</option></select></label>' +
         '<label class="lf">ഇനം<select data-li="' + i + '" data-lk="type">' + LTYPES.map(function(t){ return '<option' + (r.type === t ? ' selected' : '') + '>' + t + '</option>'; }).join('') + '</select></label></div>' +
       '<div class="lc-grid g-c">' + inp('deed', '📄 ആധാര നമ്പർ', 'ഉദാ: 2214/1984') + inp('sro', 'സബ് രജിസ്ട്രാർ ഓഫീസ്', 'ഉദാ: സുൽത്താൻ ബത്തേരി') + inp('ddate', 'ആധാര തീയതി', '', true, 'date') + '</div>';
@@ -1251,25 +1259,73 @@ function landRows(){
 }
 function uniq(a){ var o = []; a.forEach(function(x){ x = String(x || '').trim(); if(x && o.indexOf(x) < 0) o.push(x); }); return o; }
 function landTable(){
-  var cols = landCols(), rows = landRows();
+  var cols = landCols(), rows = landRows(), dg = isDigital();
   var tps = uniq(rows.map(function(r){ return r.tp; }));
   var deedKeys = uniq(rows.map(function(r){ return r.deed ? [r.deed, r.sro, r.ddate].join('|') : ''; }));
   var sros = uniq(rows.map(function(r){ return r.sro; }));
-  var tpCol = tps.length > 1, deedCol = deedKeys.length > 1, sroInCol = deedCol && sros.length > 1;
+  var tpCol = false, deedCol = deedKeys.length > 1, sroInCol = deedCol && sros.length > 1;
+  var r0 = rows[0];
+  if(dg){
+    var dcEl = $('#showDeedCol');
+    var showDeed = deedCol || (dcEl ? dcEl.checked : true);
+    var w = showDeed
+      ? {sl:'7%', ps:'13%', pa:'13%', blk:'9%', ds:'18%', da:'13%', ty:'13%', dd:'14%'}
+      : {sl:'8%', ps:'15%', pa:'14%', blk:'10%', ds:'20%', da:'15%', ty:'18%'};
+    var dgBody = rows.map(function(r, i){
+      var pSy = String(r.rsy || r.osy || '').trim();
+      var pAr = String(r.rarea || '').trim() || String(r.area || '').trim();
+      var deedCell = ph(r.deed, '……') + (deedCol && r.ddate ? '<br>' + esc(fmtDate(r.ddate)) : '') + (sroInCol && r.sro ? '<br>' + esc(r.sro) : '');
+      return '<tr>' +
+        '<td class="c">' + (i + 1) + '</td>' +
+        '<td class="c">' + ph(pSy, '……') + '</td>' +
+        '<td class="c">' + (pAr ? esc(pAr) + ' ' + unitTxt(r.unit) : '<span class="blank">……</span>') + '</td>' +
+        '<td class="c">' + ph(r.blk, '……') + '</td>' +
+        '<td class="c dsy-col">' + ph(r.dsy, '……') + '</td>' +
+        '<td class="c">' + (r.area ? esc(r.area) + ' ' + unitTxt(r.unit) : '<span class="blank">……</span>') + '</td>' +
+        '<td class="c">' + esc(r.type || 'പുരയിടം') + '</td>' +
+        (showDeed ? '<td class="c">' + deedCell + '</td>' : '') +
+      '</tr>';
+    }).join('');
+    var dt = landsTotal(), rt = landsRTotal();
+    if(rows.length > 1 && (dt != null || rt != null)){
+      dgBody += '<tr>' +
+        '<td colspan="2" style="text-align:right;font-weight:700">ആകെ</td>' +
+        '<td class="c" style="font-weight:700">' + (rt != null ? fmtNum(rt) + ' ആർ' : '') + '</td>' +
+        '<td colspan="2"></td>' +
+        '<td class="c" style="font-weight:700">' + (dt != null ? fmtNum(dt) + ' ആർ' : '') + '</td>' +
+        '<td></td>' +
+        (showDeed ? '<td></td>' : '') +
+      '</tr>';
+    }
+    var dgHead =
+      '<tr>' +
+        '<th rowspan="2" style="width:' + w.sl + '">ക്രമ<br>നമ്പർ</th>' +
+        '<th colspan="2">മുൻ സർവെ പ്രകാരം</th>' +
+        '<th colspan="4">ഡിജിറ്റൽ സർവെ പ്രകാരം</th>' +
+        (showDeed ? '<th rowspan="2" style="width:' + w.dd + '">ആധാര<br>നമ്പർ</th>' : '') +
+      '</tr>' +
+      '<tr>' +
+        '<th style="width:' + w.ps + '">സർവെ<br>നമ്പർ</th>' +
+        '<th style="width:' + w.pa + '">വിസ്തീർ<br>ണ്ണം</th>' +
+        '<th style="width:' + w.blk + '">ബ്ലോക്ക്<br>നമ്പർ</th>' +
+        '<th class="dsy-col" style="width:' + w.ds + '">സർവെ<br>നമ്പർ</th>' +
+        '<th style="width:' + w.da + '">വിസ്തീർ<br>ണ്ണം</th>' +
+        '<th style="width:' + w.ty + '">ഇനം</th>' +
+      '</tr>';
+    return {n:rows.length, tps:tps, tpCol:tpCol, deedCol:deedCol, showDeed:showDeed, sros:sros, first:r0,
+      html:'<table class="h-tbl l-tbl l-dg"><thead>' + dgHead + '</thead><tbody>' + dgBody + '</tbody></table>'};
+  }
   var body = rows.map(function(r, i){
     var deedCell = ph(r.deed, '……') + (r.ddate ? '<br>' + esc(fmtDate(r.ddate)) : '') + (sroInCol && r.sro ? '<br>' + esc(r.sro) : '');
-    return '<tr><td class="c">' + (i + 1) + '</td>' + (tpCol ? '<td class="c">' + ph(r.tp, '……') + '</td>' : '') + '<td class="c">' + ph(r.blk, '……') + '</td><td class="c">' + ph(r[cols[0][0]], '……') + '</td><td class="c">' + ph(r[cols[1][0]], '……') + '</td><td class="c">' + (r.area ? esc(r.area) + ' ' + unitTxt(r.unit) : '<span class="blank">……</span>') + (isDigital() && String(r.rarea || '').trim() && String(r.rarea).trim() !== String(r.area || '').trim() ? '<br><span class="ra">(റീസർവ്വെ: ' + esc(r.rarea) + ' ' + unitTxt(r.unit) + ')</span>' : '') + '</td><td class="c">' + esc(r.type || 'പുരയിടം') + '</td>' + (deedCol ? '<td class="c">' + deedCell + '</td>' : '') + '</tr>';
+    return '<tr><td class="c">' + (i + 1) + '</td><td class="c">' + ph(r.blk, '……') + '</td><td class="c">' + ph(r[cols[0][0]], '……') + '</td><td class="c">' + ph(r[cols[1][0]], '……') + '</td><td class="c">' + (r.area ? esc(r.area) + ' ' + unitTxt(r.unit) : '<span class="blank">……</span>') + '</td><td class="c">' + esc(r.type || 'പുരയിടം') + '</td>' + (deedCol ? '<td class="c">' + deedCell + '</td>' : '') + '</tr>';
   }).join('');
-  var t = landsTotal(), span = 4 + (tpCol ? 1 : 0);
-  if(rows.length > 1 && t != null) body += '<tr><td colspan="' + span + '" style="text-align:right;font-weight:700">ആകെ</td><td class="c" style="font-weight:700">' + fmtNum(t) + ' ആർ' + (hasRArea(rows) && landsRTotal() != null ? '<br><span class="ra">(റീസർവ്വെ: ' + fmtNum(landsRTotal()) + ' ആർ)</span>' : '') + '</td><td></td>' + (deedCol ? '<td></td>' : '') + '</tr>';
-  var W = [['ക്രമ നം.', tpCol || deedCol ? '6%' : '9%']];
-  if(tpCol) W.push(['തണ്ടപ്പേർ നം.', '11%']);
-  W.push(['ബ്ലോക്ക് നം.', tpCol || deedCol ? '9%' : '11%'], [cols[0][1], ''], [cols[1][1], ''], ['വിസ്തീർണ്ണം', '14%'], ['ഇനം', deedCol ? '11%' : '16%']);
+  var t = landsTotal(), span = 4;
+  if(rows.length > 1 && t != null) body += '<tr><td colspan="' + span + '" style="text-align:right;font-weight:700">ആകെ</td><td class="c" style="font-weight:700">' + fmtNum(t) + ' ആർ</td><td></td>' + (deedCol ? '<td></td>' : '') + '</tr>';
+  var W = [['ക്രമ നം.', deedCol ? '6%' : '9%'], ['ബ്ലോക്ക് നം.', deedCol ? '9%' : '11%'], [cols[0][1], ''], [cols[1][1], ''], ['വിസ്തീർണ്ണം', '14%'], ['ഇനം', deedCol ? '11%' : '16%']];
   if(deedCol) W.push([sroInCol ? 'ആധാര നം. / തീയതി / SRO' : 'ആധാര നം. / തീയതി', '18%']);
   var head = W.map(function(w){ return '<th' + (w[1] ? ' style="width:' + w[1] + '"' : '') + '>' + w[0] + '</th>'; }).join('');
-  var r0 = rows[0];
   return {n:rows.length, tps:tps, tpCol:tpCol, deedCol:deedCol, sros:sros, first:r0,
-    html:'<table class="h-tbl l-tbl' + (tpCol || deedCol ? ' l-deed' : '') + '"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>'};
+    html:'<table class="h-tbl l-tbl' + (deedCol ? ' l-deed' : '') + '"><thead><tr>' + head + '</tr></thead><tbody>' + body + '</tbody></table>'};
 }
 
 /* ---------- അവകാശികൾ ---------- */
@@ -1320,7 +1376,7 @@ function ctx(){
   c.lt = landTable();
   c.many = c.lt.n > 1;
   c.vastu = c.many ? 'വസ്തുക്കൾ' : 'വസ്തു';
-  c.tp = c.lt.tpCol ? '' : 'തണ്ടപ്പേർ നമ്പർ ' + ph(c.lt.tps[0], '…………') + ' ൽ ഉൾപ്പെട്ട ';
+  c.tp = '';
   c.svWord = isDigital() ? 'ഡിജിറ്റൽ സർവ്വെ പ്രകാരം ' : '';
   c.lb = cleanLocalBody(val('copyPanchayat'), val('localBodyType') || 'ഗ്രാമപഞ്ചായത്ത് ഓഫീസ്');
   c.voPlace = val('voPlace') || c.village;
@@ -1342,7 +1398,7 @@ function propertyPara(c){
       : ph(c.lt.first.sro, '………………') + ' സബ് രജിസ്ട്രാർ ഓഫീസിലെ ' + ph(fmtDate(c.lt.first.ddate), '………………') + ' തീയതിയിലെ ' + ph(c.lt.first.deed, '…………') + ' നമ്പർ ആധാര പ്രകാരം') + ' സിദ്ധിച്ച് കരം ഒടുക്കി പോന്നിരുന്നതാണ്.' +
   '</p>' + c.lt.html +
   '<p class="n-p">' +
-    (c.lt.tpCol ? 'ടി തണ്ടപ്പേരുകളിലെ കക്ഷിയായ ' : 'ടി തണ്ടപ്പേർ കക്ഷിയായ ') + c.dFull + ' ' + ph(fmtDate(val('deathDate')), '………………') + ' ന് മരണമടഞ്ഞിട്ടുള്ളതാണ്. ' +
+    'മേൽപ്പറഞ്ഞ ' + (c.many ? 'വസ്തുക്കളുടെ ' : 'വസ്തുവിന്റെ ') + 'ഉടമയായ ' + c.dFull + ' ' + ph(fmtDate(val('deathDate')), '………………') + ' ന് മരണമടഞ്ഞിട്ടുള്ളതാണ്. ' +
     'തുടർന്ന് ' + c.latePoss + ' അവകാശി ആയ ' + ph(val('applicant'), '…………………………') + ' ടി ' + c.vastu + ' അവകാശ വിചാരണ നടത്തി അവകാശികളുടെ പേരിലേക്ക് പോക്കുവരവ് നടത്താൻ അപേക്ഷ സമർപ്പിച്ചിട്ടുണ്ട്. ' +
     c.lateWord + ' ' + c.dPoss + ' അവകാശികളായി താഴെപ്പറയുന്നവർ മാത്രമാണെന്ന് ' + basis + ' അറിയുന്നു.' +
   '</p>';
@@ -1436,13 +1492,14 @@ function updateEmptyHighlights(){
 }
 
 function snapshot(){
-  var data = {fields:{}, heirs:heirs, lands:lands, doc:doc, v:3, caseId:caseId};
+  var data = {fields:{}, heirs:heirs, lands:lands, doc:doc, v:3, caseId:caseId, showDeedCol:($('#showDeedCol') ? $('#showDeedCol').checked : true)};
   FIELD_IDS.forEach(function(id){ var el = document.getElementById(id); if(el) data.fields[id] = el.value; });
   return data;
 }
 function applySnapshot(data){
   if(!data) return;
   FIELD_IDS.forEach(function(id){ var el = document.getElementById(id); if(el) el.value = (data.fields && data.fields[id] != null) ? data.fields[id] : (id === 'surveyType' ? 'digital' : (id === 'fmcKind' ? 'both' : el.value)); });
+  var dcEl = $('#showDeedCol'); if(dcEl) dcEl.checked = data.showDeedCol !== false;
   var f = data.fields || {};
   if(Array.isArray(data.lands) && data.lands.length){
     lands = data.lands.map(function(r){ return {tp:r.tp || f.thandaper || '', blk:r.blk || '', dsy:r.dsy || '', rsy:r.rsy || '', osy:r.osy || '', area:r.area || '', rarea:r.rarea || '', unit:r.unit || 'are', type:r.type || 'പുരയിടം', deed:r.deed || f.deedNo || '', sro:r.sro || f.sroName || '', ddate:r.ddate || (r.deed ? '' : f.deedDate) || ''}; });
@@ -1610,6 +1667,7 @@ FIELD_IDS.forEach(function(id){
   var el = document.getElementById(id); if(!el) return;
   el.addEventListener('input', syncAll); el.addEventListener('change', syncAll);
 });
+if($('#showDeedCol')) $('#showDeedCol').addEventListener('change', syncAll);
 
 /* land rows */
 $('#landList').addEventListener('input', function(e){
@@ -1631,7 +1689,7 @@ $('#btnAddLand').addEventListener('click', function(){
   var r = blankLand(last.type); r.tp = last.tp; r.blk = last.blk; r.unit = last.unit; r.sro = last.sro;
   lands.push(r); renderLandForm(); syncAll();
   var ins = document.querySelectorAll('#landList .land-card:last-child input'); if(ins.length > 2) ins[2].focus();
-  toast('തണ്ടപ്പേർ, ബ്ലോക്ക്, സബ് രജിസ്ട്രാർ മുകളിലെ ഭൂമിയിൽ നിന്ന് എടുത്തു — വ്യത്യാസമുണ്ടെങ്കിൽ മാറ്റുക');
+  toast('ബ്ലോക്ക്, സബ് രജിസ്ട്രാർ മുകളിലെ ഭൂമിയിൽ നിന്ന് എടുത്തു — വ്യത്യാസമുണ്ടെങ്കിൽ മാറ്റുക');
 });
 $('#sroName').addEventListener('input', function(){ renderLandForm(); renderPreview(); });
 document.querySelectorAll('#svType button').forEach(function(b){
@@ -4934,7 +4992,7 @@ setMode(window.__voInitExtraMode || 'cmdrf');
 var PRISTINE = document.documentElement.cloneNode(true);
 var MARKER = 'vo-suite-marker-2026';
 var SUITE_VERSION = '2.8';
-var SUITE_BUILD = 'v2.8.50';
+var SUITE_BUILD = 'v2.8.51';
 var SUITE_TITLE = 'വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v' + SUITE_VERSION + ')';
 
 var APPS = [
