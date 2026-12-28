@@ -5510,6 +5510,10 @@ renderBExtraOwners();
       </div>
     </div>
     <p class="sub" style="margin-top:10px">💡 <b>നോട്ട്സ് സഹായി</b>, <b>കത്തുകൾ &amp; റിപ്പോർട്ടുകൾ</b> എന്നിവയിൽ “ഓട്ടോ സേവ് ഓൺ ചെയ്യുക” ഞെക്കി <b>ഈ ഫയൽ തന്നെ</b> തിരഞ്ഞെടുത്താൽ, മാറ്റങ്ങൾ ഈ ഒറ്റ ഫയലിൽ തന്നെ സേവ് ആകും.</p>
+    <div class="stat-note">
+      <b>📊 ഉപയോഗക്കണക്ക്</b> — ആപ്പ് മെച്ചപ്പെടുത്താൻ, എത്ര ഉപകരണങ്ങളിൽ ആപ്പ് ഉപയോഗിക്കുന്നു, ഏതെല്ലാം ഭാഗങ്ങൾ തുറക്കുന്നു എന്നതിന്റെ <b>എണ്ണം മാത്രം</b> ഡെവലപ്പർക്ക് അയക്കുന്നു. പേര്, സർവേ നമ്പർ, അപേക്ഷകന്റെ വിവരങ്ങൾ തുടങ്ങി നിങ്ങൾ ടൈപ്പ് ചെയ്യുന്ന ഒന്നും അയക്കില്ല. ഓരോ ഉപകരണത്തിനും ഒരു അജ്ഞാത നമ്പർ മാത്രം.
+      <label><input type="checkbox" id="statOn"> ഉപയോഗക്കണക്ക് അയക്കാൻ അനുവദിക്കുന്നു</label>
+    </div>
     <div class="oact"><button type="button" class="obtn" id="helpOk">ശരി, മനസ്സിലായി</button></div>
   </div>
 </div>
@@ -5660,7 +5664,7 @@ renderBExtraOwners();
 var PRISTINE = document.documentElement.cloneNode(true);
 var MARKER = 'vo-suite-marker-2026';
 var SUITE_VERSION = '2.8';
-var SUITE_BUILD = 'v2.8.65';
+var SUITE_BUILD = 'v2.8.66';
 var SUITE_TITLE = 'വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v' + SUITE_VERSION + ')';
 
 var APPS = [
@@ -7332,7 +7336,7 @@ document.addEventListener('keydown', function(e){ if(e.key === 'Escape') hideTip
 window.addEventListener('scroll', hideTip, true);
 
 function runTask(task){
-  hideTip();
+  hideTip(); try{ statLastTask = null; statModule(task.t); statLastTask = {t: task.t, at: Date.now()}; }catch(e){}
   var rec = recGet();
   rec = [task.t].concat(rec.filter(function(x){ return x !== task.t; })).slice(0, 4); lsSet('voRecentTasks', JSON.stringify(rec));
   var g = task.go;
@@ -7430,7 +7434,7 @@ $('#noMatchReset').onclick = function(){ homeSearch.value = ''; filterCards(); h
 function app(id){ for(var i=0;i<APPS.length;i++) if(APPS[i].id === id) return APPS[i]; return null; }
 
 var fvFrame = null;
-function openFv(){
+function openFv(){ try{ statModule('ന്യായവില'); }catch(e){}
   if(!fvFrame){
     var f = document.createElement('iframe');
     f.className = 'appframe'; f.title = 'ന്യായവില — ടോപ്പോ സ്കെച്ച് & മഹസ്സർ';
@@ -7449,7 +7453,7 @@ function closeFv(){
   else if(current && frames[current]){ frames[current].classList.add('on'); try{ frames[current].contentWindow.focus(); }catch(e){} }
 }
 var pvFrame = null;
-function openPokkuvaravu(){
+function openPokkuvaravu(){ try{ statModule('പോക്കുവരവ്'); }catch(e){}
   if(!pvFrame){
     var f = document.createElement('iframe');
     f.className = 'appframe'; f.title = 'ഡിജിറ്റൽ സർവ്വെ / അവകാശ പോക്കുവരവ് നോട്ടീസ്';
@@ -7474,7 +7478,7 @@ function closePokkuvaravu(){
   else if(current && frames[current]){ frames[current].classList.add('on'); try{ frames[current].contentWindow.focus(); }catch(e){} }
 }
 var thFrame = null;
-function openThavana(){
+function openThavana(){ try{ statModule('തവണമുടക്കം (A/c 14)'); }catch(e){}
   if(!thFrame){
     var f = document.createElement('iframe');
     f.className = 'appframe'; f.title = 'തവണമുടക്കം (അക്കൗണ്ട് 14) & വാർഷിക DCB (അക്കൗണ്ട് 15)';
@@ -7499,7 +7503,7 @@ function closeThavana(){
   else if(current && frames[current]){ frames[current].classList.add('on'); try{ frames[current].contentWindow.focus(); }catch(e){} }
 }
 var extraFrame = null;
-function openExtraDoc(mode, opts){
+function openExtraDoc(mode, opts){ try{ statModule('അധിക രേഖ: ' + mode); }catch(e){}
   if(!extraFrame){
     var f = document.createElement('iframe');
     f.className = 'appframe'; f.title = 'വില്ലേജ് ഓഫീസ് നോട്ടീസ് & സാക്ഷ്യപത്രങ്ങൾ';
@@ -7570,6 +7574,7 @@ function showOnly(id){
 }
 function openApp(id, fromHash){
   if(!app(id)) return goHome(fromHash);
+  try{ statModule(app(id).name); }catch(e){}
   if(!frames[id]){
     var f = document.createElement('iframe');
     f.className = 'appframe'; f.title = app(id).name;
@@ -8164,6 +8169,62 @@ $('#rsFile').onchange = function(){
     location.reload();
   }).catch(function(e){ alert('⚠ ബാക്കപ്പ് ചേർക്കാനായില്ല: ' + (e && e.message ? e.message : e)); });
 };
+
+/* ---------- ഉപയോഗക്കണക്ക് — എണ്ണം മാത്രം (രേഖകളിലെ ഒരു വിവരവും അയക്കില്ല) ---------- */
+(function(){ var st = document.createElement('style'); st.textContent = '.stat-note{margin-top:10px;background:#f3f7fa;border:1.5px solid #d6e2ea;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.6;color:#33475b}.stat-note label{display:flex;gap:8px;align-items:center;margin-top:6px;font-weight:700;cursor:pointer}.stat-note input{width:18px;height:18px}'; document.head.appendChild(st); })();
+var STAT_URL = 'https://script.google.com/macros/s/AKfycbzgZAr6y8qOjaswCaqPPkVLmlK8uOWquyxaU2Q5TLa1KPQGb1PhLSjWN1PnVV0ShpHhXw/exec';
+var statLastTask = null, statTimer = null, statBusy = false;
+function statOn(){ return lsGet('voStatOff') !== '1'; }
+function statId(){
+  var id = lsGet('voStatId');
+  if(!id){ id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); lsSet('voStatId', id); }
+  return id;
+}
+function statQ(){ try{ var q = JSON.parse(lsGet('voStatQ') || '[]'); return Array.isArray(q) ? q : []; }catch(e){ return []; } }
+function statPush(ev, mod){
+  if(!statOn()) return;
+  try{
+    var inst = false; try{ inst = standalone(); }catch(e){}
+    var q = statQ();
+    q.push({t: Date.now(), id: statId(), ev: ev, mod: String(mod || '').slice(0, 60), inst: inst,
+            dev: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'pc', v: SUITE_BUILD});
+    lsSet('voStatQ', JSON.stringify(q.slice(-200)));
+    clearTimeout(statTimer); statTimer = setTimeout(statFlush, 4000);
+  }catch(e){}
+}
+function statFlush(){
+  if(statBusy || !statOn() || !STAT_URL || (navigator.onLine === false)) return;
+  var q = statQ(); if(!q.length) return;
+  var batch = q.slice(0, 50); statBusy = true;
+  try{
+    fetch(STAT_URL, {method: 'POST', mode: 'no-cors', keepalive: true, headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(batch)})
+      .then(function(){ var r = statQ(); lsSet('voStatQ', JSON.stringify(r.slice(batch.length))); statBusy = false; if(r.length > batch.length) setTimeout(statFlush, 1500); })
+      .catch(function(){ statBusy = false; });
+  }catch(e){ statBusy = false; }
+}
+// ഒരേ ഭാഗം 10 മിനിറ്റിനുള്ളിൽ വീണ്ടും തുറന്നാൽ എണ്ണില്ല; ടാസ്ക് ടൈലിൽ നിന്ന് തുറന്നാൽ ടൈലിന്റെ പേര് മാത്രം
+function statModule(name){
+  if(statLastTask && Date.now() - statLastTask.at < 1200) return;
+  var k = 'voStatM:' + name, last = 0;
+  try{ last = +(sessionStorage.getItem(k) || 0); }catch(e){}
+  if(Date.now() - last < 600000) return;
+  try{ sessionStorage.setItem(k, String(Date.now())); }catch(e){}
+  statPush('module', name);
+}
+function statDaily(){
+  var d = new Date(), day = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  if(lsGet('voStatDay') !== day){ lsSet('voStatDay', day); statPush('open', ''); }
+  statFlush();
+}
+window.addEventListener('online', statFlush);
+document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'hidden') statFlush(); });
+window.addEventListener('appinstalled', function(){ statPush('install', ''); });
+(function(){
+  var cb = document.getElementById('statOn'); if(!cb) return;
+  cb.checked = statOn();
+  cb.addEventListener('change', function(){ if(cb.checked){ lsSet('voStatOff', '0'); statPush('optin', ''); } else { lsSet('voStatQ', '[]'); lsSet('voStatOff', '1'); } });
+})();
+setTimeout(statDaily, 3000);
 
 /* ---------- ഇൻസ്റ്റാൾ ചെയ്യാവുന്ന ആപ്പ് (വെബ്സൈറ്റിൽ നിന്ന് തുറക്കുമ്പോൾ) ---------- */
 var instEvt = null, SNOOZE = 'voInstSnooze', SNOOZE_DAYS = 3;
