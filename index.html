@@ -1050,7 +1050,7 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
         <label class="f">പിതാവിന്റെ / മാതാവിന്റെ / ഭർത്താവിന്റെ പേര്
           <input type="text" id="parentName" placeholder="ഉദാ: കണ്ണൻ">
         </label>
-        <label class="f">ബന്ധം
+        <label class="f">പരേതൻ ആ പേരുകാരന്റെ ആര്?
           <select id="ownerRel">
             <option value="മകൻ">മകൻ</option>
             <option value="മകൾ">മകൾ</option>
@@ -1101,6 +1101,7 @@ label.f input.empty-hi:focus{background:#fff;border-color:var(--brand)}
       <div class="subsec">
         <div class="subsec-title">അവകാശികൾ — നോട്ടീസിലും ഉത്തരവിലും പട്ടികയായി വരും</div>
         <div class="hc-head"><span></span><span>പേര്</span><span>വയസ്സ്</span><span>പരേതനുമായുള്ള ബന്ധം</span><span></span></div>
+        <div id="pvRelWarn" data-noprint-hint></div>
         <div class="heir-list" id="heirList"></div>
         <datalist id="relList"><option value="ഭാര്യ"><option value="ഭർത്താവ്"><option value="മകൻ"><option value="മകൾ"><option value="മാതാവ്"><option value="പിതാവ്"><option value="സഹോദരൻ"><option value="സഹോദരി"><option value="ചെറുമകൻ (മകന്റെ മകൻ)"><option value="ചെറുമകൾ (മകന്റെ മകൾ)"></datalist>
         <button type="button" class="add-btn" id="btnAddHeir">+ മറ്റൊരു അവകാശിയെ ചേർക്കുക</button>
@@ -1245,7 +1246,7 @@ var caseId = '';
 
 function blankHeir(rel){ return {name:'', age:'', rel:rel || '', n:true, o:true}; }
 function blankLand(type){ return {tp:'', blk:'', dsy:'', rsy:'', osy:'', area:'', rarea:'', unit:'ha', type:type || 'പുരയിടം', deed:'', sro:'', ddate:''}; }
-var heirs = [blankHeir('ഭാര്യ'), blankHeir('മകൻ'), blankHeir('മകൾ')];
+var heirs = [blankHeir(''), blankHeir(''), blankHeir('')];
 var lands = [blankLand()];
 var doc = 'notice';
 var manualEdit = false;
@@ -1630,7 +1631,7 @@ function applySnapshot(data){
   } else lands = [blankLand()];
   if(Array.isArray(data.heirs) && data.heirs.length){
     heirs = data.heirs.map(function(h){ return {name:h.name || '', age:h.age || '', rel:h.rel || '', n:h.n !== false, o:h.o !== false}; });
-  } else heirs = [blankHeir('ഭാര്യ'), blankHeir('മകൻ'), blankHeir('മകൾ')];
+  } else heirs = [blankHeir(''), blankHeir(''), blankHeir('')];
   doc = data.doc === 'order' ? 'order' : 'notice';
   caseId = data.caseId || '';
 }
@@ -1716,7 +1717,7 @@ function newCase(){
     else if(id === 'deceasedSal') el.value = 'ശ്രീ.';
     else el.value = '';
   });
-  heirs = [blankHeir('ഭാര്യ'), blankHeir('മകൻ'), blankHeir('മകൾ')];
+  heirs = [blankHeir(''), blankHeir(''), blankHeir('')];
   lands = [blankLand()];
   doc = 'notice'; caseId = '';
   if(manualEdit) setManualEdit(false);
@@ -1780,8 +1781,30 @@ function fitPreview(){
   sc.style.transform = 'scale(' + s + ')'; sc.style.width = pw + 'px'; sc.style.height = (pg.offsetHeight * s) + 'px';
 }
 function fmcUi(){ var k = val('fmcKind'), w = $('#fmcByWrap'); if(w) w.style.display = k === 'sakshi' ? 'none' : ''; var l = $('#fmcDateLab'); if(l) l.textContent = k === 'sakshi' ? 'സാക്ഷിമൊഴി തീയതി' : (k === 'fmc' ? 'സർട്ടിഫിക്കറ്റ് തീയതി' : 'സർട്ടിഫിക്കറ്റ് / മൊഴി തീയതി'); }
-function syncAll(){ fmcUi(); updateEmptyHighlights(); updateLandTot(); renderPreview(); saveState(); setTimeout(fitPreview, 20); }
+// ---- relation consistency (owner's relation, salutation, heirs) ---------------------------------------
+var FEM_REL = /^(ഭാര്യ|മകൾ)$/;
+function pvSyncSal(from){
+  var r = $('#ownerRel'), sl = $('#deceasedSal'); if(!r || !sl) return;
+  var fem = sl.value === 'ശ്രീമതി.';
+  if(from === 'rel'){ sl.value = FEM_REL.test(r.value) ? 'ശ്രീമതി.' : 'ശ്രീ.'; return; }
+  if(fem && !FEM_REL.test(r.value)) r.value = r.value === 'ഭർത്താവ്' ? 'ഭാര്യ' : 'മകൾ';
+  if(!fem && FEM_REL.test(r.value)) r.value = r.value === 'ഭാര്യ' ? 'ഭർത്താവ്' : 'മകൻ';
+}
+function pvRelConflicts(){
+  var fem = val('deceasedSal') === 'ശ്രീമതി.', out = [];
+  heirs.forEach(function(h, i){
+    var r = String(h.rel || '').trim(), nm = esc(String(h.name || '').trim() || ('#' + (i + 1)));
+    if(/^ഭാര്യ/.test(r) && fem) out.push('അവകാശി ' + (i + 1) + ' (' + nm + ') <b>ഭാര്യ</b> — എന്നാൽ പരേത <b>സ്ത്രീ</b> (ശ്രീമതി.) ആണ്.');
+    if(/^(ഭർത്താവ്|ഭര്‍ത്താവ്)/.test(r) && !fem) out.push('അവകാശി ' + (i + 1) + ' (' + nm + ') <b>ഭർത്താവ്</b> — എന്നാൽ പരേതൻ <b>പുരുഷൻ</b> (ശ്രീ.) ആണ്.');
+  });
+  var box = $('#pvRelWarn');
+  if(box) box.innerHTML = out.length ? '<div style="background:#fef2f2;border:2px solid #dc2626;color:#7f1d1d;border-radius:10px;padding:8px 12px;margin:6px 0;font-weight:600">⛔ ബന്ധം / ലിംഗം തമ്മിൽ പൊരുത്തമില്ല<ul style="margin:4px 0 0 18px;font-weight:500">' + out.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul></div>' : '';
+  return out;
+}
+function syncAll(){ fmcUi(); try{ pvRelConflicts(); }catch(e){} updateEmptyHighlights(); updateLandTot(); renderPreview(); saveState(); setTimeout(fitPreview, 20); }
 
+if($('#ownerRel')) $('#ownerRel').addEventListener('change', function(){ pvSyncSal('rel'); });
+if($('#deceasedSal')) $('#deceasedSal').addEventListener('change', function(){ pvSyncSal('sal'); });
 FIELD_IDS.forEach(function(id){
   var el = document.getElementById(id); if(!el) return;
   el.addEventListener('input', syncAll); el.addEventListener('change', syncAll);
@@ -1821,6 +1844,7 @@ $('#heirList').addEventListener('input', function(e){
   heirs[+t.dataset.hi][t.dataset.hk] = t.value;
   t.classList.toggle('empty-hi', !t.value.trim());
   var dl = $('#heirNames'); if(dl && t.dataset.hk === 'name') dl.innerHTML = heirs.filter(function(h){ return h.name.trim(); }).map(function(h){ return '<option value="' + esc(h.name.trim()) + '">'; }).join('');
+  try{ pvRelConflicts(); }catch(x){}
   renderPreview(); saveState();
 });
 $('#heirList').addEventListener('change', function(e){
@@ -1878,6 +1902,7 @@ $('#btnEditMode').addEventListener('click', function(){ setManualEdit(!manualEdi
 $('#btnResetEdit').addEventListener('click', function(){ setManualEdit(false); });
 
 function doPrint(){
+  if(pvRelConflicts().length){ var b = $('#pvRelWarn'); if(b) b.scrollIntoView({block:'center', behavior:'smooth'}); if(typeof toast === 'function') toast('⛔ ബന്ധം തിരുത്തിയ ശേഷം മാത്രം പ്രിന്റ്'); return; }
   var hints = document.querySelectorAll('[data-noprint-hint]');
   hints.forEach(function(h){ h.style.display = 'none'; });
   window.print();
@@ -5184,6 +5209,9 @@ document.addEventListener('input', function(e){
   if(e.target.closest && e.target.closest('#formPane')){ if(mode === 'bdreg') bdToggle(); updateHighlights(); renderPreview(); saveState(); }
 });
 document.addEventListener('change', function(e){
+  // unmarried certificate: salutation and 'son/daughter' must agree
+  if(e.target.id === 'u_sal'){ var r = document.getElementById('u_rel'); if(r) r.value = e.target.value === 'ശ്രീ.' ? 'മകൻ' : 'മകൾ'; }
+  if(e.target.id === 'u_rel'){ var sl = document.getElementById('u_sal'); if(sl) sl.value = e.target.value === 'മകൻ' ? 'ശ്രീ.' : 'ശ്രീമതി./കുമാരി.'; }
   if(e.target.id === 'r_reasonPick' && e.target.value){ document.getElementById('r_reason').value = e.target.value; e.target.value = ''; }
   if(e.target.closest && e.target.closest('#formPane')){ if(mode === 'bdreg') bdToggle(); updateHighlights(); renderPreview(); saveState(); }
 });
@@ -5664,7 +5692,7 @@ renderBExtraOwners();
 var PRISTINE = document.documentElement.cloneNode(true);
 var MARKER = 'vo-suite-marker-2026';
 var SUITE_VERSION = '2.8';
-var SUITE_BUILD = 'v2.8.73';
+var SUITE_BUILD = 'v2.8.74';
 var SUITE_TITLE = 'വില്ലേജ് ഓഫീസ് സേവനങ്ങൾ — ലളിതമായ പതിപ്പ് (v' + SUITE_VERSION + ')';
 
 var APPS = [
